@@ -1,0 +1,195 @@
+
+{% extends "base.html" %}
+
+{% block title %}관리자 대시보드{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">관리자 대시보드</h1>
+    <div class="btn-toolbar mb-2 mb-md-0">
+        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addExeModal">
+            <i class="fas fa-plus"></i> 소프트웨어 추가
+        </button>
+    </div>
+</div>
+
+<!-- Stats Cards -->
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card bg-primary text-white">
+            <div class="card-body">
+                <h5>총 회원 수</h5>
+                <h2>{{ users|length }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-success text-white">
+            <div class="card-body">
+                <h5>등록된 소프트웨어</h5>
+                <h2>{{ exe_files|length }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-info text-white">
+            <div class="card-body">
+                <h5>활성 소프트웨어</h5>
+                <h2>{{ exe_files|selectattr('is_active')|list|length }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-warning text-white">
+            <div class="card-body">
+                <h5>총 포인트</h5>
+                <h2>{{ users|sum(attribute='points') }}</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- User Management -->
+<div class="row">
+    <div class="col-12 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-users"></i> 회원 관리</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>사용자명</th>
+                                <th>이메일</th>
+                                <th>포인트</th>
+                                <th>관리자</th>
+                                <th>가입일</th>
+                                <th>작업</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for user_item in users %}
+                            <tr>
+                                <td>{{ user_item.id }}</td>
+                                <td>{{ user_item.username }}</td>
+                                <td>{{ user_item.email }}</td>
+                                <td><span class="badge bg-primary">{{ user_item.points }}</span></td>
+                                <td>
+                                    {% if user_item.is_admin %}
+                                    <span class="badge bg-success">관리자</span>
+                                    {% else %}
+                                    <span class="badge bg-secondary">일반회원</span>
+                                    {% endif %}
+                                </td>
+                                <td>{{ user_item.created_at.strftime('%Y-%m-%d') }}</td>
+                                <td>
+                                    <button class="btn btn-sm btn-success" onclick="addPoints({{ user_item.id }})">
+                                        <i class="fas fa-plus"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-danger" onclick="deductPoints({{ user_item.id }})">
+                                        <i class="fas fa-minus"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Software Management -->
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-download"></i> 소프트웨어 관리</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>이름</th>
+                                <th>설명</th>
+                                <th>필요 포인트</th>
+                                <th>상태</th>
+                                <th>등록일</th>
+                                <th>작업</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for exe in exe_files %}
+                            <tr>
+                                <td>{{ exe.id }}</td>
+                                <td>{{ exe.name }}</td>
+                                <td>{{ exe.description[:50] }}...</td>
+                                <td><span class="badge bg-warning">{{ exe.points_required }}</span></td>
+                                <td>
+                                    {% if exe.is_active %}
+                                    <span class="badge bg-success">활성</span>
+                                    {% else %}
+                                    <span class="badge bg-secondary">비활성</span>
+                                    {% endif %}
+                                </td>
+                                <td>{{ exe.created_at.strftime('%Y-%m-%d') }}</td>
+                                <td>
+                                    <button class="btn btn-sm btn-primary">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-danger">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Add Software Modal -->
+<div class="modal fade" id="addExeModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">소프트웨어 추가</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form method="POST" action="/api/admin/add_exe" enctype="multipart/form-data">
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="name" class="form-label">소프트웨어 이름</label>
+                        <input type="text" class="form-control" id="name" name="name" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="description" class="form-label">설명</label>
+                        <textarea class="form-control" id="description" name="description" rows="3"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label for="points_required" class="form-label">필요 포인트</label>
+                        <input type="number" class="form-control" id="points_required" name="points_required" min="0" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="file" class="form-label">EXE 파일</label>
+                        <input type="file" class="form-control" id="file" name="file" accept=".exe" required>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">취소</button>
+                    <button type="submit" class="btn btn-primary">추가</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

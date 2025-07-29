@@ -1,0 +1,71 @@
+
+{% extends "base.html" %}
+
+{% block title %}소프트웨어 스토어{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">소프트웨어 스토어</h1>
+    {% if session.user_id %}
+    <div class="btn-toolbar mb-2 mb-md-0">
+        <span class="point-badge">{{ session.get('user_points', 0) }} 포인트</span>
+    </div>
+    {% endif %}
+</div>
+
+<div class="row">
+    {% for exe in exe_files %}
+    <div class="col-lg-4 col-md-6 mb-4">
+        <div class="card h-100 card-hover">
+            {% if exe.image_url %}
+            <img src="{{ exe.image_url }}" class="card-img-top" style="height: 200px; object-fit: cover;">
+            {% else %}
+            <div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 200px;">
+                <i class="fas fa-download fa-3x text-muted"></i>
+            </div>
+            {% endif %}
+            <div class="card-body d-flex flex-column">
+                <h5 class="card-title">{{ exe.name }}</h5>
+                <p class="card-text flex-grow-1">{{ exe.description }}</p>
+                <div class="d-flex justify-content-between align-items-center">
+                    <span class="badge bg-warning text-dark fs-6">{{ exe.points_required }} 포인트</span>
+                    {% if session.user_id %}
+                        {% if session.get('is_admin') %}
+                        <a href="{{ url_for('use_exe', exe_id=exe.id) }}" class="btn btn-success">
+                            <i class="fas fa-download"></i> 관리자 다운로드
+                        </a>
+                        {% elif session.get('user_points', 0) >= exe.points_required %}
+                        <a href="{{ url_for('use_exe', exe_id=exe.id) }}" class="btn btn-primary" 
+                           onclick="return confirm('{{ exe.points_required }} 포인트가 차감됩니다. 계속하시겠습니까?')">
+                            <i class="fas fa-download"></i> 다운로드
+                        </a>
+                        {% else %}
+                        <button class="btn btn-secondary" disabled>
+                            <i class="fas fa-ban"></i> 포인트 부족
+                        </button>
+                        {% endif %}
+                    {% else %}
+                    <a href="{{ url_for('login') }}" class="btn btn-primary">
+                        <i class="fas fa-sign-in-alt"></i> 로그인 필요
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="card-footer text-muted">
+                <small>등록일: {{ exe.created_at.strftime('%Y-%m-%d') }}</small>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+    
+    {% if not exe_files %}
+    <div class="col-12">
+        <div class="text-center py-5">
+            <i class="fas fa-inbox fa-3x text-muted mb-3"></i>
+            <h4 class="text-muted">등록된 소프트웨어가 없습니다</h4>
+            <p class="text-muted">관리자가 소프트웨어를 등록할 때까지 기다려주세요.</p>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

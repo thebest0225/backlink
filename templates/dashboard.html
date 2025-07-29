@@ -1,0 +1,155 @@
+
+{% extends "base.html" %}
+
+{% block title %}대시보드{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">대시보드</h1>
+    <div class="btn-toolbar mb-2 mb-md-0">
+        <span class="point-badge">{{ user.points }} 포인트</span>
+    </div>
+</div>
+
+<div class="row">
+    <!-- User Info -->
+    <div class="col-md-4 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-user"></i> 내 정보</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>사용자명:</strong> {{ user.username }}</p>
+                <p><strong>이메일:</strong> {{ user.email }}</p>
+                <p><strong>포인트:</strong> <span class="badge bg-primary">{{ user.points }}</span></p>
+                <p><strong>가입일:</strong> {{ user.created_at.strftime('%Y-%m-%d') }}</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="col-md-8 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-bolt"></i> 빠른 작업</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <a href="{{ url_for('exe_store') }}" class="btn btn-primary w-100">
+                            <i class="fas fa-store"></i> 소프트웨어 스토어
+                        </a>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <button class="btn btn-success w-100" data-bs-toggle="modal" data-bs-target="#uploadModal">
+                            <i class="fas fa-upload"></i> 설정 파일 업로드
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Available Software -->
+<div class="row">
+    <div class="col-12 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-download"></i> 이용 가능한 소프트웨어</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    {% for exe in exe_files %}
+                    <div class="col-md-4 mb-3">
+                        <div class="card card-hover">
+                            <div class="card-body">
+                                <h6 class="card-title">{{ exe.name }}</h6>
+                                <p class="card-text">{{ exe.description[:50] }}...</p>
+                                <p class="card-text"><small class="text-muted">필요 포인트: {{ exe.points_required }}</small></p>
+                                {% if user.points >= exe.points_required %}
+                                <a href="{{ url_for('use_exe', exe_id=exe.id) }}" class="btn btn-primary btn-sm">다운로드</a>
+                                {% else %}
+                                <button class="btn btn-secondary btn-sm" disabled>포인트 부족</button>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Config Files -->
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-file-alt"></i> 내 설정 파일</h5>
+            </div>
+            <div class="card-body">
+                {% if config_files %}
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>파일명</th>
+                                <th>크기</th>
+                                <th>업로드일</th>
+                                <th>작업</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for file in config_files %}
+                            <tr>
+                                <td>{{ file.original_filename }}</td>
+                                <td>{{ "%.2f"|format(file.file_size/1024) }} KB</td>
+                                <td>{{ file.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                                <td>
+                                    <a href="{{ url_for('download_config', file_id=file.id) }}" class="btn btn-sm btn-outline-primary">
+                                        <i class="fas fa-download"></i>
+                                    </a>
+                                    <a href="{{ url_for('delete_config', file_id=file.id) }}" class="btn btn-sm btn-outline-danger" 
+                                       onclick="return confirm('정말 삭제하시겠습니까?')">
+                                        <i class="fas fa-trash"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <p class="text-muted">업로드된 설정 파일이 없습니다.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Upload Modal -->
+<div class="modal fade" id="uploadModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">설정 파일 업로드</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form method="POST" action="{{ url_for('upload_config') }}" enctype="multipart/form-data">
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="file" class="form-label">파일 선택 (txt, json, cfg, ini, conf)</label>
+                        <input type="file" class="form-control" id="file" name="file" accept=".txt,.json,.cfg,.ini,.conf" required>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">취소</button>
+                    <button type="submit" class="btn btn-primary">업로드</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
