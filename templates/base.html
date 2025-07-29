@@ -14,20 +14,24 @@
 
     <style>
         :root {
-            --primary-dark: #0f0f0f;
-            --secondary-dark: #1a1a1a;
-            --accent-dark: #2a2a2a;
-            --text-primary: #ffffff;
-            --text-secondary: #b0b0b0;
-            --text-muted: #707070;
-            --border-color: #333333;
-            --hover-color: #404040;
-            --accent-gold: #d4af37;
-            --accent-gold-hover: #b8941f;
-            --success-dark: #28a745;
-            --error-dark: #dc3545;
-            --gradient-primary: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
-            --gradient-accent: linear-gradient(135deg, #d4af37 0%, #b8941f 100%);
+            --primary-dark: #0a0a0a;
+            --secondary-dark: #161616;
+            --accent-dark: #202020;
+            --text-primary: #f8f9fa;
+            --text-secondary: #e9ecef;
+            --text-muted: #adb5bd;
+            --border-color: #343a40;
+            --hover-color: #495057;
+            --accent-gold: #ffd700;
+            --accent-gold-hover: #ffed4e;
+            --accent-blue: #4fc3f7;
+            --accent-purple: #ab47bc;
+            --success-dark: #20c997;
+            --error-dark: #fd7e14;
+            --gradient-primary: linear-gradient(135deg, #161616 0%, #202020 100%);
+            --gradient-accent: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            --gradient-blue: linear-gradient(135deg, #4fc3f7 0%, #29b6f6 100%);
+            --gradient-purple: linear-gradient(135deg, #ab47bc 0%, #8e24aa 100%);
         }
 
         * {
@@ -40,15 +44,23 @@
             font-family: 'Inter', sans-serif;
             background: var(--primary-dark);
             color: var(--text-primary);
-            line-height: 1.6;
+            line-height: 1.7;
             overflow-x: hidden;
+            font-weight: 400;
+            letter-spacing: 0.3px;
         }
 
         /* Typography */
         h1, h2, h3, h4, h5, h6 {
-            font-family: 'Playfair Display', serif;
-            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
             color: var(--text-primary);
+            letter-spacing: -0.5px;
+        }
+
+        .display-1, .display-2, .display-3, .display-4, .display-5, .display-6 {
+            font-weight: 800;
+            letter-spacing: -1px;
         }
 
         /* Navigation */
@@ -61,16 +73,23 @@
         }
 
         .navbar-brand {
-            font-family: 'Playfair Display', serif;
+            font-family: 'Inter', sans-serif;
             font-size: 1.8rem;
-            font-weight: 700;
-            color: var(--accent-gold) !important;
+            font-weight: 800;
+            background: var(--gradient-accent);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
             text-decoration: none;
             transition: all 0.3s ease;
+            letter-spacing: -0.5px;
         }
 
         .navbar-brand:hover {
-            color: var(--accent-gold-hover) !important;
+            background: var(--gradient-blue);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
             transform: scale(1.05);
         }
 
@@ -115,12 +134,27 @@
         .btn-primary {
             background: var(--gradient-accent);
             color: var(--primary-dark);
+            font-weight: 600;
+            border: none;
         }
 
         .btn-primary:hover {
-            background: var(--gradient-accent);
+            background: var(--gradient-blue);
+            color: white;
             transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.3);
+            box-shadow: 0 12px 30px rgba(79, 195, 247, 0.4);
+        }
+
+        .btn-success {
+            background: var(--gradient-blue);
+            color: white;
+            font-weight: 600;
+        }
+
+        .btn-success:hover {
+            background: var(--gradient-purple);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(171, 71, 188, 0.4);
         }
 
         .btn-outline-light {
@@ -173,8 +207,12 @@
         }
 
         .card-title {
-            color: var(--accent-gold);
+            background: var(--gradient-accent);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
             margin-bottom: 1rem;
+            font-weight: 700;
         }
 
         /* Forms */
@@ -245,8 +283,18 @@
         }
 
         .bg-primary {
-            background: var(--gradient-accent) !important;
-            color: var(--primary-dark) !important;
+            background: var(--gradient-blue) !important;
+            color: white !important;
+        }
+
+        .point-badge {
+            background: var(--gradient-purple);
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
         }
 
         /* Hero Section */
@@ -276,12 +324,13 @@
 
         .hero-title {
             font-size: 3.5rem;
-            font-weight: 700;
-            background: var(--gradient-accent);
+            font-weight: 900;
+            background: linear-gradient(135deg, #ffd700 0%, #4fc3f7 50%, #ab47bc 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
             margin-bottom: 1.5rem;
+            letter-spacing: -2px;
         }
 
         .hero-subtitle {
