@@ -124,27 +124,36 @@ def index():
 @app.route('/register', methods=['GET', 'POST'])
 def register():
     if request.method == 'POST':
-        data = request.get_json() if request.is_json else request.form
-        username = data.get('username')
-        email = data.get('email')
-        password = data.get('password')
+        username = request.form.get('username')
+        email = request.form.get('email')
+        password = request.form.get('password')
+        
+        # Validation
+        if not username or not email or not password:
+            flash('모든 필드를 입력해주세요.', 'error')
+            return render_template('register.html')
         
         if User.query.filter_by(username=username).first():
-            return jsonify({'error': 'Username already exists'}), 400
+            flash('이미 존재하는 사용자명입니다.', 'error')
+            return render_template('register.html')
         
         if User.query.filter_by(email=email).first():
-            return jsonify({'error': 'Email already exists'}), 400
+            flash('이미 존재하는 이메일입니다.', 'error')
+            return render_template('register.html')
         
-        password_hash = hash_password(password)
-        user = User(username=username, email=email, password_hash=password_hash)
-        db.session.add(user)
-        db.session.commit()
-        
-        if request.is_json:
-            return jsonify({'message': 'User created successfully'}), 201
-        else:
-            flash('Registration successful!', 'success')
+        try:
+            password_hash = hash_password(password)
+            user = User(username=username, email=email, password_hash=password_hash)
+            db.session.add(user)
+            db.session.commit()
+            
+            flash('회원가입이 완료되었습니다!', 'success')
             return redirect(url_for('login'))
+        except Exception as e:
+            db.session.rollback()
+            flash('회원가입 중 오류가 발생했습니다.', 'error')
+            print(f"Registration error: {e}")
+            return render_template('register.html')
     
     return render_template('register.html')
 
