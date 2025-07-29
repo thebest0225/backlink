@@ -458,30 +458,25 @@
                 </div>
                 <div class="navbar-nav ms-auto d-flex align-items-center">
                     {% if session.user_id %}
+                    <a class="nav-link" href="{{ url_for('dashboard') }}">
+                        <i class="fas fa-tachometer-alt"></i> 대시보드
+                    </a>
+                    {% if session.get('is_admin') %}
+                    <a class="nav-link" href="{{ url_for('admin_dashboard') }}">
+                        <i class="fas fa-cog"></i> 관리자
+                    </a>
+                    {% endif %}
                     <span class="navbar-text me-3">
                         <span class="point-badge">
                             <i class="fas fa-coins"></i> {{ session.get('user_points', 0) }} P
                         </span>
                     </span>
-                    <div class="dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
-                            <i class="fas fa-user"></i> {{ session.get('username', 'User') }}
-                        </a>
-                        <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="{{ url_for('dashboard') }}">
-                                <i class="fas fa-tachometer-alt"></i> 대시보드
-                            </a></li>
-                            {% if session.get('is_admin') %}
-                            <li><a class="dropdown-item" href="{{ url_for('admin_dashboard') }}">
-                                <i class="fas fa-cog"></i> 관리자
-                            </a></li>
-                            {% endif %}
-                            <li><hr class="dropdown-divider"></li>
-                            <li><a class="dropdown-item" href="{{ url_for('logout') }}">
-                                <i class="fas fa-sign-out-alt"></i> 로그아웃
-                            </a></li>
-                        </ul>
-                    </div>
+                    <span class="navbar-text me-3" style="color: var(--text-secondary);">
+                        <i class="fas fa-user"></i> {{ session.get('username', 'User') }}
+                    </span>
+                    <a href="{{ url_for('logout') }}" class="btn btn-outline-light">
+                        <i class="fas fa-sign-out-alt"></i> 로그아웃
+                    </a>
                     {% else %}
                     <a href="{{ url_for('login') }}" class="btn btn-outline-light me-2">
                         <i class="fas fa-sign-in-alt"></i> 로그인
