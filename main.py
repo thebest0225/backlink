@@ -437,8 +437,28 @@ def init_database():
         db.session.commit()
         print("Admin user created: username=admin, password=admin123")
 
+def reset_database():
+    """Reset all database tables and recreate with admin user only"""
+    db.drop_all()
+    db.create_all()
+    
+    # Create admin user
+    admin_password = hash_password('admin123')
+    admin = User(
+        username='admin',
+        email='admin@example.com',
+        password_hash=admin_password,
+        is_admin=True,
+        points=999999
+    )
+    db.session.add(admin)
+    db.session.commit()
+    print("Database reset completed. Admin user created: username=admin, password=admin123")
+
 if __name__ == '__main__':
     with app.app_context():
-        init_database()
+        # Uncomment the line below to reset database
+        reset_database()
+        # init_database()
     
     app.run(host='0.0.0.0', port=5000, debug=True)
