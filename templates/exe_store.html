@@ -1,11 +1,10 @@
-
 {% extends "base.html" %}
 
-{% block title %}소프트웨어 스토어{% endblock %}
+{% block title %}전체 소프트웨어{% endblock %}
 
 {% block content %}
 <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
-    <h1 class="h2">소프트웨어 스토어</h1>
+    <h1 class="h2">전체 소프트웨어 목록</h1>
     {% if session.user_id %}
     <div class="btn-toolbar mb-2 mb-md-0">
         <span class="point-badge">{{ session.get('user_points', 0) }} 포인트</span>
@@ -57,7 +56,7 @@
         </div>
     </div>
     {% endfor %}
-    
+
     {% if not exe_files %}
     <div class="col-12">
         <div class="text-center py-5">

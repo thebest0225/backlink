@@ -113,7 +113,8 @@ def add_points(user, amount, description, transaction_type='admin_add'):
 # Routes
 @app.route('/')
 def index():
-    return render_template('index.html')
+    exe_files = ExeFile.query.filter_by(is_active=True).all()
+    return render_template('index.html', exe_files=exe_files)
 
 @app.route('/register', methods=['GET', 'POST'])
 def register():
@@ -168,6 +169,9 @@ def login():
             else:
                 session['user_id'] = user.id
                 session['access_token'] = access_token
+                session['username'] = user.username
+                session['user_points'] = user.points
+                session['is_admin'] = user.is_admin
                 return redirect(url_for('dashboard'))
         
         if request.is_json:
