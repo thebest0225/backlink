@@ -400,9 +400,8 @@ def admin_add_exe():
     
     return jsonify({'error': 'Invalid file type'}), 400
 
-# Initialize database and create admin user
-@app.before_first_request
-def create_tables():
+# Initialize database and create admin user function
+def init_database():
     db.create_all()
     
     # Create admin user if not exists
@@ -422,21 +421,6 @@ def create_tables():
 
 if __name__ == '__main__':
     with app.app_context():
-        db.create_all()
-        
-        # Create admin user if not exists
-        admin = User.query.filter_by(username='admin').first()
-        if not admin:
-            admin_password = hash_password('admin123')
-            admin = User(
-                username='admin',
-                email='admin@example.com',
-                password_hash=admin_password,
-                is_admin=True,
-                points=999999
-            )
-            db.session.add(admin)
-            db.session.commit()
-            print("Admin user created: username=admin, password=admin123")
+        init_database()
     
     app.run(host='0.0.0.0', port=5000, debug=True)
