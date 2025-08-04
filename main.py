@@ -813,35 +813,50 @@ def copy_attached_files():
     backlink_data_folder = os.path.join(app.config['UPLOAD_FOLDER'], 'backlink_data')
     attached_assets_folder = 'attached_assets'
     
+    # Check if attached_assets folder exists
+    if not os.path.exists(attached_assets_folder):
+        return jsonify({'error': 'attached_assets folder not found'}), 404
+    
     files_to_copy = [
-        'sites.json',
-        'login_sites.json', 
-        'site_success_methods.json',
-        'site_configs.json'
+        ('sites.json', 'sites'),
+        ('login_sites.json', 'login_sites'), 
+        ('site_success_methods.json', 'site_success_methods'),
+        ('site_configs.json', 'site_configs')
     ]
     
     copied_files = []
     errors = []
     
-    for filename in files_to_copy:
-        source_files = [f for f in os.listdir(attached_assets_folder) if f.startswith(filename.split('.')[0]) and f.endswith('.json')]
+    # Get all files in attached_assets folder
+    try:
+        attached_files = os.listdir(attached_assets_folder)
+    except Exception as e:
+        return jsonify({'error': f'Cannot read attached_assets folder: {str(e)}'}), 500
+    
+    for target_filename, prefix in files_to_copy:
+        # Find matching files (e.g., sites_1754314723246.json matches sites.json)
+        matching_files = [f for f in attached_files if f.startswith(prefix) and f.endswith('.json')]
         
-        if source_files:
-            source_file = source_files[0]  # Take the first matching file
+        if matching_files:
+            source_file = matching_files[0]  # Take the first matching file
             source_path = os.path.join(attached_assets_folder, source_file)
-            dest_path = os.path.join(backlink_data_folder, filename)
+            dest_path = os.path.join(backlink_data_folder, target_filename)
             
             try:
                 import shutil
                 shutil.copy2(source_path, dest_path)
-                copied_files.append(filename)
+                copied_files.append(target_filename)
+                print(f"Copied {source_file} to {target_filename}")
             except Exception as e:
-                errors.append(f'{filename}: {str(e)}')
+                errors.append(f'{target_filename}: {str(e)}')
+                print(f"Error copying {source_file}: {str(e)}")
+        else:
+            errors.append(f'{target_filename}: No matching file found (looking for {prefix}*.json)')
     
     return jsonify({
         'copied_files': copied_files,
         'errors': errors,
-        'message': f'Copied {len(copied_files)} files successfully'
+        'message': f'Copied {len(copied_files)} files successfully. Found files: {attached_files}'
     })
 
 # Initialize database and create admin user function
