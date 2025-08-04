@@ -121,6 +121,42 @@ class VpnFile(db.Model):
     file_path = db.Column(db.String(200), nullable=False)
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
 
+# Additional Models for JSON Management
+class BacklinkTarget(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    name = db.Column(db.String(100), nullable=False)
+    data = db.Column(db.Text, nullable=False)  # JSON string
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+    updated_at = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+
+class BacklinkKeyword(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    name = db.Column(db.String(100), nullable=False)
+    data = db.Column(db.Text, nullable=False)  # JSON string
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+    updated_at = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+
+class BacklinkContent(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    name = db.Column(db.String(100), nullable=False)
+    data = db.Column(db.Text, nullable=False)  # JSON string
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+    updated_at = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+
+class VpnConfig(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    name = db.Column(db.String(100), nullable=False)
+    data = db.Column(db.Text, nullable=False)  # JSON string
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+    updated_at = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+
+class VpnFile(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    name = db.Column(db.String(100), nullable=False)
+    filename = db.Column(db.String(100), nullable=False)
+    file_path = db.Column(db.String(200), nullable=False)
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+
 # Helper Functions
 def hash_password(password):
     return bcrypt.hashpw(password.encode('utf-8'), bcrypt.gensalt()).decode('utf-8')
@@ -453,6 +489,267 @@ def admin_add_exe():
         return jsonify({'message': 'Exe file added successfully'})
     
     return jsonify({'error': 'Invalid file type'}), 400
+
+# JSON Management API Routes
+@app.route('/api/admin/backlink_targets', methods=['GET', 'POST', 'PUT', 'DELETE'])
+def manage_backlink_targets():
+    if 'user_id' not in session:
+        return jsonify({'error': 'Unauthorized'}), 401
+    
+    admin = User.query.get(session['user_id'])
+    if not admin or not admin.is_admin:
+        return jsonify({'error': 'Admin access required'}), 403
+    
+    if request.method == 'GET':
+        targets = BacklinkTarget.query.all()
+        return jsonify([{
+            'id': t.id,
+            'name': t.name,
+            'data': json.loads(t.data),
+            'created_at': t.created_at.isoformat(),
+            'updated_at': t.updated_at.isoformat()
+        } for t in targets])
+    
+    elif request.method == 'POST':
+        data = request.get_json()
+        target = BacklinkTarget(
+            name=data['name'],
+            data=json.dumps(data['data'])
+        )
+        db.session.add(target)
+        db.session.commit()
+        return jsonify({'message': 'Target created successfully', 'id': target.id})
+    
+    elif request.method == 'PUT':
+        data = request.get_json()
+        target = BacklinkTarget.query.get(data['id'])
+        if target:
+            target.name = data['name']
+            target.data = json.dumps(data['data'])
+            target.updated_at = datetime.utcnow()
+            db.session.commit()
+            return jsonify({'message': 'Target updated successfully'})
+        return jsonify({'error': 'Target not found'}), 404
+    
+    elif request.method == 'DELETE':
+        target_id = request.get_json()['id']
+        target = BacklinkTarget.query.get(target_id)
+        if target:
+            db.session.delete(target)
+            db.session.commit()
+            return jsonify({'message': 'Target deleted successfully'})
+        return jsonify({'error': 'Target not found'}), 404
+
+@app.route('/api/admin/backlink_keywords', methods=['GET', 'POST', 'PUT', 'DELETE'])
+def manage_backlink_keywords():
+    if 'user_id' not in session:
+        return jsonify({'error': 'Unauthorized'}), 401
+    
+    admin = User.query.get(session['user_id'])
+    if not admin or not admin.is_admin:
+        return jsonify({'error': 'Admin access required'}), 403
+    
+    if request.method == 'GET':
+        keywords = BacklinkKeyword.query.all()
+        return jsonify([{
+            'id': k.id,
+            'name': k.name,
+            'data': json.loads(k.data),
+            'created_at': k.created_at.isoformat(),
+            'updated_at': k.updated_at.isoformat()
+        } for k in keywords])
+    
+    elif request.method == 'POST':
+        data = request.get_json()
+        keyword = BacklinkKeyword(
+            name=data['name'],
+            data=json.dumps(data['data'])
+        )
+        db.session.add(keyword)
+        db.session.commit()
+        return jsonify({'message': 'Keyword created successfully', 'id': keyword.id})
+    
+    elif request.method == 'PUT':
+        data = request.get_json()
+        keyword = BacklinkKeyword.query.get(data['id'])
+        if keyword:
+            keyword.name = data['name']
+            keyword.data = json.dumps(data['data'])
+            keyword.updated_at = datetime.utcnow()
+            db.session.commit()
+            return jsonify({'message': 'Keyword updated successfully'})
+        return jsonify({'error': 'Keyword not found'}), 404
+    
+    elif request.method == 'DELETE':
+        keyword_id = request.get_json()['id']
+        keyword = BacklinkKeyword.query.get(keyword_id)
+        if keyword:
+            db.session.delete(keyword)
+            db.session.commit()
+            return jsonify({'message': 'Keyword deleted successfully'})
+        return jsonify({'error': 'Keyword not found'}), 404
+
+@app.route('/api/admin/backlink_content', methods=['GET', 'POST', 'PUT', 'DELETE'])
+def manage_backlink_content():
+    if 'user_id' not in session:
+        return jsonify({'error': 'Unauthorized'}), 401
+    
+    admin = User.query.get(session['user_id'])
+    if not admin or not admin.is_admin:
+        return jsonify({'error': 'Admin access required'}), 403
+    
+    if request.method == 'GET':
+        contents = BacklinkContent.query.all()
+        return jsonify([{
+            'id': c.id,
+            'name': c.name,
+            'data': json.loads(c.data),
+            'created_at': c.created_at.isoformat(),
+            'updated_at': c.updated_at.isoformat()
+        } for c in contents])
+    
+    elif request.method == 'POST':
+        data = request.get_json()
+        content = BacklinkContent(
+            name=data['name'],
+            data=json.dumps(data['data'])
+        )
+        db.session.add(content)
+        db.session.commit()
+        return jsonify({'message': 'Content created successfully', 'id': content.id})
+    
+    elif request.method == 'PUT':
+        data = request.get_json()
+        content = BacklinkContent.query.get(data['id'])
+        if content:
+            content.name = data['name']
+            content.data = json.dumps(data['data'])
+            content.updated_at = datetime.utcnow()
+            db.session.commit()
+            return jsonify({'message': 'Content updated successfully'})
+        return jsonify({'error': 'Content not found'}), 404
+    
+    elif request.method == 'DELETE':
+        content_id = request.get_json()['id']
+        content = BacklinkContent.query.get(content_id)
+        if content:
+            db.session.delete(content)
+            db.session.commit()
+            return jsonify({'message': 'Content deleted successfully'})
+        return jsonify({'error': 'Content not found'}), 404
+
+@app.route('/api/admin/vpn_configs', methods=['GET', 'POST', 'PUT', 'DELETE'])
+def manage_vpn_configs():
+    if 'user_id' not in session:
+        return jsonify({'error': 'Unauthorized'}), 401
+    
+    admin = User.query.get(session['user_id'])
+    if not admin or not admin.is_admin:
+        return jsonify({'error': 'Admin access required'}), 403
+    
+    if request.method == 'GET':
+        configs = VpnConfig.query.all()
+        return jsonify([{
+            'id': v.id,
+            'name': v.name,
+            'data': json.loads(v.data),
+            'created_at': v.created_at.isoformat(),
+            'updated_at': v.updated_at.isoformat()
+        } for v in configs])
+    
+    elif request.method == 'POST':
+        data = request.get_json()
+        config = VpnConfig(
+            name=data['name'],
+            data=json.dumps(data['data'])
+        )
+        db.session.add(config)
+        db.session.commit()
+        return jsonify({'message': 'VPN config created successfully', 'id': config.id})
+    
+    elif request.method == 'PUT':
+        data = request.get_json()
+        config = VpnConfig.query.get(data['id'])
+        if config:
+            config.name = data['name']
+            config.data = json.dumps(data['data'])
+            config.updated_at = datetime.utcnow()
+            db.session.commit()
+            return jsonify({'message': 'VPN config updated successfully'})
+        return jsonify({'error': 'VPN config not found'}), 404
+    
+    elif request.method == 'DELETE':
+        config_id = request.get_json()['id']
+        config = VpnConfig.query.get(config_id)
+        if config:
+            db.session.delete(config)
+            db.session.commit()
+            return jsonify({'message': 'VPN config deleted successfully'})
+        return jsonify({'error': 'VPN config not found'}), 404
+
+@app.route('/api/admin/vpn_files', methods=['GET', 'POST', 'DELETE'])
+def manage_vpn_files():
+    if 'user_id' not in session:
+        return jsonify({'error': 'Unauthorized'}), 401
+    
+    admin = User.query.get(session['user_id'])
+    if not admin or not admin.is_admin:
+        return jsonify({'error': 'Admin access required'}), 403
+    
+    if request.method == 'GET':
+        files = VpnFile.query.all()
+        return jsonify([{
+            'id': f.id,
+            'name': f.name,
+            'filename': f.filename,
+            'created_at': f.created_at.isoformat()
+        } for f in files])
+    
+    elif request.method == 'POST':
+        if 'file' not in request.files:
+            return jsonify({'error': 'No file provided'}), 400
+        
+        file = request.files['file']
+        name = request.form.get('name', file.filename)
+        
+        if file and file.filename.lower().endswith('.ovpn'):
+            filename = secure_filename(file.filename)
+            vpn_folder = os.path.join(app.config['UPLOAD_FOLDER'], 'vpn')
+            os.makedirs(vpn_folder, exist_ok=True)
+            
+            file_path = os.path.join(vpn_folder, filename)
+            file.save(file_path)
+            
+            vpn_file = VpnFile(
+                name=name,
+                filename=filename,
+                file_path=file_path
+            )
+            db.session.add(vpn_file)
+            db.session.commit()
+            
+            return jsonify({'message': 'VPN file uploaded successfully', 'id': vpn_file.id})
+        
+        return jsonify({'error': 'Invalid file type. Only .ovpn files are allowed.'}), 400
+    
+    elif request.method == 'DELETE':
+        file_id = request.get_json()['id']
+        vpn_file = VpnFile.query.get(file_id)
+        if vpn_file:
+            if os.path.exists(vpn_file.file_path):
+                os.remove(vpn_file.file_path)
+            db.session.delete(vpn_file)
+            db.session.commit()
+            return jsonify({'message': 'VPN file deleted successfully'})
+        return jsonify({'error': 'VPN file not found'}), 404
+
+@app.route('/download_vpn/<int:file_id>')
+def download_vpn(file_id):
+    if 'user_id' not in session:
+        return redirect(url_for('login'))
+    
+    vpn_file = VpnFile.query.get_or_404(file_id)
+    return send_file(vpn_file.file_path, as_attachment=True, download_name=vpn_file.filename)
 
 # JSON Management API Routes
 @app.route('/api/admin/backlink_targets', methods=['GET', 'POST', 'PUT', 'DELETE'])

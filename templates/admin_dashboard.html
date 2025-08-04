@@ -753,96 +753,514 @@
         }
     }
 
-    // File management functions (placeholders for now)
+    // Global variables for managing current selections
+    let currentTargetId = null;
+    let currentKeywordId = null;
+    let currentContentId = null;
+    let currentVpnConfigId = null;
+
+    // Load data when switching to sections
+    document.querySelectorAll('.menu-link').forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // Remove active class from all links and sections
+            document.querySelectorAll('.menu-link').forEach(l => l.classList.remove('active'));
+            document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+            
+            // Add active class to clicked link
+            this.classList.add('active');
+            
+            // Show corresponding section
+            const sectionId = this.getAttribute('data-section');
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Load data for specific sections
+            if (sectionId === 'backlink-targets') {
+                loadTargets();
+            } else if (sectionId === 'backlink-keywords') {
+                loadKeywords();
+            } else if (sectionId === 'backlink-content') {
+                loadContent();
+            } else if (sectionId === 'vpn') {
+                loadVpnConfigs();
+                loadVpnFiles();
+            }
+        });
+    });
+
+    // Backlink Targets Management
+    function loadTargets() {
+        fetch('/api/admin/backlink_targets')
+            .then(response => response.json())
+            .then(data => {
+                const list = document.getElementById('targets-list');
+                list.innerHTML = '';
+                data.forEach(target => {
+                    const item = document.createElement('div');
+                    item.className = 'file-item';
+                    item.innerHTML = `
+                        <span>${target.name}</span>
+                        <div>
+                            <button class="btn btn-sm btn-primary" onclick="editTarget(${target.id})">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn btn-sm btn-danger" onclick="deleteTargetItem(${target.id})">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    `;
+                    list.appendChild(item);
+                });
+            });
+    }
+
     function addTarget() {
+        currentTargetId = null;
         document.getElementById('target-name').value = '';
-        document.getElementById('target-data').value = '';
+        document.getElementById('target-data').value = '{"url": "example.com", "authority": 85, "category": "tech"}';
+    }
+
+    function editTarget(id) {
+        fetch('/api/admin/backlink_targets')
+            .then(response => response.json())
+            .then(data => {
+                const target = data.find(t => t.id === id);
+                if (target) {
+                    currentTargetId = id;
+                    document.getElementById('target-name').value = target.name;
+                    document.getElementById('target-data').value = JSON.stringify(target.data, null, 2);
+                }
+            });
     }
 
     function saveTarget() {
         const name = document.getElementById('target-name').value;
-        const data = document.getElementById('target-data').value;
-        // TODO: Implement save functionality
-        alert('타겟 저장 기능은 곧 구현됩니다.');
-    }
-
-    function deleteTarget() {
-        if (confirm('정말 삭제하시겠습니까?')) {
-            // TODO: Implement delete functionality
-            alert('타겟 삭제 기능은 곧 구현됩니다.');
+        const dataText = document.getElementById('target-data').value;
+        
+        if (!name || !dataText) {
+            alert('이름과 데이터를 모두 입력해주세요.');
+            return;
+        }
+        
+        try {
+            const data = JSON.parse(dataText);
+            const method = currentTargetId ? 'PUT' : 'POST';
+            const payload = currentTargetId ? { id: currentTargetId, name, data } : { name, data };
+            
+            fetch('/api/admin/backlink_targets', {
+                method: method,
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            })
+            .then(response => response.json())
+            .then(result => {
+                alert(result.message);
+                loadTargets();
+                addTarget();
+            });
+        } catch (e) {
+            alert('잘못된 JSON 형식입니다.');
         }
     }
 
+    function deleteTargetItem(id) {
+        if (confirm('정말 삭제하시겠습니까?')) {
+            fetch('/api/admin/backlink_targets', {
+                method: 'DELETE',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ id: id })
+            })
+            .then(response => response.json())
+            .then(result => {
+                alert(result.message);
+                loadTargets();
+                addTarget();
+            });
+        }
+    }
+
+    // Backlink Keywords Management
+    function loadKeywords() {
+        fetch('/api/admin/backlink_keywords')
+            .then(response => response.json())
+            .then(data => {
+                const list = document.getElementById('keywords-list');
+                list.innerHTML = '';
+                data.forEach(keyword => {
+                    const item = document.createElement('div');
+                    item.className = 'file-item';
+                    item.innerHTML = `
+                        <span>${keyword.name}</span>
+                        <div>
+                            <button class="btn btn-sm btn-primary" onclick="editKeyword(${keyword.id})">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn btn-sm btn-danger" onclick="deleteKeywordItem(${keyword.id})">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    `;
+                    list.appendChild(item);
+                });
+            });
+    }
+
     function addKeyword() {
+        currentKeywordId = null;
         document.getElementById('keyword-name').value = '';
-        document.getElementById('keyword-data').value = '';
+        document.getElementById('keyword-data').value = '{"keywords": ["SEO", "백링크", "마케팅"], "difficulty": "medium"}';
+    }
+
+    function editKeyword(id) {
+        fetch('/api/admin/backlink_keywords')
+            .then(response => response.json())
+            .then(data => {
+                const keyword = data.find(k => k.id === id);
+                if (keyword) {
+                    currentKeywordId = id;
+                    document.getElementById('keyword-name').value = keyword.name;
+                    document.getElementById('keyword-data').value = JSON.stringify(keyword.data, null, 2);
+                }
+            });
     }
 
     function saveKeyword() {
         const name = document.getElementById('keyword-name').value;
-        const data = document.getElementById('keyword-data').value;
-        // TODO: Implement save functionality
-        alert('키워드 저장 기능은 곧 구현됩니다.');
-    }
-
-    function deleteKeyword() {
-        if (confirm('정말 삭제하시겠습니까?')) {
-            // TODO: Implement delete functionality
-            alert('키워드 삭제 기능은 곧 구현됩니다.');
+        const dataText = document.getElementById('keyword-data').value;
+        
+        if (!name || !dataText) {
+            alert('이름과 데이터를 모두 입력해주세요.');
+            return;
+        }
+        
+        try {
+            const data = JSON.parse(dataText);
+            const method = currentKeywordId ? 'PUT' : 'POST';
+            const payload = currentKeywordId ? { id: currentKeywordId, name, data } : { name, data };
+            
+            fetch('/api/admin/backlink_keywords', {
+                method: method,
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            })
+            .then(response => response.json())
+            .then(result => {
+                alert(result.message);
+                loadKeywords();
+                addKeyword();
+            });
+        } catch (e) {
+            alert('잘못된 JSON 형식입니다.');
         }
     }
 
+    function deleteKeywordItem(id) {
+        if (confirm('정말 삭제하시겠습니까?')) {
+            fetch('/api/admin/backlink_keywords', {
+                method: 'DELETE',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ id: id })
+            })
+            .then(response => response.json())
+            .then(result => {
+                alert(result.message);
+                loadKeywords();
+                addKeyword();
+            });
+        }
+    }
+
+    // Backlink Content Management
+    function loadContent() {
+        fetch('/api/admin/backlink_content')
+            .then(response => response.json())
+            .then(data => {
+                const list = document.getElementById('content-list');
+                list.innerHTML = '';
+                data.forEach(content => {
+                    const item = document.createElement('div');
+                    item.className = 'file-item';
+                    item.innerHTML = `
+                        <span>${content.name}</span>
+                        <div>
+                            <button class="btn btn-sm btn-primary" onclick="editContent(${content.id})">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn btn-sm btn-danger" onclick="deleteContentItem(${content.id})">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    `;
+                    list.appendChild(item);
+                });
+            });
+    }
+
     function addContent() {
+        currentContentId = null;
         document.getElementById('content-name').value = '';
-        document.getElementById('content-data').value = '';
+        document.getElementById('content-data').value = '{"title": "제목", "content": "본문 내용", "tags": ["tag1", "tag2"]}';
+    }
+
+    function editContent(id) {
+        fetch('/api/admin/backlink_content')
+            .then(response => response.json())
+            .then(data => {
+                const content = data.find(c => c.id === id);
+                if (content) {
+                    currentContentId = id;
+                    document.getElementById('content-name').value = content.name;
+                    document.getElementById('content-data').value = JSON.stringify(content.data, null, 2);
+                }
+            });
     }
 
     function saveContent() {
         const name = document.getElementById('content-name').value;
-        const data = document.getElementById('content-data').value;
-        // TODO: Implement save functionality
-        alert('원고 저장 기능은 곧 구현됩니다.');
-    }
-
-    function deleteContent() {
-        if (confirm('정말 삭제하시겠습니까?')) {
-            // TODO: Implement delete functionality
-            alert('원고 삭제 기능은 곧 구현됩니다.');
+        const dataText = document.getElementById('content-data').value;
+        
+        if (!name || !dataText) {
+            alert('이름과 데이터를 모두 입력해주세요.');
+            return;
+        }
+        
+        try {
+            const data = JSON.parse(dataText);
+            const method = currentContentId ? 'PUT' : 'POST';
+            const payload = currentContentId ? { id: currentContentId, name, data } : { name, data };
+            
+            fetch('/api/admin/backlink_content', {
+                method: method,
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            })
+            .then(response => response.json())
+            .then(result => {
+                alert(result.message);
+                loadContent();
+                addContent();
+            });
+        } catch (e) {
+            alert('잘못된 JSON 형식입니다.');
         }
     }
 
-    function addVpnConfig() {
-        document.getElementById('vpn-name').value = '';
-        document.getElementById('vpn-data').value = '';
+    function deleteContentItem(id) {
+        if (confirm('정말 삭제하시겠습니까?')) {
+            fetch('/api/admin/backlink_content', {
+                method: 'DELETE',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ id: id })
+            })
+            .then(response => response.json())
+            .then(result => {
+                alert(result.message);
+                loadContent();
+                addContent();
+            });
+        }
     }
 
-    function uploadOvpn() {
-        // TODO: Implement OVPN file upload
-        alert('OVPN 파일 업로드 기능은 곧 구현됩니다.');
+    // VPN Management
+    function loadVpnConfigs() {
+        fetch('/api/admin/vpn_configs')
+            .then(response => response.json())
+            .then(data => {
+                const list = document.getElementById('vpn-configs-list');
+                list.innerHTML = '';
+                data.forEach(config => {
+                    const item = document.createElement('div');
+                    item.className = 'file-item';
+                    item.innerHTML = `
+                        <span>${config.name}</span>
+                        <div>
+                            <button class="btn btn-sm btn-primary" onclick="editVpnConfig(${config.id})">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn btn-sm btn-danger" onclick="deleteVpnConfigItem(${config.id})">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    `;
+                    list.appendChild(item);
+                });
+            });
+    }
+
+    function loadVpnFiles() {
+        fetch('/api/admin/vpn_files')
+            .then(response => response.json())
+            .then(data => {
+                const list = document.getElementById('ovpn-files-list');
+                list.innerHTML = '';
+                data.forEach(file => {
+                    const item = document.createElement('div');
+                    item.className = 'file-item';
+                    item.innerHTML = `
+                        <span>${file.name}</span>
+                        <div>
+                            <button class="btn btn-sm btn-success" onclick="downloadVpnFile(${file.id})">
+                                <i class="fas fa-download"></i>
+                            </button>
+                            <button class="btn btn-sm btn-danger" onclick="deleteVpnFile(${file.id})">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    `;
+                    list.appendChild(item);
+                });
+            });
+    }
+
+    function addVpnConfig() {
+        currentVpnConfigId = null;
+        document.getElementById('vpn-name').value = '';
+        document.getElementById('vpn-data').value = '{"server": "vpn.example.com", "port": 1194, "protocol": "udp"}';
+    }
+
+    function editVpnConfig(id) {
+        fetch('/api/admin/vpn_configs')
+            .then(response => response.json())
+            .then(data => {
+                const config = data.find(v => v.id === id);
+                if (config) {
+                    currentVpnConfigId = id;
+                    document.getElementById('vpn-name').value = config.name;
+                    document.getElementById('vpn-data').value = JSON.stringify(config.data, null, 2);
+                }
+            });
     }
 
     function saveVpnConfig() {
         const name = document.getElementById('vpn-name').value;
-        const data = document.getElementById('vpn-data').value;
-        // TODO: Implement save functionality
-        alert('VPN 설정 저장 기능은 곧 구현됩니다.');
+        const dataText = document.getElementById('vpn-data').value;
+        
+        if (!name || !dataText) {
+            alert('이름과 데이터를 모두 입력해주세요.');
+            return;
+        }
+        
+        try {
+            const data = JSON.parse(dataText);
+            const method = currentVpnConfigId ? 'PUT' : 'POST';
+            const payload = currentVpnConfigId ? { id: currentVpnConfigId, name, data } : { name, data };
+            
+            fetch('/api/admin/vpn_configs', {
+                method: method,
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            })
+            .then(response => response.json())
+            .then(result => {
+                alert(result.message);
+                loadVpnConfigs();
+                addVpnConfig();
+            });
+        } catch (e) {
+            alert('잘못된 JSON 형식입니다.');
+        }
+    }
+
+    function deleteVpnConfigItem(id) {
+        if (confirm('정말 삭제하시겠습니까?')) {
+            fetch('/api/admin/vpn_configs', {
+                method: 'DELETE',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ id: id })
+            })
+            .then(response => response.json())
+            .then(result => {
+                alert(result.message);
+                loadVpnConfigs();
+                addVpnConfig();
+            });
+        }
+    }
+
+    function uploadOvpn() {
+        const input = document.createElement('input');
+        input.type = 'file';
+        input.accept = '.ovpn';
+        input.onchange = function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const formData = new FormData();
+                formData.append('file', file);
+                formData.append('name', file.name);
+                
+                fetch('/api/admin/vpn_files', {
+                    method: 'POST',
+                    body: formData
+                })
+                .then(response => response.json())
+                .then(result => {
+                    alert(result.message);
+                    loadVpnFiles();
+                });
+            }
+        };
+        input.click();
+    }
+
+    function downloadVpnFile(id) {
+        window.open(`/download_vpn/${id}`, '_blank');
+    }
+
+    function deleteVpnFile(id) {
+        if (confirm('정말 삭제하시겠습니까?')) {
+            fetch('/api/admin/vpn_files', {
+                method: 'DELETE',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ id: id })
+            })
+            .then(response => response.json())
+            .then(result => {
+                alert(result.message);
+                loadVpnFiles();
+            });
+        }
+    }
+
+    // Alias functions for compatibility with existing HTML
+    function deleteTarget() {
+        if (currentTargetId) {
+            deleteTargetItem(currentTargetId);
+        } else {
+            alert('편집할 타겟을 먼저 선택해주세요.');
+        }
+    }
+
+    function deleteKeyword() {
+        if (currentKeywordId) {
+            deleteKeywordItem(currentKeywordId);
+        } else {
+            alert('편집할 키워드를 먼저 선택해주세요.');
+        }
+    }
+
+    function deleteContent() {
+        if (currentContentId) {
+            deleteContentItem(currentContentId);
+        } else {
+            alert('편집할 원고를 먼저 선택해주세요.');
+        }
     }
 
     function deleteVpnConfig() {
-        if (confirm('정말 삭제하시겠습니까?')) {
-            // TODO: Implement delete functionality
-            alert('VPN 설정 삭제 기능은 곧 구현됩니다.');
+        if (currentVpnConfigId) {
+            deleteVpnConfigItem(currentVpnConfigId);
+        } else {
+            alert('편집할 VPN 설정을 먼저 선택해주세요.');
         }
     }
 
     function backupDatabase() {
-        // TODO: Implement database backup
         alert('데이터베이스 백업 기능은 곧 구현됩니다.');
     }
 
     function resetDatabase() {
         if (confirm('정말 데이터베이스를 초기화하시겠습니까? 이 작업은 되돌릴 수 없습니다.')) {
-            // TODO: Implement database reset
             alert('데이터베이스 초기화 기능은 곧 구현됩니다.');
         }
     }
