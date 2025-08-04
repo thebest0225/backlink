@@ -4,153 +4,641 @@
 {% block title %}관리자 대시보드{% endblock %}
 
 {% block content %}
-<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
-    <h1 class="h2">관리자 대시보드</h1>
-    <div class="btn-toolbar mb-2 mb-md-0">
-        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addExeModal">
-            <i class="fas fa-plus"></i> 소프트웨어 추가
-        </button>
-    </div>
-</div>
+<style>
+    .admin-container {
+        display: flex;
+        min-height: calc(100vh - 80px);
+        margin-top: 80px;
+    }
+    
+    .sidebar {
+        width: 250px;
+        background: var(--secondary-dark);
+        border-right: 1px solid var(--border-color);
+        padding: 2rem 0;
+        position: fixed;
+        height: calc(100vh - 80px);
+        overflow-y: auto;
+    }
+    
+    .sidebar-menu {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+    
+    .sidebar-menu li {
+        margin-bottom: 0.5rem;
+    }
+    
+    .sidebar-menu a {
+        display: flex;
+        align-items: center;
+        padding: 1rem 1.5rem;
+        color: var(--text-muted);
+        text-decoration: none;
+        transition: all 0.3s ease;
+        border-left: 3px solid transparent;
+    }
+    
+    .sidebar-menu a:hover, .sidebar-menu a.active {
+        color: var(--accent-gold);
+        background: var(--accent-dark);
+        border-left-color: var(--accent-gold);
+    }
+    
+    .sidebar-menu i {
+        margin-right: 0.75rem;
+        width: 20px;
+        text-align: center;
+    }
+    
+    .main-content {
+        margin-left: 250px;
+        padding: 2rem;
+        width: calc(100% - 250px);
+    }
+    
+    .content-section {
+        display: none;
+    }
+    
+    .content-section.active {
+        display: block;
+    }
+    
+    .page-header {
+        display: flex;
+        justify-content: between;
+        align-items: center;
+        margin-bottom: 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid var(--border-color);
+    }
+    
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+        margin-bottom: 2rem;
+    }
+    
+    .stat-card {
+        background: var(--gradient-primary);
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        padding: 1.5rem;
+        text-align: center;
+    }
+    
+    .stat-value {
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--accent-gold);
+        margin-bottom: 0.5rem;
+    }
+    
+    .stat-label {
+        color: var(--text-muted);
+        font-size: 0.9rem;
+    }
+    
+    .json-editor {
+        background: var(--accent-dark);
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        color: var(--text-primary);
+        font-family: 'Courier New', monospace;
+        min-height: 300px;
+        padding: 1rem;
+        resize: vertical;
+    }
+    
+    .file-list {
+        max-height: 400px;
+        overflow-y: auto;
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+    }
+    
+    .file-item {
+        display: flex;
+        justify-content: between;
+        align-items: center;
+        padding: 0.75rem 1rem;
+        border-bottom: 1px solid var(--border-color);
+        transition: background 0.3s ease;
+    }
+    
+    .file-item:hover {
+        background: var(--hover-color);
+    }
+    
+    .file-item:last-child {
+        border-bottom: none;
+    }
+    
+    .btn-group .btn {
+        margin-right: 0.5rem;
+    }
+</style>
 
-<!-- Stats Cards -->
-<div class="row mb-4">
-    <div class="col-md-3">
-        <div class="card bg-primary text-white">
-            <div class="card-body">
-                <h5>총 회원 수</h5>
-                <h2>{{ users|length }}</h2>
-            </div>
-        </div>
+<div class="admin-container">
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <ul class="sidebar-menu">
+            <li>
+                <a href="#dashboard" class="menu-link active" data-section="dashboard">
+                    <i class="fas fa-tachometer-alt"></i>
+                    대시보드
+                </a>
+            </li>
+            <li>
+                <a href="#users" class="menu-link" data-section="users">
+                    <i class="fas fa-users"></i>
+                    회원관리
+                </a>
+            </li>
+            <li>
+                <a href="#software" class="menu-link" data-section="software">
+                    <i class="fas fa-download"></i>
+                    소프트웨어관리
+                </a>
+            </li>
+            <li>
+                <a href="#backlink-targets" class="menu-link" data-section="backlink-targets">
+                    <i class="fas fa-bullseye"></i>
+                    백링크타겟관리
+                </a>
+            </li>
+            <li>
+                <a href="#backlink-keywords" class="menu-link" data-section="backlink-keywords">
+                    <i class="fas fa-key"></i>
+                    백링크키워드관리
+                </a>
+            </li>
+            <li>
+                <a href="#backlink-content" class="menu-link" data-section="backlink-content">
+                    <i class="fas fa-file-alt"></i>
+                    백링크원고관리
+                </a>
+            </li>
+            <li>
+                <a href="#vpn" class="menu-link" data-section="vpn">
+                    <i class="fas fa-shield-alt"></i>
+                    VPN관리
+                </a>
+            </li>
+            <li>
+                <a href="#settings" class="menu-link" data-section="settings">
+                    <i class="fas fa-cog"></i>
+                    설정
+                </a>
+            </li>
+        </ul>
     </div>
-    <div class="col-md-3">
-        <div class="card bg-success text-white">
-            <div class="card-body">
-                <h5>등록된 소프트웨어</h5>
-                <h2>{{ exe_files|length }}</h2>
-            </div>
-        </div>
-    </div>
-    <div class="col-md-3">
-        <div class="card bg-info text-white">
-            <div class="card-body">
-                <h5>활성 소프트웨어</h5>
-                <h2>{{ exe_files|selectattr('is_active')|list|length }}</h2>
-            </div>
-        </div>
-    </div>
-    <div class="col-md-3">
-        <div class="card bg-warning text-white">
-            <div class="card-body">
-                <h5>총 포인트</h5>
-                <h2>{{ users|sum(attribute='points') }}</h2>
-            </div>
-        </div>
-    </div>
-</div>
 
-<!-- User Management -->
-<div class="row">
-    <div class="col-12 mb-4">
-        <div class="card">
-            <div class="card-header">
-                <h5><i class="fas fa-users"></i> 회원 관리</h5>
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Dashboard Section -->
+        <div id="dashboard" class="content-section active">
+            <div class="page-header">
+                <h2><i class="fas fa-tachometer-alt"></i> 대시보드</h2>
             </div>
-            <div class="card-body">
-                <div class="table-responsive">
-                    <table class="table table-striped">
-                        <thead>
-                            <tr>
-                                <th>ID</th>
-                                <th>사용자명</th>
-                                <th>이메일</th>
-                                <th>포인트</th>
-                                <th>관리자</th>
-                                <th>가입일</th>
-                                <th>작업</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {% for user_item in users %}
-                            <tr>
-                                <td>{{ user_item.id }}</td>
-                                <td>{{ user_item.username }}</td>
-                                <td>{{ user_item.email }}</td>
-                                <td><span class="badge bg-primary">{{ user_item.points }}</span></td>
-                                <td>
-                                    {% if user_item.is_admin %}
-                                    <span class="badge bg-success">관리자</span>
-                                    {% else %}
-                                    <span class="badge bg-secondary">일반회원</span>
-                                    {% endif %}
-                                </td>
-                                <td>{{ user_item.created_at.strftime('%Y-%m-%d') }}</td>
-                                <td>
-                                    <button class="btn btn-sm btn-success" onclick="addPoints({{ user_item.id }})">
-                                        <i class="fas fa-plus"></i>
-                                    </button>
-                                    <button class="btn btn-sm btn-danger" onclick="deductPoints({{ user_item.id }})">
-                                        <i class="fas fa-minus"></i>
-                                    </button>
-                                </td>
-                            </tr>
-                            {% endfor %}
-                        </tbody>
-                    </table>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value">{{ users|length }}</div>
+                    <div class="stat-label">총 회원 수</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">{{ exe_files|length }}</div>
+                    <div class="stat-label">등록된 소프트웨어</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">{{ exe_files|selectattr('is_active')|list|length }}</div>
+                    <div class="stat-label">활성 소프트웨어</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">{{ users|sum(attribute='points') }}</div>
+                    <div class="stat-label">총 포인트</div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5>최근 가입 회원</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-dark table-sm">
+                                    <thead>
+                                        <tr>
+                                            <th>사용자명</th>
+                                            <th>가입일</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for user_item in users[-5:] %}
+                                        <tr>
+                                            <td>{{ user_item.username }}</td>
+                                            <td>{{ user_item.created_at.strftime('%m-%d') }}</td>
+                                        </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5>시스템 상태</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <span class="badge bg-success">서버 정상</span>
+                                <span class="badge bg-success">데이터베이스 정상</span>
+                            </div>
+                            <div class="mb-3">
+                                <span class="badge bg-info">업로드 폴더 용량: 정상</span>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
-</div>
 
-<!-- Software Management -->
-<div class="row">
-    <div class="col-12">
-        <div class="card">
-            <div class="card-header">
-                <h5><i class="fas fa-download"></i> 소프트웨어 관리</h5>
+        <!-- Users Section -->
+        <div id="users" class="content-section">
+            <div class="page-header">
+                <h2><i class="fas fa-users"></i> 회원관리</h2>
             </div>
-            <div class="card-body">
-                <div class="table-responsive">
-                    <table class="table table-striped">
-                        <thead>
-                            <tr>
-                                <th>ID</th>
-                                <th>이름</th>
-                                <th>설명</th>
-                                <th>필요 포인트</th>
-                                <th>상태</th>
-                                <th>등록일</th>
-                                <th>작업</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {% for exe in exe_files %}
-                            <tr>
-                                <td>{{ exe.id }}</td>
-                                <td>{{ exe.name }}</td>
-                                <td>{{ exe.description[:50] }}...</td>
-                                <td><span class="badge bg-warning">{{ exe.points_required }}</span></td>
-                                <td>
-                                    {% if exe.is_active %}
-                                    <span class="badge bg-success">활성</span>
-                                    {% else %}
-                                    <span class="badge bg-secondary">비활성</span>
-                                    {% endif %}
-                                </td>
-                                <td>{{ exe.created_at.strftime('%Y-%m-%d') }}</td>
-                                <td>
-                                    <button class="btn btn-sm btn-primary">
-                                        <i class="fas fa-edit"></i>
-                                    </button>
-                                    <button class="btn btn-sm btn-danger">
-                                        <i class="fas fa-trash"></i>
-                                    </button>
-                                </td>
-                            </tr>
-                            {% endfor %}
-                        </tbody>
-                    </table>
+            
+            <div class="card">
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-dark">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>사용자명</th>
+                                    <th>이메일</th>
+                                    <th>포인트</th>
+                                    <th>관리자</th>
+                                    <th>가입일</th>
+                                    <th>작업</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for user_item in users %}
+                                <tr>
+                                    <td>{{ user_item.id }}</td>
+                                    <td>{{ user_item.username }}</td>
+                                    <td>{{ user_item.email }}</td>
+                                    <td><span class="badge bg-primary">{{ user_item.points }}</span></td>
+                                    <td>
+                                        {% if user_item.is_admin %}
+                                        <span class="badge bg-success">관리자</span>
+                                        {% else %}
+                                        <span class="badge bg-secondary">일반회원</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>{{ user_item.created_at.strftime('%Y-%m-%d') }}</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-success" onclick="addPoints({{ user_item.id }})">
+                                            <i class="fas fa-plus"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-danger" onclick="deductPoints({{ user_item.id }})">
+                                            <i class="fas fa-minus"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Software Section -->
+        <div id="software" class="content-section">
+            <div class="page-header">
+                <h2><i class="fas fa-download"></i> 소프트웨어관리</h2>
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addExeModal">
+                    <i class="fas fa-plus"></i> 소프트웨어 추가
+                </button>
+            </div>
+            
+            <div class="card">
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-dark">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>이름</th>
+                                    <th>설명</th>
+                                    <th>필요 포인트</th>
+                                    <th>상태</th>
+                                    <th>등록일</th>
+                                    <th>작업</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for exe in exe_files %}
+                                <tr>
+                                    <td>{{ exe.id }}</td>
+                                    <td>{{ exe.name }}</td>
+                                    <td>{{ exe.description[:50] }}...</td>
+                                    <td><span class="badge bg-warning">{{ exe.points_required }}</span></td>
+                                    <td>
+                                        {% if exe.is_active %}
+                                        <span class="badge bg-success">활성</span>
+                                        {% else %}
+                                        <span class="badge bg-secondary">비활성</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>{{ exe.created_at.strftime('%Y-%m-%d') }}</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-primary">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-danger">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Backlink Targets Section -->
+        <div id="backlink-targets" class="content-section">
+            <div class="page-header">
+                <h2><i class="fas fa-bullseye"></i> 백링크타겟관리</h2>
+                <button class="btn btn-primary" onclick="addTarget()">
+                    <i class="fas fa-plus"></i> 타겟 추가
+                </button>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5>타겟 목록</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="file-list" id="targets-list">
+                                <!-- Dynamic content will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5>타겟 편집</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <label class="form-label">타겟명</label>
+                                <input type="text" class="form-control" id="target-name" placeholder="타겟명 입력">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">타겟 데이터 (JSON)</label>
+                                <textarea class="json-editor" id="target-data" placeholder='{"url": "example.com", "authority": 85, "category": "tech"}'></textarea>
+                            </div>
+                            <div class="btn-group">
+                                <button class="btn btn-success" onclick="saveTarget()">
+                                    <i class="fas fa-save"></i> 저장
+                                </button>
+                                <button class="btn btn-danger" onclick="deleteTarget()">
+                                    <i class="fas fa-trash"></i> 삭제
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Backlink Keywords Section -->
+        <div id="backlink-keywords" class="content-section">
+            <div class="page-header">
+                <h2><i class="fas fa-key"></i> 백링크키워드관리</h2>
+                <button class="btn btn-primary" onclick="addKeyword()">
+                    <i class="fas fa-plus"></i> 키워드 추가
+                </button>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5>키워드 목록</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="file-list" id="keywords-list">
+                                <!-- Dynamic content will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5>키워드 편집</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <label class="form-label">키워드셋명</label>
+                                <input type="text" class="form-control" id="keyword-name" placeholder="키워드셋명 입력">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">키워드 데이터 (JSON)</label>
+                                <textarea class="json-editor" id="keyword-data" placeholder='{"keywords": ["SEO", "백링크", "마케팅"], "difficulty": "medium"}'></textarea>
+                            </div>
+                            <div class="btn-group">
+                                <button class="btn btn-success" onclick="saveKeyword()">
+                                    <i class="fas fa-save"></i> 저장
+                                </button>
+                                <button class="btn btn-danger" onclick="deleteKeyword()">
+                                    <i class="fas fa-trash"></i> 삭제
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Backlink Content Section -->
+        <div id="backlink-content" class="content-section">
+            <div class="page-header">
+                <h2><i class="fas fa-file-alt"></i> 백링크원고관리</h2>
+                <button class="btn btn-primary" onclick="addContent()">
+                    <i class="fas fa-plus"></i> 원고 추가
+                </button>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5>원고 목록</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="file-list" id="content-list">
+                                <!-- Dynamic content will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5>원고 편집</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <label class="form-label">원고명</label>
+                                <input type="text" class="form-control" id="content-name" placeholder="원고명 입력">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">원고 데이터 (JSON)</label>
+                                <textarea class="json-editor" id="content-data" placeholder='{"title": "제목", "content": "본문 내용", "tags": ["tag1", "tag2"]}'></textarea>
+                            </div>
+                            <div class="btn-group">
+                                <button class="btn btn-success" onclick="saveContent()">
+                                    <i class="fas fa-save"></i> 저장
+                                </button>
+                                <button class="btn btn-danger" onclick="deleteContent()">
+                                    <i class="fas fa-trash"></i> 삭제
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- VPN Section -->
+        <div id="vpn" class="content-section">
+            <div class="page-header">
+                <h2><i class="fas fa-shield-alt"></i> VPN관리</h2>
+                <div>
+                    <button class="btn btn-primary" onclick="addVpnConfig()">
+                        <i class="fas fa-plus"></i> JSON 설정 추가
+                    </button>
+                    <button class="btn btn-success ms-2" onclick="uploadOvpn()">
+                        <i class="fas fa-upload"></i> OVPN 파일 업로드
+                    </button>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card mb-3">
+                        <div class="card-header">
+                            <h5>VPN 설정 파일 (JSON)</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="file-list" id="vpn-configs-list">
+                                <!-- Dynamic content will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h5>OVPN 파일</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="file-list" id="ovpn-files-list">
+                                <!-- Dynamic content will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5>VPN 설정 편집</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <label class="form-label">설정명</label>
+                                <input type="text" class="form-control" id="vpn-name" placeholder="VPN 설정명 입력">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">VPN 설정 (JSON)</label>
+                                <textarea class="json-editor" id="vpn-data" placeholder='{"server": "vpn.example.com", "port": 1194, "protocol": "udp"}'></textarea>
+                            </div>
+                            <div class="btn-group">
+                                <button class="btn btn-success" onclick="saveVpnConfig()">
+                                    <i class="fas fa-save"></i> 저장
+                                </button>
+                                <button class="btn btn-danger" onclick="deleteVpnConfig()">
+                                    <i class="fas fa-trash"></i> 삭제
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Section -->
+        <div id="settings" class="content-section">
+            <div class="page-header">
+                <h2><i class="fas fa-cog"></i> 설정</h2>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5>시스템 설정</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <label class="form-label">최대 파일 업로드 크기 (MB)</label>
+                                <input type="number" class="form-control" value="16">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">기본 포인트 지급량</label>
+                                <input type="number" class="form-control" value="0">
+                            </div>
+                            <button class="btn btn-primary">설정 저장</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5>데이터베이스 관리</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <button class="btn btn-warning" onclick="backupDatabase()">
+                                    <i class="fas fa-database"></i> 데이터베이스 백업
+                                </button>
+                            </div>
+                            <div class="mb-3">
+                                <button class="btn btn-danger" onclick="resetDatabase()">
+                                    <i class="fas fa-exclamation-triangle"></i> 데이터베이스 초기화
+                                </button>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -192,4 +680,171 @@
         </div>
     </div>
 </div>
+
+<script>
+    // Sidebar navigation
+    document.querySelectorAll('.menu-link').forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // Remove active class from all links and sections
+            document.querySelectorAll('.menu-link').forEach(l => l.classList.remove('active'));
+            document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+            
+            // Add active class to clicked link
+            this.classList.add('active');
+            
+            // Show corresponding section
+            const sectionId = this.getAttribute('data-section');
+            document.getElementById(sectionId).classList.add('active');
+        });
+    });
+
+    // Point management functions
+    function addPoints(userId) {
+        const amount = prompt('추가할 포인트를 입력하세요:');
+        if (amount && !isNaN(amount)) {
+            fetch('/api/admin/add_points', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    user_id: userId,
+                    amount: parseInt(amount),
+                    description: '관리자 포인트 추가'
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.message) {
+                    alert('포인트가 추가되었습니다.');
+                    location.reload();
+                } else {
+                    alert('오류가 발생했습니다.');
+                }
+            });
+        }
+    }
+
+    function deductPoints(userId) {
+        const amount = prompt('차감할 포인트를 입력하세요:');
+        if (amount && !isNaN(amount)) {
+            fetch('/api/admin/deduct_points', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    user_id: userId,
+                    amount: parseInt(amount),
+                    description: '관리자 포인트 차감'
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.message) {
+                    alert('포인트가 차감되었습니다.');
+                    location.reload();
+                } else {
+                    alert('오류가 발생했습니다.');
+                }
+            });
+        }
+    }
+
+    // File management functions (placeholders for now)
+    function addTarget() {
+        document.getElementById('target-name').value = '';
+        document.getElementById('target-data').value = '';
+    }
+
+    function saveTarget() {
+        const name = document.getElementById('target-name').value;
+        const data = document.getElementById('target-data').value;
+        // TODO: Implement save functionality
+        alert('타겟 저장 기능은 곧 구현됩니다.');
+    }
+
+    function deleteTarget() {
+        if (confirm('정말 삭제하시겠습니까?')) {
+            // TODO: Implement delete functionality
+            alert('타겟 삭제 기능은 곧 구현됩니다.');
+        }
+    }
+
+    function addKeyword() {
+        document.getElementById('keyword-name').value = '';
+        document.getElementById('keyword-data').value = '';
+    }
+
+    function saveKeyword() {
+        const name = document.getElementById('keyword-name').value;
+        const data = document.getElementById('keyword-data').value;
+        // TODO: Implement save functionality
+        alert('키워드 저장 기능은 곧 구현됩니다.');
+    }
+
+    function deleteKeyword() {
+        if (confirm('정말 삭제하시겠습니까?')) {
+            // TODO: Implement delete functionality
+            alert('키워드 삭제 기능은 곧 구현됩니다.');
+        }
+    }
+
+    function addContent() {
+        document.getElementById('content-name').value = '';
+        document.getElementById('content-data').value = '';
+    }
+
+    function saveContent() {
+        const name = document.getElementById('content-name').value;
+        const data = document.getElementById('content-data').value;
+        // TODO: Implement save functionality
+        alert('원고 저장 기능은 곧 구현됩니다.');
+    }
+
+    function deleteContent() {
+        if (confirm('정말 삭제하시겠습니까?')) {
+            // TODO: Implement delete functionality
+            alert('원고 삭제 기능은 곧 구현됩니다.');
+        }
+    }
+
+    function addVpnConfig() {
+        document.getElementById('vpn-name').value = '';
+        document.getElementById('vpn-data').value = '';
+    }
+
+    function uploadOvpn() {
+        // TODO: Implement OVPN file upload
+        alert('OVPN 파일 업로드 기능은 곧 구현됩니다.');
+    }
+
+    function saveVpnConfig() {
+        const name = document.getElementById('vpn-name').value;
+        const data = document.getElementById('vpn-data').value;
+        // TODO: Implement save functionality
+        alert('VPN 설정 저장 기능은 곧 구현됩니다.');
+    }
+
+    function deleteVpnConfig() {
+        if (confirm('정말 삭제하시겠습니까?')) {
+            // TODO: Implement delete functionality
+            alert('VPN 설정 삭제 기능은 곧 구현됩니다.');
+        }
+    }
+
+    function backupDatabase() {
+        // TODO: Implement database backup
+        alert('데이터베이스 백업 기능은 곧 구현됩니다.');
+    }
+
+    function resetDatabase() {
+        if (confirm('정말 데이터베이스를 초기화하시겠습니까? 이 작업은 되돌릴 수 없습니다.')) {
+            // TODO: Implement database reset
+            alert('데이터베이스 초기화 기능은 곧 구현됩니다.');
+        }
+    }
+</script>
 {% endblock %}
