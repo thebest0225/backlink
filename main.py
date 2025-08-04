@@ -27,6 +27,8 @@ app.config['MAX_CONTENT_LENGTH'] = 16 * 1024 * 1024  # 16MB max file size
 # Create upload directories
 os.makedirs(app.config['UPLOAD_FOLDER'], exist_ok=True)
 os.makedirs(app.config['EXE_FOLDER'], exist_ok=True)
+os.makedirs(os.path.join(app.config['UPLOAD_FOLDER'], 'backlink_data'), exist_ok=True)
+os.makedirs(os.path.join(app.config['UPLOAD_FOLDER'], 'vpn'), exist_ok=True)
 
 db = SQLAlchemy(app)
 cors = CORS(app)
@@ -713,6 +715,134 @@ def download_vpn(file_id):
 
     vpn_file = VpnFile.query.get_or_404(file_id)
     return send_file(vpn_file.file_path, as_attachment=True, download_name=vpn_file.filename)
+
+# JSON File Management Routes for Backlink Target Management
+@app.route('/api/admin/json_files', methods=['GET', 'POST', 'PUT', 'DELETE'])
+def manage_json_files():
+    if 'user_id' not in session:
+        return jsonify({'error': 'Unauthorized'}), 401
+
+    admin = User.query.get(session['user_id'])
+    if not admin or not admin.is_admin:
+        return jsonify({'error': 'Admin access required'}), 403
+
+    backlink_data_folder = os.path.join(app.config['UPLOAD_FOLDER'], 'backlink_data')
+    
+    if request.method == 'GET':
+        # List all JSON files in backlink_data folder
+        files = []
+        if os.path.exists(backlink_data_folder):
+            for filename in os.listdir(backlink_data_folder):
+                if filename.endswith('.json'):
+                    file_path = os.path.join(backlink_data_folder, filename)
+                    try:
+                        with open(file_path, 'r', encoding='utf-8') as f:
+                            data = json.load(f)
+                        files.append({
+                            'name': filename,
+                            'size': os.path.getsize(file_path),
+                            'modified': datetime.fromtimestamp(os.path.getmtime(file_path)).isoformat(),
+                            'data': data
+                        })
+                    except Exception as e:
+                        files.append({
+                            'name': filename,
+                            'size': os.path.getsize(file_path),
+                            'modified': datetime.fromtimestamp(os.path.getmtime(file_path)).isoformat(),
+                            'error': str(e)
+                        })
+        return jsonify(files)
+
+    elif request.method == 'POST':
+        # Create or update JSON file
+        data = request.get_json()
+        filename = data.get('filename')
+        content = data.get('content')
+        
+        if not filename or not filename.endswith('.json'):
+            return jsonify({'error': 'Invalid filename. Must end with .json'}), 400
+        
+        file_path = os.path.join(backlink_data_folder, filename)
+        try:
+            with open(file_path, 'w', encoding='utf-8') as f:
+                json.dump(content, f, ensure_ascii=False, indent=2)
+            return jsonify({'message': f'{filename} saved successfully'})
+        except Exception as e:
+            return jsonify({'error': f'Failed to save file: {str(e)}'}), 500
+
+    elif request.method == 'PUT':
+        # Update existing JSON file
+        data = request.get_json()
+        filename = data.get('filename')
+        content = data.get('content')
+        
+        file_path = os.path.join(backlink_data_folder, filename)
+        if not os.path.exists(file_path):
+            return jsonify({'error': 'File not found'}), 404
+        
+        try:
+            with open(file_path, 'w', encoding='utf-8') as f:
+                json.dump(content, f, ensure_ascii=False, indent=2)
+            return jsonify({'message': f'{filename} updated successfully'})
+        except Exception as e:
+            return jsonify({'error': f'Failed to update file: {str(e)}'}), 500
+
+    elif request.method == 'DELETE':
+        filename = request.get_json().get('filename')
+        file_path = os.path.join(backlink_data_folder, filename)
+        
+        if not os.path.exists(file_path):
+            return jsonify({'error': 'File not found'}), 404
+        
+        try:
+            os.remove(file_path)
+            return jsonify({'message': f'{filename} deleted successfully'})
+        except Exception as e:
+            return jsonify({'error': f'Failed to delete file: {str(e)}'}), 500
+
+@app.route('/api/admin/copy_attached_files', methods=['POST'])
+def copy_attached_files():
+    """Copy attached JSON files to backlink_data folder"""
+    if 'user_id' not in session:
+        return jsonify({'error': 'Unauthorized'}), 401
+
+    admin = User.query.get(session['user_id'])
+    if not admin or not admin.is_admin:
+        return jsonify({'error': 'Admin access required'}), 403
+
+    backlink_data_folder = os.path.join(app.config['UPLOAD_FOLDER'], 'backlink_data')
+    attached_assets_folder = 'attached_assets'
+    
+    files_to_copy = [
+        'sites.json',
+        'login_sites.json', 
+        'site_success_methods.json',
+        'site_configs.json'
+    ]
+    
+    copied_files = []
+    errors = []
+    
+    for filename in files_to_copy:
+        source_files = [f for f in os.listdir(attached_assets_folder) if f.startswith(filename.split('.')[0]) and f.endswith('.json')]
+        
+        if source_files:
+            source_file = source_files[0]  # Take the first matching file
+            source_path = os.path.join(attached_assets_folder, source_file)
+            dest_path = os.path.join(backlink_data_folder, filename)
+            
+            try:
+                import shutil
+                shutil.copy2(source_path, dest_path)
+                copied_files.append(filename)
+            except Exception as e:
+                errors.append(f'{filename}: {str(e)}')
+    
+    return jsonify({
+        'copied_files': copied_files,
+        'errors': errors,
+        'message': f'Copied {len(copied_files)} files successfully'
+    })
 
 # Initialize database and create admin user function
 def init_database():
