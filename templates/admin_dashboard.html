@@ -846,6 +846,9 @@
                             <br><small class="text-muted">${sizeInKB} KB</small>
                         </div>
                         <div>
+                            <button class="btn btn-sm btn-success me-1" onclick="copyFileUrl('${file.name}')" title="URL 복사">
+                                <i class="fas fa-copy"></i>
+                            </button>
                             <button class="btn btn-sm btn-primary" onclick="editJsonFile('${file.name}')">
                                 <i class="fas fa-edit"></i>
                             </button>
@@ -965,6 +968,30 @@
         document.getElementById('json-filename').value = '';
         document.getElementById('json-content').value = '';
         document.getElementById('json-editor-title').textContent = 'JSON 파일 편집';
+    }
+
+    function copyFileUrl(filename) {
+        const baseUrl = window.location.origin;
+        const fileUrl = `${baseUrl}/uploads/backlink_data/${filename}`;
+        
+        navigator.clipboard.writeText(fileUrl).then(function() {
+            // 성공 피드백 표시
+            const btn = event.target.closest('button');
+            const originalIcon = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-check"></i>';
+            btn.classList.remove('btn-success');
+            btn.classList.add('btn-info');
+            
+            setTimeout(() => {
+                btn.innerHTML = originalIcon;
+                btn.classList.remove('btn-info');
+                btn.classList.add('btn-success');
+            }, 1000);
+            
+            console.log('URL 복사됨:', fileUrl);
+        }).catch(function(err) {
+            alert('URL 복사 실패: ' + err);
+        });
     }
 
     function addTarget() {
