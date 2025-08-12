@@ -112,6 +112,8 @@
         min-height: 300px;
         padding: 1rem;
         resize: vertical;
+        width: 100%;
+        box-sizing: border-box;
     }
     
     .file-list {
@@ -416,11 +418,11 @@
                         <div class="card-body">
                             <div class="mb-3">
                                 <label class="form-label">파일명</label>
-                                <input type="text" class="form-control" id="json-filename" placeholder="filename.json">
+                                <input type="text" class="form-control" id="json-filename" placeholder="filename.json" style="width: 100%;">
                             </div>
                             <div class="mb-3">
                                 <label class="form-label">JSON 내용</label>
-                                <textarea class="json-editor" id="json-content" rows="20" placeholder='{"key": "value"}'></textarea>
+                                <textarea class="json-editor" id="json-content" rows="20" placeholder='{"key": "value"}' style="width: 100%; resize: vertical;"></textarea>
                             </div>
                             <div class="btn-group">
                                 <button class="btn btn-success" onclick="saveJsonFile()">
