@@ -717,6 +717,18 @@ def download_vpn(file_id):
     vpn_file = VpnFile.query.get_or_404(file_id)
     return send_file(vpn_file.file_path, as_attachment=True, download_name=vpn_file.filename)
 
+@app.route('/uploads/backlink_data/<filename>')
+def serve_backlink_json(filename):
+    """Serve JSON files from uploads/backlink_data folder"""
+    try:
+        file_path = os.path.join(app.config['UPLOAD_FOLDER'], 'backlink_data', filename)
+        if os.path.exists(file_path) and filename.endswith('.json'):
+            return send_file(file_path, mimetype='application/json')
+        else:
+            return jsonify({'error': 'File not found'}), 404
+    except Exception as e:
+        return jsonify({'error': str(e)}), 500
+
 # JSON File Management Routes for Backlink Target Management
 @app.route('/api/admin/json_files', methods=['GET', 'POST', 'PUT', 'DELETE'])
 def manage_json_files():
