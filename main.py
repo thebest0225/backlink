@@ -123,6 +123,13 @@ class VpnFile(db.Model):
     file_path = db.Column(db.String(200), nullable=False)
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
 
+class SupportLog(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False)
+    question = db.Column(db.Text, nullable=False)
+    ai_response = db.Column(db.Text, nullable=False)
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+
 # Helper Functions
 def hash_password(password):
     return bcrypt.hashpw(password.encode('utf-8'), bcrypt.gensalt()).decode('utf-8')
@@ -254,6 +261,13 @@ def dashboard():
     config_files = ConfigFile.query.filter_by(user_id=user.id).all()
 
     return render_template('dashboard.html', user=user, exe_files=exe_files, config_files=config_files)
+
+@app.route('/support')
+def support():
+    if 'user_id' not in session:
+        return redirect(url_for('login'))
+    
+    return render_template('support_chat.html')
 
 @app.route('/admin_dashboard')
 def admin_dashboard():
@@ -728,6 +742,68 @@ def serve_backlink_json(filename):
             return jsonify({'error': 'File not found'}), 404
     except Exception as e:
         return jsonify({'error': str(e)}), 500
+
+@app.route('/api/support/chat', methods=['POST'])
+def support_chat():
+    """AI-powered automatic support response system"""
+    if 'user_id' not in session:
+        return jsonify({'error': 'Unauthorized'}), 401
+    
+    data = request.get_json()
+    user_question = data.get('question', '').strip()
+    
+    if not user_question:
+        return jsonify({'error': '질문을 입력해주세요.'}), 400
+    
+    # AI 자동응답 로직
+    ai_response = generate_ai_support_response(user_question)
+    
+    # 응답 로그 저장 (옵션)
+    user = User.query.get(session['user_id'])
+    support_log = SupportLog(
+        user_id=user.id,
+        question=user_question,
+        ai_response=ai_response
+    )
+    db.session.add(support_log)
+    db.session.commit()
+    
+    return jsonify({
+        'response': ai_response,
+        'timestamp': datetime.utcnow().isoformat()
+    })
+
+def generate_ai_support_response(question):
+    """Generate AI response for support questions"""
+    question_lower = question.lower()
+    
+    # 자주 묻는 질문들에 대한 응답
+    faq_responses = {
+        '포인트': '포인트는 소프트웨어 다운로드에 사용됩니다. 관리자에게 포인트 추가를 요청하시거나, 이벤트를 통해 얻으실 수 있습니다.',
+        '다운로드': '소프트웨어 다운로드는 충분한 포인트가 있을 때 가능합니다. 소프트웨어 스토어에서 원하는 프로그램을 선택하세요.',
+        '회원가입': '회원가입은 메인 페이지에서 가능합니다. 사용자명, 이메일, 비밀번호를 입력하여 가입하세요.',
+        '로그인': '등록된 사용자명과 비밀번호로 로그인할 수 있습니다. 비밀번호를 잊으신 경우 관리자에게 문의하세요.',
+        '백링크': '백링크 관련 기능은 관리자 전용입니다. JSON 파일 관리 및 타겟 사이트 설정이 가능합니다.',
+        'vpn': 'VPN 파일은 관리자가 업로드한 .ovpn 파일을 다운로드하여 사용할 수 있습니다.',
+        '업로드': '설정 파일(.txt, .json, .cfg, .ini, .conf)을 업로드할 수 있습니다. 대시보드에서 파일 관리가 가능합니다.',
+        '관리자': '관리자 계정: admin / admin123 으로 로그인하여 관리 기능을 사용할 수 있습니다.',
+        '지원': '기술지원이 필요하시면 이 채팅창을 통해 질문해주세요. AI가 자동으로 응답해드립니다.'
+    }
+    
+    # 키워드 매칭으로 응답 생성
+    for keyword, response in faq_responses.items():
+        if keyword in question_lower:
+            return response
+    
+    # 기본 응답
+    if '어떻게' in question_lower or 'how' in question_lower:
+        return '자세한 사용법은 다음과 같습니다:\n1. 회원가입 후 로그인\n2. 포인트 충전 (관리자 문의)\n3. 소프트웨어 스토어에서 다운로드\n4. 설정 파일 업로드/관리\n\n더 구체적인 질문이 있으시면 말씀해주세요.'
+    
+    elif '문제' in question_lower or '오류' in question_lower or 'error' in question_lower:
+        return '문제가 발생하셨다면:\n1. 브라우저 새로고침 시도\n2. 로그아웃 후 재로그인\n3. 포인트 잔액 확인\n4. 파일 형식 확인 (.exe, .ovpn, .json 등)\n\n문제가 지속되면 구체적인 오류 메시지를 알려주세요.'
+    
+    else:
+        return '안녕하세요! 자동 지원 시스템입니다.\n\n주요 기능:\n• 소프트웨어 다운로드\n• 포인트 관리\n• 파일 업로드/관리\n• VPN 파일 다운로드\n• 백링크 관리 (관리자)\n\n구체적인 질문을 해주시면 더 정확한 답변을 드릴 수 있습니다.'
 
 # JSON File Management Routes for Backlink Target Management
 @app.route('/api/admin/json_files', methods=['GET', 'POST', 'PUT', 'DELETE'])
