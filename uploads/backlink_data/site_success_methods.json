@@ -1,0 +1,713 @@
+{
+  "0e5d5b964e02": {
+    "url": "https://www.dutchstore.kr/bbs/write.php?bo_table=ja_info",
+    "selectors": {
+      "title": "[name=\"wr_subject\"]",
+      "content": "[name=\"wr_content\"]",
+      "name": "[name=\"wr_name\"]",
+      "password": "[name=\"wr_password\"]",
+      "email": "#wr_email",
+      "homepage": "input[name=\"wr_homepage\"]",
+      "captcha": "input[name=\"captcha_key\"]",
+      "checkboxes": [
+        "input[type=\"checkbox\"]"
+      ],
+      "submit": "input[type=\"submit\"]"
+    },
+    "method": "korean_board",
+    "last_success": "2025-08-04T14:33:19.041173",
+    "success_count": 1,
+    "final_url": "https://www.dutchstore.kr/bbs/board.php?bo_table=ja_info&wr_id=69124",
+    "process_time": 0,
+    "settings": {
+      "captcha_enabled": true,
+      "agree_checkbox": true,
+      "html_checkbox": true,
+      "debug_mode": false
+    },
+    "checkbox_processed": true,
+    "fields_filled": [
+      "title",
+      "content",
+      "name",
+      "password",
+      "email",
+      "homepage",
+      "captcha",
+      "checkboxes",
+      "submit"
+    ],
+    "site_key": "0e5d5b964e02"
+  },
+  "e97897536512": {
+    "url": "http://hp001.shop-websrepublic.co.kr/bbs/write.php?bo_table=reser",
+    "selectors": {
+      "title": "#wr_subject",
+      "content": "SmartEditor2[0]",
+      "name": "[name=\"wr_name\"]",
+      "password": "[name=\"wr_password\"]",
+      "homepage": "input[name=\"wr_homepage\"]",
+      "link2": "input[name=\"wr_link2\"]",
+      "email": "#wr_email",
+      "html_checkboxes": [
+        "input[name*=\"html\"]",
+        "input[name*=\"html\"]"
+      ],
+      "captcha": "input[name=\"captcha_key\"]",
+      "submit": "input[type=\"submit\"]"
+    },
+    "method": "korean_board",
+    "last_success": "2025-08-04T15:55:34.723365",
+    "success_count": 2,
+    "final_url": "http://hp001.shop-websrepublic.co.kr/bbs/board.php?bo_table=reser&wr_id=687826",
+    "process_time": 0,
+    "settings": {
+      "captcha_enabled": true,
+      "agree_checkbox": true,
+      "html_checkbox": true,
+      "debug_mode": false
+    },
+    "checkbox_processed": true,
+    "fields_filled": [
+      "title",
+      "content",
+      "name",
+      "password",
+      "homepage",
+      "link2",
+      "email",
+      "html_checkboxes",
+      "captcha",
+      "submit"
+    ],
+    "site_key": "e97897536512"
+  },
+  "32497d398f1d": {
+    "url": "http://jcsad.kr/bbs/write.php?bo_table=qa",
+    "selectors": {
+      "title": "[name=\"wr_subject\"]",
+      "content": "SmartEditor2[0]",
+      "name": "[name=\"wr_name\"]",
+      "password": "[name=\"wr_password\"]",
+      "tel": "sibling>input (텍스트: CONTACT US\n043)535-1980\n평일 09시 - 18시\n토,일,공휴일 휴무)",
+      "homepage": "input[name=\"wr_homepage\"]",
+      "link2": "input[name=\"wr_link2\"]",
+      "email": "#wr_email",
+      "html_checkboxes": [
+        "input[name*=\"html\"]"
+      ],
+      "captcha": "input[name=\"captcha_key\"]",
+      "submit": "button[type=\"submit\"]"
+    },
+    "method": "korean_board",
+    "last_success": "2025-08-04T14:47:15.213866",
+    "success_count": 1,
+    "final_url": "http://jcsad.kr/bbs/board.php?bo_table=qa&wr_id=310559",
+    "process_time": 0,
+    "settings": {
+      "captcha_enabled": true,
+      "agree_checkbox": true,
+      "html_checkbox": true,
+      "debug_mode": false
+    },
+    "checkbox_processed": true,
+    "fields_filled": [
+      "title",
+      "content",
+      "name",
+      "password",
+      "tel",
+      "homepage",
+      "link2",
+      "email",
+      "html_checkboxes",
+      "captcha",
+      "submit"
+    ],
+    "site_key": "32497d398f1d"
+  },
+  "3b7a34da7e5f": {
+    "url": "http://kquail.co.kr/kquail/write.php?bo_table=bd_06",
+    "selectors": {
+      "title": "[name=\"wr_subject\"]",
+      "content": "[name=\"wr_content\"]",
+      "name": "[name=\"wr_name\"]",
+      "password": "[name=\"wr_password\"]",
+      "homepage": "input[name=\"wr_homepage\"]",
+      "email": "#wr_email",
+      "recaptcha": "g-recaptcha-response",
+      "submit": "input[type=\"submit\"]"
+    },
+    "method": "korean_board",
+    "last_success": "2025-08-04T14:53:13.164201",
+    "success_count": 1,
+    "final_url": "http://kquail.co.kr/kquail/board.php?bo_table=bd_06&wr_id=8668",
+    "process_time": 0,
+    "settings": {
+      "captcha_enabled": true,
+      "agree_checkbox": false,
+      "html_checkbox": true,
+      "debug_mode": false
+    },
+    "checkbox_processed": false,
+    "fields_filled": [
+      "title",
+      "content",
+      "name",
+      "password",
+      "homepage",
+      "email",
+      "recaptcha",
+      "submit"
+    ],
+    "site_key": "3b7a34da7e5f"
+  },
+  "bb37653fce05": {
+    "url": "http://kumnaragold.com/bbs/write.php?bo_table=product4",
+    "selectors": {
+      "title": "[name=\"wr_subject\"]",
+      "html_checkboxes": [
+        "javascript_forced"
+      ],
+      "content": "[name=\"wr_content\"]",
+      "name": "[name=\"wr_name\"]",
+      "password": "[name=\"wr_password\"]",
+      "homepage": "input[name=\"wr_homepage\"]",
+      "email": "[name='wr_email']",
+      "checkboxes": [
+        "input[type=\"checkbox\"]"
+      ],
+      "captcha": "input[name=\"wr_key\"]",
+      "submit": "#btn_submit"
+    },
+    "method": "korean_board",
+    "last_success": "2025-08-04T14:57:48.865238",
+    "success_count": 1,
+    "final_url": "http://kumnaragold.com/bbs/board.php?bo_table=product4&wr_id=39209&page=0&sfl=&stx=&sst=&sod=&spt=0&page=0",
+    "process_time": 0,
+    "settings": {
+      "captcha_enabled": true,
+      "agree_checkbox": true,
+      "html_checkbox": true,
+      "debug_mode": false
+    },
+    "checkbox_processed": true,
+    "fields_filled": [
+      "title",
+      "html_checkboxes",
+      "content",
+      "name",
+      "password",
+      "homepage",
+      "email",
+      "checkboxes",
+      "captcha",
+      "submit"
+    ],
+    "site_key": "bb37653fce05"
+  },
+  "cde705d4ec5c": {
+    "url": "http://lianits.co.kr/gbbs/bbs/write.php?bo_table=customer03",
+    "selectors": {
+      "title": "[name=\"wr_subject\"]",
+      "content": "iframe[0]",
+      "name": "[name=\"wr_name\"]",
+      "password": "[name=\"wr_password\"]",
+      "email": "[name='wr_email']",
+      "html_checkboxes": [
+        "input[name*=\"html\"]"
+      ],
+      "captcha": "input[name=\"wr_key\"]",
+      "submit": "#btn_submit"
+    },
+    "method": "korean_board",
+    "last_success": "2025-08-04T15:03:17.219781",
+    "success_count": 1,
+    "final_url": "http://lianits.co.kr/gbbs/bbs/board.php?bo_table=customer03&wr_id=8099&page=0&sca=&sfl=&stx=&sst=&sod=&spt=0&page=0",
+    "process_time": 0,
+    "settings": {
+      "captcha_enabled": true,
+      "agree_checkbox": true,
+      "html_checkbox": true,
+      "debug_mode": false
+    },
+    "checkbox_processed": true,
+    "fields_filled": [
+      "title",
+      "content",
+      "name",
+      "password",
+      "email",
+      "html_checkboxes",
+      "captcha",
+      "submit"
+    ],
+    "site_key": "cde705d4ec5c"
+  },
+  "ad8cb59ab687": {
+    "url": "http://nune.kr/bbs/write.php?bo_table=notice",
+    "selectors": {
+      "title": "[name=\"wr_subject\"]",
+      "content": "[name=\"wr_content\"]",
+      "name": "[name=\"wr_name\"]",
+      "password": "[name=\"wr_password\"]",
+      "homepage": "input[name=\"wr_homepage\"]",
+      "email": "#wr_email",
+      "captcha": "input[name=\"captcha_key\"]",
+      "submit": "input[type=\"submit\"]"
+    },
+    "method": "korean_board",
+    "last_success": "2025-08-04T15:09:02.517894",
+    "success_count": 1,
+    "final_url": "http://nune.kr/bbs/board.php?bo_table=notice&wr_id=491778",
+    "process_time": 0,
+    "settings": {
+      "captcha_enabled": true,
+      "agree_checkbox": false,
+      "html_checkbox": true,
+      "debug_mode": false
+    },
+    "checkbox_processed": false,
+    "fields_filled": [
+      "title",
+      "content",
+      "name",
+      "password",
+      "homepage",
+      "email",
+      "captcha",
+      "submit"
+    ],
+    "site_key": "ad8cb59ab687"
+  },
+  "f58f5ab77266": {
+    "url": "http://pl218.gp114.net/bbs/write.php?bo_table=ptgallery",
+    "selectors": {
+      "title": "[name=\"wr_subject\"]",
+      "html_checkboxes": [
+        "javascript_forced",
+        "input[name*=\"html\"]"
+      ],
+      "content": "[name=\"wr_content\"]",
+      "name": "[name=\"wr_name\"]",
+      "password": "[name=\"wr_password\"]",
+      "homepage": "input[name=\"wr_homepage\"]",
+      "link2": "input[name=\"wr_link2\"]",
+      "email": "#wr_email",
+      "captcha": "input[name=\"captcha_key\"]",
+      "submit": "input[type=\"submit\"]"
+    },
+    "method": "korean_board",
+    "last_success": "2025-08-04T15:12:22.197650",
+    "success_count": 1,
+    "final_url": "http://pl218.gp114.net/bbs/board.php?bo_table=ptgallery&wr_id=639496",
+    "process_time": 0,
+    "settings": {
+      "captcha_enabled": true,
+      "agree_checkbox": true,
+      "html_checkbox": true,
+      "debug_mode": false
+    },
+    "checkbox_processed": true,
+    "fields_filled": [
+      "title",
+      "html_checkboxes",
+      "content",
+      "name",
+      "password",
+      "homepage",
+      "link2",
+      "email",
+      "captcha",
+      "submit"
+    ],
+    "site_key": "f58f5ab77266"
+  },
+  "42e9ce4cdbf5": {
+    "url": "http://s-somang.or.kr/bbs/write.php?bo_table=sub0403",
+    "selectors": {
+      "title": "[name=\"wr_subject\"]",
+      "captcha": "input[name=\"captcha_key\"]",
+      "content": "SmartEditor2[0]",
+      "name": "[name=\"wr_name\"]",
+      "password": "[name=\"wr_password\"]",
+      "submit": "input[type=\"submit\"]"
+    },
+    "method": "korean_board",
+    "last_success": "2025-08-04T18:02:20.167903",
+    "success_count": 2,
+    "final_url": "http://hp001.shop-websrepublic.co.kr/bbs/board.php?bo_table=reser&wr_id=688297",
+    "process_time": 0,
+    "settings": {
+      "captcha_enabled": true,
+      "agree_checkbox": true,
+      "html_checkbox": true,
+      "debug_mode": false
+    },
+    "checkbox_processed": true,
+    "fields_filled": [
+      "title",
+      "captcha",
+      "content",
+      "name",
+      "password",
+      "submit"
+    ],
+    "site_key": "42e9ce4cdbf5"
+  },
+  "cc1594ee42ad": {
+    "url": "http://solnaru.co.kr/bbs/write.php?bo_table=hoo2",
+    "selectors": {
+      "title": "[name=\"wr_subject\"]",
+      "submit": "button[type=\"submit\"]"
+    },
+    "method": "korean_board",
+    "last_success": "2025-08-04T17:16:05.805124",
+    "success_count": 2,
+    "final_url": "https://bbs.kr.christianitydaily.com/?bo_table=minister",
+    "process_time": 0,
+    "settings": {
+      "captcha_enabled": true,
+      "agree_checkbox": true,
+      "html_checkbox": true,
+      "debug_mode": false
+    },
+    "checkbox_processed": true,
+    "fields_filled": [
+      "title",
+      "submit"
+    ],
+    "site_key": "cc1594ee42ad"
+  },
+  "b0e747e8a22d": {
+    "url": "http://trsystem.co.kr/bbs/write.php?bo_table=b0404",
+    "selectors": {
+      "title": "[name=\"wr_subject\"]",
+      "captcha": "input[name=\"captcha_key\"]",
+      "content": "[name=\"wr_content\"]",
+      "name": "[name=\"wr_name\"]",
+      "password": "[name=\"wr_password\"]",
+      "homepage": "input[name=\"wr_homepage\"]",
+      "email": "#wr_email",
+      "submit": "input[type=\"submit\"]"
+    },
+    "method": "korean_board",
+    "last_success": "2025-08-04T15:31:41.045342",
+    "success_count": 1,
+    "final_url": "http://trsystem.co.kr/bbs/board.php?bo_table=b0404&wr_id=64360",
+    "process_time": 0,
+    "settings": {
+      "captcha_enabled": true,
+      "agree_checkbox": false,
+      "html_checkbox": true,
+      "debug_mode": false
+    },
+    "checkbox_processed": false,
+    "fields_filled": [
+      "title",
+      "captcha",
+      "content",
+      "name",
+      "password",
+      "homepage",
+      "email",
+      "submit"
+    ],
+    "site_key": "b0e747e8a22d"
+  },
+  "0ee4977774c0": {
+    "url": "http://tycr.pnidev.kr/pbbs/bbs/write.php?bo_table=inquiry",
+    "selectors": {
+      "title": "[name=\"wr_subject\"]",
+      "captcha": "input[name=\"captcha_key\"]",
+      "content": "iframe[0]",
+      "name": "[name=\"wr_name\"]",
+      "password": "[name=\"wr_password\"]",
+      "homepage": "input[name=\"wr_homepage\"]",
+      "link2": "input[name=\"wr_link2\"]",
+      "email": "#wr_email",
+      "html_checkboxes": [
+        "input[name*=\"html\"]",
+        "input[name*=\"html\"]"
+      ],
+      "submit": "button[type=\"submit\"]"
+    },
+    "method": "korean_board",
+    "last_success": "2025-08-04T15:48:07.524686",
+    "success_count": 1,
+    "final_url": "http://tycr.pnidev.kr/pbbs/bbs/board.php?bo_table=inquiry&wr_id=33",
+    "process_time": 0,
+    "settings": {
+      "captcha_enabled": true,
+      "agree_checkbox": true,
+      "html_checkbox": true,
+      "debug_mode": false
+    },
+    "checkbox_processed": true,
+    "fields_filled": [
+      "title",
+      "captcha",
+      "content",
+      "name",
+      "password",
+      "homepage",
+      "link2",
+      "email",
+      "html_checkboxes",
+      "submit"
+    ],
+    "site_key": "0ee4977774c0"
+  },
+  "b14c2b5692ce": {
+    "url": "http://www.bckorea.net/bbs/write.php?bo_table=notice",
+    "selectors": {
+      "title": "[name=\"wr_subject\"]",
+      "html_checkboxes": [
+        "input[name*=\"html\"]:not(:checked)"
+      ],
+      "content": "[name=\"wr_content\"]",
+      "name": "[name=\"wr_name\"]",
+      "password": "[name=\"wr_password\"]",
+      "submit": "button[class*=\"submit\"]"
+    },
+    "method": "korean_board",
+    "last_success": "2025-08-04T15:56:40.376659",
+    "success_count": 1,
+    "final_url": "http://hschangae.com/bbs/write.php?bo_table=free",
+    "process_time": 0,
+    "settings": {
+      "captcha_enabled": true,
+      "agree_checkbox": true,
+      "html_checkbox": true,
+      "debug_mode": false
+    },
+    "checkbox_processed": true,
+    "fields_filled": [
+      "title",
+      "html_checkboxes",
+      "content",
+      "name",
+      "password",
+      "submit"
+    ],
+    "site_key": "b14c2b5692ce"
+  },
+  "9f383038b635": {
+    "url": "http://www.cholee.co.kr/bbs/write.php?bo_table=free",
+    "selectors": {
+      "title": "[name=\"wr_subject\"]",
+      "content": "[name=\"wr_content\"]",
+      "name": "[name=\"wr_name\"]",
+      "password": "[name=\"wr_password\"]",
+      "homepage": "input[name=\"wr_homepage\"]",
+      "link2": "input[name=\"wr_link2\"]",
+      "email": "#pp_ol_id",
+      "captcha": "input[name=\"captcha_key\"]",
+      "submit": "input[type=\"submit\"]"
+    },
+    "method": "korean_board",
+    "last_success": "2025-08-04T18:15:49.182624",
+    "success_count": 2,
+    "final_url": "https://hostinfo.cafe24.com/overTraffic/503.html?dmonster510.cafe24.com",
+    "process_time": 0,
+    "settings": {
+      "captcha_enabled": true,
+      "agree_checkbox": false,
+      "html_checkbox": true,
+      "debug_mode": false
+    },
+    "checkbox_processed": false,
+    "fields_filled": [
+      "title",
+      "content",
+      "name",
+      "password",
+      "homepage",
+      "link2",
+      "email",
+      "captcha",
+      "submit"
+    ],
+    "site_key": "9f383038b635"
+  },
+  "4abf70c66526": {
+    "url": "http://www.eden.gsall.co.kr/bbs/bbs/write.php?bo_table=use",
+    "selectors": {
+      "title": "[name=\"wr_subject\"]",
+      "html_checkboxes": [
+        "javascript_forced",
+        "javascript_forced"
+      ],
+      "content": "[name=\"wr_content\"]",
+      "name": "[name=\"wr_name\"]",
+      "password": "[name=\"wr_password\"]",
+      "homepage": "input[name=\"wr_homepage\"]",
+      "email": "#wr_email",
+      "checkboxes": [
+        "input[type=\"checkbox\"]"
+      ],
+      "captcha": "input[name=\"wr_key\"]",
+      "link2": "input[name=\"wr_link2\"]",
+      "submit": "#btn_submit"
+    },
+    "method": "korean_board",
+    "last_success": "2025-08-04T16:20:47.516704",
+    "success_count": 1,
+    "final_url": "http://jckwak.com/bbs/write.php?w=r&bo_table=Q_A&wr_id=643",
+    "process_time": 0,
+    "settings": {
+      "captcha_enabled": true,
+      "agree_checkbox": true,
+      "html_checkbox": true,
+      "debug_mode": false
+    },
+    "checkbox_processed": true,
+    "fields_filled": [
+      "title",
+      "html_checkboxes",
+      "content",
+      "name",
+      "password",
+      "homepage",
+      "email",
+      "checkboxes",
+      "captcha",
+      "link2",
+      "submit"
+    ],
+    "site_key": "4abf70c66526"
+  },
+  "f268059274bf": {
+    "url": "http://mailtouch.co.kr/sir/bbs/write.php?bo_table=pcphone_help",
+    "selectors": {
+      "title": "[name=\"wr_subject\"]",
+      "content": "[name=\"wr_content\"]",
+      "name": "[name=\"wr_name\"]",
+      "password": "[name=\"wr_password\"]",
+      "email": "#wr_email",
+      "homepage": "input[name=\"wr_homepage\"]",
+      "captcha": "input[name=\"captcha_key\"]",
+      "checkboxes": [
+        "input[type=\"checkbox\"]"
+      ],
+      "submit": "input[type=\"submit\"]"
+    },
+    "method": "korean_board",
+    "last_success": "2025-08-04T16:35:18.310616",
+    "success_count": 1,
+    "final_url": "https://www.dutchstore.kr/bbs/board.php?bo_table=ja_info&wr_id=69181",
+    "process_time": 0,
+    "settings": {
+      "captcha_enabled": true,
+      "agree_checkbox": true,
+      "html_checkbox": true,
+      "debug_mode": false
+    },
+    "checkbox_processed": true,
+    "fields_filled": [
+      "title",
+      "content",
+      "name",
+      "password",
+      "email",
+      "homepage",
+      "captcha",
+      "checkboxes",
+      "submit"
+    ],
+    "site_key": "f268059274bf"
+  },
+  "4103a2a0fd93": {
+    "url": "http://gwguide.com/bbs/write.php?bo_table=online",
+    "selectors": {
+      "title": "[name=\"wr_subject\"]",
+      "content": "SmartEditor2[0]",
+      "name": "[name=\"wr_name\"]",
+      "password": "[name=\"wr_password\"]",
+      "homepage": "input[name=\"wr_homepage\"]",
+      "link2": "input[name=\"wr_link2\"]",
+      "email": "#wr_email",
+      "html_checkboxes": [
+        "input[name*=\"html\"]",
+        "input[name*=\"html\"]",
+        "input[name*=\"html\"]",
+        "input[name*=\"html\"]"
+      ],
+      "captcha": "input[name=\"captcha_key\"]",
+      "submit": "input[type=\"submit\"]"
+    },
+    "method": "korean_board",
+    "last_success": "2025-08-04T17:56:53.079590",
+    "success_count": 2,
+    "final_url": "http://s-somang.or.kr/bbs/board.php?bo_table=sub0403&wr_id=6994",
+    "process_time": 0,
+    "settings": {
+      "captcha_enabled": true,
+      "agree_checkbox": true,
+      "html_checkbox": true,
+      "debug_mode": false
+    },
+    "checkbox_processed": true,
+    "fields_filled": [
+      "title",
+      "content",
+      "name",
+      "password",
+      "homepage",
+      "link2",
+      "email",
+      "html_checkboxes",
+      "captcha",
+      "submit"
+    ],
+    "site_key": "4103a2a0fd93"
+  },
+  "c074065757c9": {
+    "url": "http://www.lawfirmh.com/bbs/write.php?bo_table=free",
+    "selectors": {
+      "title": "[name=\"wr_subject\"]",
+      "submit": "input[value*=\"완료\"]"
+    },
+    "method": "korean_board",
+    "last_success": "2025-08-04T16:56:54.536793",
+    "success_count": 1,
+    "final_url": "http://hp001.shop-websrepublic.co.kr/bbs/write.php?bo_table=reser",
+    "process_time": 0,
+    "settings": {
+      "captcha_enabled": true,
+      "agree_checkbox": true,
+      "html_checkbox": true,
+      "debug_mode": false
+    },
+    "checkbox_processed": true,
+    "fields_filled": [
+      "title",
+      "submit"
+    ],
+    "site_key": "c074065757c9"
+  },
+  "50c458469222": {
+    "url": "https://www.yesanmarathon.co.kr/bbs/write.php?bo_table=free",
+    "selectors": {
+      "title": "[name=\"wr_subject\"]",
+      "submit": "#btn_submit"
+    },
+    "method": "korean_board",
+    "last_success": "2025-08-04T18:42:18.164419",
+    "success_count": 1,
+    "final_url": "https://newyorkmoa.com/bbs/write.php?bo_table=ad",
+    "process_time": 0,
+    "settings": {
+      "captcha_enabled": true,
+      "agree_checkbox": false,
+      "html_checkbox": true,
+      "debug_mode": false
+    },
+    "checkbox_processed": false,
+    "fields_filled": [
+      "title",
+      "submit"
+    ],
+    "site_key": "50c458469222"
+  }
+}
