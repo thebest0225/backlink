@@ -8,6 +8,7 @@ import os
 import json
 from datetime import datetime, timedelta
 import bcrypt
+import shutil # shutil 모듈 추가
 
 app = Flask(__name__)
 app.config['SECRET_KEY'] = 'your-secret-key-change-this'
@@ -727,7 +728,7 @@ def manage_json_files():
         return jsonify({'error': 'Admin access required'}), 403
 
     backlink_data_folder = os.path.join(app.config['UPLOAD_FOLDER'], 'backlink_data')
-    
+
     if request.method == 'GET':
         # List all JSON files in backlink_data folder
         files = []
@@ -758,10 +759,10 @@ def manage_json_files():
         data = request.get_json()
         filename = data.get('filename')
         content = data.get('content')
-        
+
         if not filename or not filename.endswith('.json'):
             return jsonify({'error': 'Invalid filename. Must end with .json'}), 400
-        
+
         file_path = os.path.join(backlink_data_folder, filename)
         try:
             with open(file_path, 'w', encoding='utf-8') as f:
@@ -775,11 +776,11 @@ def manage_json_files():
         data = request.get_json()
         filename = data.get('filename')
         content = data.get('content')
-        
+
         file_path = os.path.join(backlink_data_folder, filename)
         if not os.path.exists(file_path):
             return jsonify({'error': 'File not found'}), 404
-        
+
         try:
             with open(file_path, 'w', encoding='utf-8') as f:
                 json.dump(content, f, ensure_ascii=False, indent=2)
@@ -790,10 +791,10 @@ def manage_json_files():
     elif request.method == 'DELETE':
         filename = request.get_json().get('filename')
         file_path = os.path.join(backlink_data_folder, filename)
-        
+
         if not os.path.exists(file_path):
             return jsonify({'error': 'File not found'}), 404
-        
+
         try:
             os.remove(file_path)
             return jsonify({'message': f'{filename} deleted successfully'})
@@ -806,58 +807,84 @@ def copy_attached_files():
     if 'user_id' not in session:
         return jsonify({'error': 'Unauthorized'}), 401
 
-    admin = User.query.get(session['user_id'])
-    if not admin or not admin.is_admin:
-        return jsonify({'error': 'Admin access required'}), 403
-
-    backlink_data_folder = os.path.join(app.config['UPLOAD_FOLDER'], 'backlink_data')
-    attached_assets_folder = 'attached_assets'
-    
-    # Check if attached_assets folder exists
-    if not os.path.exists(attached_assets_folder):
-        return jsonify({'error': 'attached_assets folder not found'}), 404
-    
-    files_to_copy = [
-        ('sites.json', 'sites'),
-        ('login_sites.json', 'login_sites'), 
-        ('site_success_methods.json', 'site_success_methods'),
-        ('site_configs.json', 'site_configs')
-    ]
-    
-    copied_files = []
-    errors = []
-    
-    # Get all files in attached_assets folder
     try:
-        attached_files = os.listdir(attached_assets_folder)
+        admin = User.query.get(session['user_id'])
+        if not admin or not admin.is_admin:
+            return jsonify({'error': 'Admin access required'}), 403
+
+        attached_folder = 'attached_assets'
+        backlink_data_folder = 'uploads/backlink_data'
+
+        # Create backlink_data folder if it doesn't exist
+        os.makedirs(backlink_data_folder, exist_ok=True)
+
+        # Target filenames to look for
+        target_files = {
+            'sites.json': 'sites_',
+            'login_sites.json': 'login_sites_',
+            'site_success_methods.json': 'site_success_methods_',
+            'site_configs.json': 'site_configs_'
+        }
+
+        copied_files = []
+        errors = []
+
+        if not os.path.exists(attached_folder):
+            return jsonify({'error': f'첨부 파일 폴더를 찾을 수 없습니다: {attached_folder}'}), 404
+
+        # List all files in attached folder for debugging
+        attached_files_list = os.listdir(attached_folder)
+        print(f"첨부 폴더의 파일들: {attached_files_list}")
+
+        for target_filename, prefix in target_files.items():
+            # Find files that start with the prefix
+            matching_files = []
+            for filename in attached_files_list:
+                if filename.startswith(prefix) and filename.endswith('.json'):
+                    matching_files.append(filename)
+
+            print(f"{target_filename}에 대한 매칭 파일들: {matching_files}")
+
+            if matching_files:
+                # Use the most recent file (assuming timestamp in filename)
+                source_file = max(matching_files)
+                source_path = os.path.join(attached_folder, source_file)
+                dest_path = os.path.join(backlink_data_folder, target_filename)
+
+                try:
+                    # Check if source file exists and is readable
+                    if not os.path.exists(source_path):
+                        errors.append(f'{target_filename}: 소스 파일을 찾을 수 없습니다 ({source_path})')
+                        continue
+
+                    # Copy file
+                    shutil.copy2(source_path, dest_path)
+                    copied_files.append(target_filename)
+                    print(f"복사 성공: {source_file} → {target_filename}")
+
+                except PermissionError as e:
+                    errors.append(f'{target_filename}: 권한 오류 - {str(e)}')
+                    print(f"권한 오류: {source_file}: {str(e)}")
+                except Exception as e:
+                    errors.append(f'{target_filename}: 복사 오류 - {str(e)}')
+                    print(f"복사 오류: {source_file}: {str(e)}")
+            else:
+                errors.append(f'{target_filename}: 매칭되는 파일을 찾을 수 없습니다 (찾는 패턴: {prefix}*.json)')
+
+        message = f'복사 완료: {len(copied_files)}개 파일'
+        if errors:
+            message += f', 오류: {len(errors)}개'
+
+        return jsonify({
+            'copied_files': copied_files,
+            'errors': errors,
+            'message': message,
+            'attached_files_list': attached_files_list  # 디버깅용
+        })
+
     except Exception as e:
-        return jsonify({'error': f'Cannot read attached_assets folder: {str(e)}'}), 500
-    
-    for target_filename, prefix in files_to_copy:
-        # Find matching files (e.g., sites_1754314723246.json matches sites.json)
-        matching_files = [f for f in attached_files if f.startswith(prefix) and f.endswith('.json')]
-        
-        if matching_files:
-            source_file = matching_files[0]  # Take the first matching file
-            source_path = os.path.join(attached_assets_folder, source_file)
-            dest_path = os.path.join(backlink_data_folder, target_filename)
-            
-            try:
-                import shutil
-                shutil.copy2(source_path, dest_path)
-                copied_files.append(target_filename)
-                print(f"Copied {source_file} to {target_filename}")
-            except Exception as e:
-                errors.append(f'{target_filename}: {str(e)}')
-                print(f"Error copying {source_file}: {str(e)}")
-        else:
-            errors.append(f'{target_filename}: No matching file found (looking for {prefix}*.json)')
-    
-    return jsonify({
-        'copied_files': copied_files,
-        'errors': errors,
-        'message': f'Copied {len(copied_files)} files successfully. Found files: {attached_files}'
-    })
+        print(f"복사 함수 전체 오류: {str(e)}")
+        return jsonify({'error': f'복사 중 오류가 발생했습니다: {str(e)}'}), 500
 
 # Initialize database and create admin user function
 def init_database():
