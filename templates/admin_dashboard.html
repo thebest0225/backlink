@@ -971,7 +971,7 @@
     }
 
     function copyFileUrl(filename) {
-        const baseUrl = window.location.origin;
+        const baseUrl = 'https://b.blackkeypro.com';
         const fileUrl = `${baseUrl}/uploads/backlink_data/${filename}`;
         
         navigator.clipboard.writeText(fileUrl).then(function() {
