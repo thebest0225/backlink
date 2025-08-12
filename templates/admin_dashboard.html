@@ -19,6 +19,42 @@
         position: fixed;
         height: calc(100vh - 80px);
         overflow-y: auto;
+        z-index: 1000;
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+    }
+    
+    .sidebar.show {
+        transform: translateX(0);
+    }
+    
+    .sidebar-overlay {
+        position: fixed;
+        top: 80px;
+        left: 0;
+        width: 100%;
+        height: calc(100vh - 80px);
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 999;
+        display: none;
+    }
+    
+    .sidebar-overlay.show {
+        display: block;
+    }
+    
+    .sidebar-toggle {
+        display: none;
+        position: fixed;
+        top: 90px;
+        left: 10px;
+        z-index: 1001;
+        background: var(--accent-gold);
+        color: var(--primary-dark);
+        border: none;
+        padding: 0.5rem;
+        border-radius: 8px;
+        font-size: 1.2rem;
     }
     
     .sidebar-menu {
@@ -57,6 +93,127 @@
         margin-left: 250px;
         padding: 2rem;
         width: calc(100% - 250px);
+        transition: margin-left 0.3s ease;
+    }
+    
+    /* Mobile Responsive */
+    @media (max-width: 992px) {
+        .sidebar {
+            width: 280px;
+            transform: translateX(-100%);
+        }
+        
+        .sidebar-toggle {
+            display: block;
+        }
+        
+        .main-content {
+            margin-left: 0;
+            width: 100%;
+            padding: 1rem;
+        }
+        
+        .page-header {
+            margin-left: 50px;
+        }
+        
+        .stats-grid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+        
+        .btn-group {
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .btn-group .btn {
+            width: 100%;
+            margin-right: 0;
+        }
+        
+        .json-editor {
+            min-height: 200px;
+        }
+    }
+    
+    @media (max-width: 768px) {
+        .sidebar {
+            width: 260px;
+        }
+        
+        .main-content {
+            padding: 0.5rem;
+        }
+        
+        .page-header {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-left: 50px;
+        }
+        
+        .stats-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .card-body {
+            padding: 1rem;
+        }
+        
+        .table-responsive {
+            font-size: 0.8rem;
+        }
+        
+        .file-item {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0.5rem;
+        }
+        
+        .file-item > div:last-child {
+            width: 100%;
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .file-item .btn {
+            flex: 1;
+            font-size: 0.8rem;
+            padding: 0.4rem;
+        }
+    }
+    
+    @media (max-width: 480px) {
+        .sidebar {
+            width: 240px;
+        }
+        
+        .page-header h2 {
+            font-size: 1.25rem;
+        }
+        
+        .stat-card {
+            padding: 1rem;
+        }
+        
+        .stat-value {
+            font-size: 1.5rem;
+        }
+        
+        .btn {
+            font-size: 0.8rem;
+            padding: 0.5rem;
+        }
+        
+        .form-control {
+            font-size: 0.9rem;
+        }
+        
+        .json-editor {
+            font-size: 0.8rem;
+            min-height: 150px;
+        }
     }
     
     .content-section {
@@ -146,8 +303,16 @@
 </style>
 
 <div class="admin-container">
+    <!-- Mobile Sidebar Toggle -->
+    <button class="sidebar-toggle" onclick="toggleSidebar()">
+        <i class="fas fa-bars"></i>
+    </button>
+    
+    <!-- Sidebar Overlay -->
+    <div class="sidebar-overlay" onclick="closeSidebar()"></div>
+    
     <!-- Sidebar -->
-    <div class="sidebar">
+    <div class="sidebar" id="sidebar">
         <ul class="sidebar-menu">
             <li>
                 <a href="#dashboard" class="menu-link active" data-section="dashboard">
@@ -720,6 +885,32 @@
 </div>
 
 <script>
+    // Mobile sidebar toggle
+    function toggleSidebar() {
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.querySelector('.sidebar-overlay');
+        
+        sidebar.classList.toggle('show');
+        overlay.classList.toggle('show');
+    }
+    
+    function closeSidebar() {
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.querySelector('.sidebar-overlay');
+        
+        sidebar.classList.remove('show');
+        overlay.classList.remove('show');
+    }
+    
+    // Close sidebar when clicking menu items on mobile
+    document.querySelectorAll('.menu-link').forEach(link => {
+        link.addEventListener('click', function() {
+            if (window.innerWidth <= 992) {
+                closeSidebar();
+            }
+        });
+    });
+    
     // Sidebar navigation
     document.querySelectorAll('.menu-link').forEach(link => {
         link.addEventListener('click', function(e) {
