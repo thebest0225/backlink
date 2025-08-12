@@ -974,8 +974,36 @@
         const baseUrl = 'https://b.blackkeypro.com';
         const fileUrl = `${baseUrl}/uploads/backlink_data/${filename}`;
         
-        navigator.clipboard.writeText(fileUrl).then(function() {
-            // 성공 피드백 표시
+        // Fallback 방식 사용
+        function fallbackCopyTextToClipboard(text) {
+            const textArea = document.createElement("textarea");
+            textArea.value = text;
+            
+            // 화면 밖으로 이동
+            textArea.style.top = "0";
+            textArea.style.left = "0";
+            textArea.style.position = "fixed";
+
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+
+            try {
+                const successful = document.execCommand('copy');
+                if (successful) {
+                    showCopySuccess();
+                } else {
+                    throw new Error('execCommand failed');
+                }
+            } catch (err) {
+                console.error('Fallback: Could not copy text', err);
+                alert('URL 복사 실패. URL을 수동으로 복사해주세요: ' + fileUrl);
+            }
+
+            document.body.removeChild(textArea);
+        }
+
+        function showCopySuccess() {
             const btn = event.target.closest('button');
             const originalIcon = btn.innerHTML;
             btn.innerHTML = '<i class="fas fa-check"></i>';
@@ -989,9 +1017,20 @@
             }, 1000);
             
             console.log('URL 복사됨:', fileUrl);
-        }).catch(function(err) {
-            alert('URL 복사 실패: ' + err);
-        });
+        }
+
+        // 최신 브라우저에서 navigator.clipboard 시도
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(fileUrl).then(function() {
+                showCopySuccess();
+            }).catch(function(err) {
+                console.log('Clipboard API failed, trying fallback...', err);
+                fallbackCopyTextToClipboard(fileUrl);
+            });
+        } else {
+            // Fallback 방식 사용
+            fallbackCopyTextToClipboard(fileUrl);
+        }
     }
 
     function addTarget() {
