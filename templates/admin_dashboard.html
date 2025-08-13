@@ -445,49 +445,52 @@
             </div>
 
             <div class="card">
-                <div class="card-body" style="padding: 1rem;">
-                    <div class="table-responsive">
-                        <table class="table table-dark" style="font-size: 0.9rem;">
-                            <thead>
-                                <tr>
-                                    <th>ID</th>
-                                    <th>사용자명</th>
-                                    <th>이메일</th>
-                                    <th>포인트</th>
-                                    <th>관리자</th>
-                                    <th>가입일</th>
-                                    <th>작업</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {% for user_item in users %}
-                                <tr>
-                                    <td>{{ user_item.id }}</td>
-                                    <td>{{ user_item.username }}</td>
-                                    <td>{{ user_item.email }}</td>
-                                    <td><span class="badge bg-primary">{{ user_item.points }}</span></td>
-                                    <td>
-                                        {% if user_item.is_admin %}
-                                        <span class="badge bg-success">관리자</span>
-                                        {% else %}
-                                        <span class="badge bg-secondary">일반회원</span>
-                                        {% endif %}
-                                    </td>
-                                    <td>{{ user_item.created_at.strftime('%Y-%m-%d') }}</td>
-                                    <td>
-                                        <button class="btn btn-sm btn-success" onclick="addPoints({{ user_item.id }})">
-                                            <i class="fas fa-plus"></i>
-                                        </button>
-                                        <button class="btn btn-sm btn-danger" onclick="deductPoints({{ user_item.id }})">
-                                            <i class="fas fa-minus"></i>
-                                        </button>
-                                    </td>
-                                </tr>
-                                {% endfor %}
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
+                <div class="card-header">
+                            <h6 style="margin: 0; font-weight: 400;">회원관리</h6>
+                        </div>
+                        <div class="card-body" style="padding: 0.75rem;">
+                            <div class="table-responsive">
+                                <table class="table table-dark" style="font-size: 0.8rem;">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>사용자명</th>
+                                            <th>이메일</th>
+                                            <th>포인트</th>
+                                            <th>관리자</th>
+                                            <th>가입일</th>
+                                            <th>작업</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for user_item in users %}
+                                        <tr>
+                                            <td>{{ user_item.id }}</td>
+                                            <td>{{ user_item.username }}</td>
+                                            <td>{{ user_item.email }}</td>
+                                            <td><span class="badge bg-primary">{{ user_item.points }}</span></td>
+                                            <td>
+                                                {% if user_item.is_admin %}
+                                                <span class="badge bg-success">관리자</span>
+                                                {% else %}
+                                                <span class="badge bg-secondary">일반회원</span>
+                                                {% endif %}
+                                            </td>
+                                            <td>{{ user_item.created_at.strftime('%Y-%m-%d') }}</td>
+                                            <td>
+                                                <button class="btn btn-sm btn-success" onclick="addPoints({{ user_item.id }})">
+                                                    <i class="fas fa-plus"></i>
+                                                </button>
+                                                <button class="btn btn-sm btn-danger" onclick="deductPoints({{ user_item.id }})">
+                                                    <i class="fas fa-minus"></i>
+                                                </button>
+                                            </td>
+                                        </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
             </div>
         </div>
 
@@ -501,49 +504,52 @@
             </div>
 
             <div class="card">
-                <div class="card-body" style="padding: 1rem;">
-                    <div class="table-responsive">
-                        <table class="table table-dark" style="font-size: 0.9rem;">
-                            <thead>
-                                <tr>
-                                    <th>ID</th>
-                                    <th>이름</th>
-                                    <th>설명</th>
-                                    <th>필요 포인트</th>
-                                    <th>상태</th>
-                                    <th>등록일</th>
-                                    <th>작업</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {% for exe in exe_files %}
-                                <tr>
-                                    <td>{{ exe.id }}</td>
-                                    <td>{{ exe.name }}</td>
-                                    <td>{{ exe.description[:50] }}...</td>
-                                    <td><span class="badge bg-warning">{{ exe.points_required }}</span></td>
-                                    <td>
-                                        {% if exe.is_active %}
-                                        <span class="badge bg-success">활성</span>
-                                        {% else %}
-                                        <span class="badge bg-secondary">비활성</span>
-                                        {% endif %}
-                                    </td>
-                                    <td>{{ exe.created_at.strftime('%Y-%m-%d') }}</td>
-                                    <td>
-                                        <button class="btn btn-sm btn-primary">
-                                            <i class="fas fa-edit"></i>
-                                        </button>
-                                        <button class="btn btn-sm btn-danger">
-                                            <i class="fas fa-trash"></i>
-                                        </button>
-                                    </td>
-                                </tr>
-                                {% endfor %}
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
+                <div class="card-header">
+                            <h6 style="margin: 0; font-weight: 400;">소프트웨어관리</h6>
+                        </div>
+                        <div class="card-body" style="padding: 0.75rem;">
+                            <div class="table-responsive">
+                                <table class="table table-dark" style="font-size: 0.8rem;">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>이름</th>
+                                            <th>설명</th>
+                                            <th>필요 포인트</th>
+                                            <th>상태</th>
+                                            <th>등록일</th>
+                                            <th>작업</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for exe in exe_files %}
+                                        <tr>
+                                            <td>{{ exe.id }}</td>
+                                            <td>{{ exe.name }}</td>
+                                            <td>{{ exe.description[:50] }}...</td>
+                                            <td><span class="badge bg-warning">{{ exe.points_required }}</span></td>
+                                            <td>
+                                                {% if exe.is_active %}
+                                                <span class="badge bg-success">활성</span>
+                                                {% else %}
+                                                <span class="badge bg-secondary">비활성</span>
+                                                {% endif %}
+                                            </td>
+                                            <td>{{ exe.created_at.strftime('%Y-%m-%d') }}</td>
+                                            <td>
+                                                <button class="btn btn-sm btn-primary">
+                                                    <i class="fas fa-edit"></i>
+                                                </button>
+                                                <button class="btn btn-sm btn-danger">
+                                                    <i class="fas fa-trash"></i>
+                                                </button>
+                                            </td>
+                                        </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
             </div>
         </div>
 
