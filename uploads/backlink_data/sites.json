@@ -1,11 +1,10 @@
 [
-  "http://goldenseedbio.com/bbs/write.php?bo_table=info",
-  "https://mokhyang.co.kr/bbs/write.php?bo_table=yp_board",
-  "http://purumi.net/board/bbs/write.php?bo_table=sub03_05",
-  "https://aoline.co.kr/bbs/write.php?bo_table=gallery",
   "https://gwrobotic.co.kr/bbs/write.php?bo_table=free",
-  "http://daongil.com/bbs/write.php?bo_table=free",
+  "https://mokhyang.co.kr/bbs/write.php?bo_table=yp_board",
+  "https://aoline.co.kr/bbs/write.php?bo_table=gallery",
   "https://uviscare.co.kr/bbs/write.php?bo_table=b301",
+  "http://daongil.com/bbs/write.php?bo_table=free",
+  "http://goldenseedbio.com/bbs/write.php?bo_table=info",
   "http://monomobility.co.kr/g5/bbs/write.php?bo_table=qa",
   "https://thewellaging.com/bbs/write.php?bo_table=free",
   "https://anamauto.com/bbs/write.php?bo_table=catalog",
@@ -24,6 +23,7 @@
   "http://www.lasemilla.co.kr/bbs/write.php?bo_table=notice",
   "https://edueye.co.kr/bbs/write.php?bo_table=free",
   "https://6implant.com/bbs/write.php?bo_table=notice",
+  "http://www.daongil.com/bbs/write.php?bo_table=free",
   "http://aanline.com/eng/board/bbs/write.php?bo_table=free",
   "http://www.damoa8949.com/bbs/write.php?bo_table=free",
   "https://www.lascom.co.kr/bbs/write.php?bo_table=gallery",
@@ -149,5 +149,6 @@
   "http://jinwoongeng.com/g5/bbs/write.php?bo_table=estimate",
   "http://pl218.gp114.net/bbs/write.php?bo_table=ptgallery",
   "http://snmi.co.kr/bbs/write.php?w=r&bo_table=ad&wr_id=859",
-  "https://stsrobotech.com/g5/bbs/write.php?bo_table=free"
+  "https://stsrobotech.com/g5/bbs/write.php?bo_table=free",
+  "http://purumi.net/board/bbs/write.php?bo_table=sub03_05"
 ]
