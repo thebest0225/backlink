@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="icon" type="image/jpeg" href="{{ url_for('static', filename='../logo.jpg') }}">
     <title>{% block title %}블랙키 백링크 프로{% endblock %}</title>
 
     <!-- Bootstrap 5 CSS -->
@@ -608,7 +609,7 @@
     <nav class="navbar navbar-expand-lg fixed-top">
         <div class="container-fluid px-4">
             <a class="navbar-brand" href="{{ url_for('index') }}">
-                <i class="fas fa-link"></i>블랙키 백링크 프로
+                <img src="{{ url_for('static', filename='../logo.jpg') }}" alt="블랙키 백링크 프로" style="height: 40px; width: auto; object-fit: contain;">
             </a>
 
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
