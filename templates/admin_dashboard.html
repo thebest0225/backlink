@@ -259,13 +259,39 @@
         font-size: 0.9rem;
     }
 
-    .json-editor {
-        background: var(--accent-dark);
+    .editor-container {
+        display: flex;
         border: 1px solid var(--border-color);
         border-radius: 8px;
+        background: var(--accent-dark);
+        min-height: 300px;
+        position: relative;
+    }
+
+    .line-numbers {
+        background: var(--secondary-dark);
+        border-right: 1px solid var(--border-color);
+        color: var(--text-muted);
+        font-family: 'Courier New', monospace;
+        font-size: 0.9rem;
+        line-height: 1.4;
+        min-width: 40px;
+        padding: 1rem 0.5rem;
+        text-align: right;
+        user-select: none;
+        white-space: pre;
+    }
+
+    .json-editor {
+        background: transparent;
+        border: none;
+        border-radius: 0;
         color: var(--text-primary);
         font-family: 'Courier New', monospace;
+        font-size: 0.9rem;
+        line-height: 1.4;
         min-height: 300px;
+        outline: none;
         padding: 1rem;
         resize: vertical;
         width: 100%;
@@ -589,7 +615,10 @@
                             </div>
                             <div class="mb-3">
                                 <label class="form-label">파일 내용</label>
-                                <textarea class="json-editor" id="data-content" rows="20"></textarea>
+                                <div class="editor-container">
+                                    <div class="line-numbers" id="line-numbers">1</div>
+                                    <textarea class="json-editor" id="data-content" rows="20" oninput="updateLineNumbers()" onscroll="syncScroll()"></textarea>
+                                </div>
                             </div>
                             <div class="btn-group">
                                 <button class="btn btn-success" onclick="saveDataFile()">
@@ -936,6 +965,7 @@
         document.getElementById('data-file-type').value = 'json';
         document.getElementById('data-editor-title').textContent = '새 파일 생성';
         updateEditorMode();
+        updateLineNumbers();
     }
 
     function editDataFile(filename) {
@@ -961,6 +991,7 @@
 
                     document.getElementById('data-editor-title').textContent = `편집: ${filename}`;
                     updateEditorMode();
+                    updateLineNumbers();
                 }
             })
             .catch(error => {
@@ -1085,6 +1116,7 @@
         document.getElementById('data-file-type').value = 'json';
         document.getElementById('data-editor-title').textContent = '파일 편집';
         updateEditorMode();
+        updateLineNumbers();
     }
 
     function uploadDataFile() {
@@ -1117,6 +1149,7 @@
 
                     document.getElementById('data-editor-title').textContent = `업로드: ${filename}`;
                     updateEditorMode();
+                    updateLineNumbers();
                     currentDataFile = null; // 새 파일로 설정
                 };
                 reader.readAsText(file);
@@ -1152,6 +1185,32 @@
             document.body.removeChild(textArea);
         });
     }
+
+    // Line numbers functionality
+    function updateLineNumbers() {
+        const textarea = document.getElementById('data-content');
+        const lineNumbers = document.getElementById('line-numbers');
+        const lines = textarea.value.split('\n').length;
+        
+        let lineNumbersText = '';
+        for (let i = 1; i <= lines; i++) {
+            lineNumbersText += i + '\n';
+        }
+        
+        lineNumbers.textContent = lineNumbersText.slice(0, -1); // Remove last newline
+        syncScroll();
+    }
+
+    function syncScroll() {
+        const textarea = document.getElementById('data-content');
+        const lineNumbers = document.getElementById('line-numbers');
+        lineNumbers.scrollTop = textarea.scrollTop;
+    }
+
+    // Initialize line numbers on page load
+    document.addEventListener('DOMContentLoaded', function() {
+        updateLineNumbers();
+    });
 
     // Helper function to delete file item from the list
     function deleteDataFileItem(filename) {
