@@ -1,4 +1,3 @@
-
 {% extends "base.html" %}
 
 {% block title %}관리자 대시보드{% endblock %}
@@ -10,7 +9,7 @@
         min-height: calc(100vh - 80px);
         margin-top: 80px;
     }
-    
+
     .sidebar {
         width: 250px;
         background: var(--secondary-dark);
@@ -23,11 +22,11 @@
         transform: translateX(-100%);
         transition: transform 0.3s ease;
     }
-    
+
     .sidebar.show {
         transform: translateX(0);
     }
-    
+
     .sidebar-overlay {
         position: fixed;
         top: 80px;
@@ -38,11 +37,11 @@
         z-index: 999;
         display: none;
     }
-    
+
     .sidebar-overlay.show {
         display: block;
     }
-    
+
     .sidebar-toggle {
         display: none;
         position: fixed;
@@ -56,17 +55,17 @@
         border-radius: 8px;
         font-size: 1.2rem;
     }
-    
+
     .sidebar-menu {
         list-style: none;
         padding: 0;
         margin: 0;
     }
-    
+
     .sidebar-menu li {
         margin-bottom: 0.5rem;
     }
-    
+
     .sidebar-menu a {
         display: flex;
         align-items: center;
@@ -76,154 +75,154 @@
         transition: all 0.3s ease;
         border-left: 3px solid transparent;
     }
-    
+
     .sidebar-menu a:hover, .sidebar-menu a.active {
         color: var(--accent-gold);
         background: var(--accent-dark);
         border-left-color: var(--accent-gold);
     }
-    
+
     .sidebar-menu i {
         margin-right: 0.75rem;
         width: 20px;
         text-align: center;
     }
-    
+
     .main-content {
         margin-left: 250px;
         padding: 2rem;
         width: calc(100% - 250px);
         transition: margin-left 0.3s ease;
     }
-    
+
     /* Mobile Responsive */
     @media (max-width: 992px) {
         .sidebar {
             width: 280px;
             transform: translateX(-100%);
         }
-        
+
         .sidebar-toggle {
             display: block;
         }
-        
+
         .main-content {
             margin-left: 0;
             width: 100%;
             padding: 1rem;
         }
-        
+
         .page-header {
             margin-left: 50px;
         }
-        
+
         .stats-grid {
             grid-template-columns: repeat(2, 1fr);
             gap: 1rem;
         }
-        
+
         .btn-group {
             flex-direction: column;
             gap: 0.5rem;
         }
-        
+
         .btn-group .btn {
             width: 100%;
             margin-right: 0;
         }
-        
+
         .json-editor {
             min-height: 200px;
         }
     }
-    
+
     @media (max-width: 768px) {
         .sidebar {
             width: 260px;
         }
-        
+
         .main-content {
             padding: 0.5rem;
         }
-        
+
         .page-header {
             flex-direction: column;
             align-items: flex-start;
             gap: 1rem;
             margin-left: 50px;
         }
-        
+
         .stats-grid {
             grid-template-columns: 1fr;
         }
-        
+
         .card-body {
             padding: 1rem;
         }
-        
+
         .table-responsive {
             font-size: 0.8rem;
         }
-        
+
         .file-item {
             flex-direction: column;
             align-items: flex-start;
             gap: 0.5rem;
         }
-        
+
         .file-item > div:last-child {
             width: 100%;
             display: flex;
             gap: 0.5rem;
         }
-        
+
         .file-item .btn {
             flex: 1;
             font-size: 0.8rem;
             padding: 0.4rem;
         }
     }
-    
+
     @media (max-width: 480px) {
         .sidebar {
-            width: 240px;
+            width: 220px;
         }
-        
+
         .page-header h2 {
             font-size: 1.25rem;
         }
-        
+
         .stat-card {
             padding: 1rem;
         }
-        
+
         .stat-value {
             font-size: 1.5rem;
         }
-        
+
         .btn {
             font-size: 0.8rem;
             padding: 0.5rem;
         }
-        
+
         .form-control {
             font-size: 0.9rem;
         }
-        
+
         .json-editor {
             font-size: 0.8rem;
             min-height: 150px;
         }
     }
-    
+
     .content-section {
         display: none;
     }
-    
+
     .content-section.active {
         display: block;
     }
-    
+
     .page-header {
         display: flex;
         justify-content: between;
@@ -232,14 +231,14 @@
         padding-bottom: 1rem;
         border-bottom: 1px solid var(--border-color);
     }
-    
+
     .stats-grid {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
         gap: 1rem;
         margin-bottom: 2rem;
     }
-    
+
     .stat-card {
         background: var(--gradient-primary);
         border: 1px solid var(--border-color);
@@ -247,19 +246,19 @@
         padding: 1.5rem;
         text-align: center;
     }
-    
+
     .stat-value {
         font-size: 2rem;
         font-weight: 700;
         color: var(--accent-gold);
         margin-bottom: 0.5rem;
     }
-    
+
     .stat-label {
         color: var(--text-muted);
         font-size: 0.9rem;
     }
-    
+
     .json-editor {
         background: var(--accent-dark);
         border: 1px solid var(--border-color);
@@ -272,14 +271,14 @@
         width: 100%;
         box-sizing: border-box;
     }
-    
+
     .file-list {
         max-height: 400px;
         overflow-y: auto;
         border: 1px solid var(--border-color);
         border-radius: 8px;
     }
-    
+
     .file-item {
         display: flex;
         justify-content: between;
@@ -288,15 +287,15 @@
         border-bottom: 1px solid var(--border-color);
         transition: background 0.3s ease;
     }
-    
+
     .file-item:hover {
         background: var(--hover-color);
     }
-    
+
     .file-item:last-child {
         border-bottom: none;
     }
-    
+
     .btn-group .btn {
         margin-right: 0.5rem;
     }
@@ -307,10 +306,10 @@
     <button class="sidebar-toggle" onclick="toggleSidebar()">
         <i class="fas fa-bars"></i>
     </button>
-    
+
     <!-- Sidebar Overlay -->
     <div class="sidebar-overlay" onclick="closeSidebar()"></div>
-    
+
     <!-- Sidebar -->
     <div class="sidebar" id="sidebar">
         <ul class="sidebar-menu">
@@ -372,7 +371,7 @@
             <div class="page-header">
                 <h2><i class="fas fa-tachometer-alt"></i> 대시보드</h2>
             </div>
-            
+
             <div class="stats-grid">
                 <div class="stat-card">
                     <div class="stat-value">{{ users|length }}</div>
@@ -444,7 +443,7 @@
             <div class="page-header">
                 <h2><i class="fas fa-users"></i> 회원관리</h2>
             </div>
-            
+
             <div class="card">
                 <div class="card-body">
                     <div class="table-responsive">
@@ -500,7 +499,7 @@
                     <i class="fas fa-plus"></i> 소프트웨어 추가
                 </button>
             </div>
-            
+
             <div class="card">
                 <div class="card-body">
                     <div class="table-responsive">
@@ -561,7 +560,7 @@
                     </button>
                 </div>
             </div>
-            
+
             <div class="row">
                 <div class="col-md-4">
                     <div class="card">
@@ -604,7 +603,7 @@
                     </div>
                 </div>
             </div>
-            
+
             <div class="mt-4">
                 <div class="card">
                     <div class="card-header">
@@ -642,7 +641,7 @@
                     <i class="fas fa-plus"></i> 키워드 추가
                 </button>
             </div>
-            
+
             <div class="row">
                 <div class="col-md-6">
                     <div class="card">
@@ -692,7 +691,7 @@
                     <i class="fas fa-plus"></i> 원고 추가
                 </button>
             </div>
-            
+
             <div class="row">
                 <div class="col-md-6">
                     <div class="card">
@@ -747,7 +746,7 @@
                     </button>
                 </div>
             </div>
-            
+
             <div class="row">
                 <div class="col-md-6">
                     <div class="card mb-3">
@@ -804,7 +803,7 @@
             <div class="page-header">
                 <h2><i class="fas fa-cog"></i> 설정</h2>
             </div>
-            
+
             <div class="row">
                 <div class="col-md-6">
                     <div class="card">
@@ -889,19 +888,19 @@
     function toggleSidebar() {
         const sidebar = document.getElementById('sidebar');
         const overlay = document.querySelector('.sidebar-overlay');
-        
+
         sidebar.classList.toggle('show');
         overlay.classList.toggle('show');
     }
-    
+
     function closeSidebar() {
         const sidebar = document.getElementById('sidebar');
         const overlay = document.querySelector('.sidebar-overlay');
-        
+
         sidebar.classList.remove('show');
         overlay.classList.remove('show');
     }
-    
+
     // Close sidebar when clicking menu items on mobile
     document.querySelectorAll('.menu-link').forEach(link => {
         link.addEventListener('click', function() {
@@ -910,19 +909,19 @@
             }
         });
     });
-    
+
     // Sidebar navigation
     document.querySelectorAll('.menu-link').forEach(link => {
         link.addEventListener('click', function(e) {
             e.preventDefault();
-            
+
             // Remove active class from all links and sections
             document.querySelectorAll('.menu-link').forEach(l => l.classList.remove('active'));
             document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
-            
+
             // Add active class to clicked link
             this.classList.add('active');
-            
+
             // Show corresponding section
             const sectionId = this.getAttribute('data-section');
             document.getElementById(sectionId).classList.add('active');
@@ -992,18 +991,18 @@
     document.querySelectorAll('.menu-link').forEach(link => {
         link.addEventListener('click', function(e) {
             e.preventDefault();
-            
+
             // Remove active class from all links and sections
             document.querySelectorAll('.menu-link').forEach(l => l.classList.remove('active'));
             document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
-            
+
             // Add active class to clicked link
             this.classList.add('active');
-            
+
             // Show corresponding section
             const sectionId = this.getAttribute('data-section');
             document.getElementById(sectionId).classList.add('active');
-            
+
             // Load data for specific sections
             if (sectionId === 'backlink-targets') {
                 loadJsonFiles();
@@ -1094,21 +1093,21 @@
     function saveJsonFile() {
         const filename = document.getElementById('json-filename').value;
         const contentText = document.getElementById('json-content').value;
-        
+
         if (!filename || !filename.endsWith('.json')) {
             alert('파일명을 입력하고 .json 확장자를 포함해주세요.');
             return;
         }
-        
+
         if (!contentText.trim()) {
             alert('JSON 내용을 입력해주세요.');
             return;
         }
-        
+
         try {
             const content = JSON.parse(contentText);
             const method = currentJsonFile ? 'PUT' : 'POST';
-            
+
             fetch('/api/admin/json_files', {
                 method: method,
                 headers: { 'Content-Type': 'application/json' },
@@ -1134,7 +1133,7 @@
             alert('삭제할 파일을 선택해주세요.');
             return;
         }
-        
+
         if (confirm(`정말로 ${currentJsonFile}을 삭제하시겠습니까?`)) {
             fetch('/api/admin/json_files', {
                 method: 'DELETE',
@@ -1164,12 +1163,12 @@
     function copyFileUrl(filename) {
         const baseUrl = 'https://b.blackkeypro.com';
         const fileUrl = `${baseUrl}/uploads/backlink_data/${filename}`;
-        
+
         // Fallback 방식 사용
         function fallbackCopyTextToClipboard(text) {
             const textArea = document.createElement("textarea");
             textArea.value = text;
-            
+
             // 화면 밖으로 이동
             textArea.style.top = "0";
             textArea.style.left = "0";
@@ -1200,13 +1199,13 @@
             btn.innerHTML = '<i class="fas fa-check"></i>';
             btn.classList.remove('btn-success');
             btn.classList.add('btn-info');
-            
+
             setTimeout(() => {
                 btn.innerHTML = originalIcon;
                 btn.classList.remove('btn-info');
                 btn.classList.add('btn-success');
             }, 1000);
-            
+
             console.log('URL 복사됨:', fileUrl);
         }
 
@@ -1246,17 +1245,17 @@
     function saveTarget() {
         const name = document.getElementById('target-name').value;
         const dataText = document.getElementById('target-data').value;
-        
+
         if (!name || !dataText) {
             alert('이름과 데이터를 모두 입력해주세요.');
             return;
         }
-        
+
         try {
             const data = JSON.parse(dataText);
             const method = currentTargetId ? 'PUT' : 'POST';
             const payload = currentTargetId ? { id: currentTargetId, name, data } : { name, data };
-            
+
             fetch('/api/admin/backlink_targets', {
                 method: method,
                 headers: { 'Content-Type': 'application/json' },
@@ -1337,17 +1336,17 @@
     function saveKeyword() {
         const name = document.getElementById('keyword-name').value;
         const dataText = document.getElementById('keyword-data').value;
-        
+
         if (!name || !dataText) {
             alert('이름과 데이터를 모두 입력해주세요.');
             return;
         }
-        
+
         try {
             const data = JSON.parse(dataText);
             const method = currentKeywordId ? 'PUT' : 'POST';
             const payload = currentKeywordId ? { id: currentKeywordId, name, data } : { name, data };
-            
+
             fetch('/api/admin/backlink_keywords', {
                 method: method,
                 headers: { 'Content-Type': 'application/json' },
@@ -1428,17 +1427,17 @@
     function saveContent() {
         const name = document.getElementById('content-name').value;
         const dataText = document.getElementById('content-data').value;
-        
+
         if (!name || !dataText) {
             alert('이름과 데이터를 모두 입력해주세요.');
             return;
         }
-        
+
         try {
             const data = JSON.parse(dataText);
             const method = currentContentId ? 'PUT' : 'POST';
             const payload = currentContentId ? { id: currentContentId, name, data } : { name, data };
-            
+
             fetch('/api/admin/backlink_content', {
                 method: method,
                 headers: { 'Content-Type': 'application/json' },
@@ -1544,17 +1543,17 @@
     function saveVpnConfig() {
         const name = document.getElementById('vpn-name').value;
         const dataText = document.getElementById('vpn-data').value;
-        
+
         if (!name || !dataText) {
             alert('이름과 데이터를 모두 입력해주세요.');
             return;
         }
-        
+
         try {
             const data = JSON.parse(dataText);
             const method = currentVpnConfigId ? 'PUT' : 'POST';
             const payload = currentVpnConfigId ? { id: currentVpnConfigId, name, data } : { name, data };
-            
+
             fetch('/api/admin/vpn_configs', {
                 method: method,
                 headers: { 'Content-Type': 'application/json' },
@@ -1597,7 +1596,7 @@
                 const formData = new FormData();
                 formData.append('file', file);
                 formData.append('name', file.name);
-                
+
                 fetch('/api/admin/vpn_files', {
                     method: 'POST',
                     body: formData
