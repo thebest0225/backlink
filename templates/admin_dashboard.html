@@ -332,21 +332,9 @@
                 </a>
             </li>
             <li>
-                <a href="#backlink-targets" class="menu-link" data-section="backlink-targets">
-                    <i class="fas fa-bullseye"></i>
-                    백링크타겟관리
-                </a>
-            </li>
-            <li>
-                <a href="#backlink-keywords" class="menu-link" data-section="backlink-keywords">
-                    <i class="fas fa-key"></i>
-                    백링크키워드관리
-                </a>
-            </li>
-            <li>
-                <a href="#backlink-content" class="menu-link" data-section="backlink-content">
-                    <i class="fas fa-file-alt"></i>
-                    백링크원고관리
+                <a href="#data-management" class="menu-link" data-section="data-management">
+                    <i class="fas fa-database"></i>
+                    데이터관리
                 </a>
             </li>
             <li>
@@ -553,16 +541,19 @@
             </div>
         </div>
 
-        <!-- Backlink Targets Section -->
-        <div id="backlink-targets" class="content-section">
+        <!-- Data Management Section -->
+        <div id="data-management" class="content-section">
             <div class="page-header">
-                <h2><i class="fas fa-bullseye"></i> 백링크타겟관리</h2>
+                <h2><i class="fas fa-database"></i> 데이터관리</h2>
                 <div class="btn-group">
-                    <button class="btn btn-primary" onclick="copyAttachedFiles()">
-                        <i class="fas fa-copy"></i> 첨부파일 복사
+                    <button class="btn btn-primary" onclick="addDataFile()">
+                        <i class="fas fa-plus"></i> 새 파일
                     </button>
-                    <button class="btn btn-success" onclick="addJsonFile()">
-                        <i class="fas fa-plus"></i> 파일 추가
+                    <button class="btn btn-success" onclick="uploadDataFile()">
+                        <i class="fas fa-upload"></i> 파일 업로드
+                    </button>
+                    <button class="btn btn-warning" onclick="copyAttachedFiles()">
+                        <i class="fas fa-copy"></i> 첨부파일 복사
                     </button>
                 </div>
             </div>
@@ -571,10 +562,23 @@
                 <div class="col-md-4">
                     <div class="card">
                         <div class="card-header">
-                            <h5>JSON 파일 목록</h5>
+                            <h6 style="margin: 0; font-weight: 400;">파일 목록</h6>
                         </div>
-                        <div class="card-body" style="padding: 1rem;">
-                            <div class="file-list" id="json-files-list">
+                        <div class="card-body" style="padding: 0.75rem;">
+                            <div class="mb-3">
+                                <div class="btn-group w-100" role="group">
+                                    <button class="btn btn-sm btn-outline-primary" onclick="filterFiles('all')" id="filter-all">
+                                        전체
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-primary" onclick="filterFiles('json')" id="filter-json">
+                                        JSON
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-primary" onclick="filterFiles('txt')" id="filter-txt">
+                                        TXT
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="file-list" id="data-files-list" style="max-height: 400px; overflow-y: auto;">
                                 <!-- Dynamic content will be loaded here -->
                             </div>
                         </div>
@@ -583,26 +587,37 @@
                 <div class="col-md-8">
                     <div class="card">
                         <div class="card-header">
-                            <h5 id="json-editor-title">JSON 파일 편집</h5>
+                            <h6 id="data-editor-title" style="margin: 0; font-weight: 400;">파일 편집</h6>
                         </div>
-                        <div class="card-body" style="padding: 1rem;">
+                        <div class="card-body" style="padding: 0.75rem;">
                             <div class="mb-3">
                                 <label class="form-label">파일명</label>
-                                <input type="text" class="form-control" id="json-filename" placeholder="filename.json" style="width: 100%;">
+                                <div class="input-group">
+                                    <input type="text" class="form-control" id="data-filename" placeholder="filename" style="font-size: 0.9rem;">
+                                    <select class="form-select" id="data-filetype" style="max-width: 100px; font-size: 0.9rem;">
+                                        <option value=".json">.json</option>
+                                        <option value=".txt">.txt</option>
+                                    </select>
+                                </div>
                             </div>
                             <div class="mb-3">
-                                <label class="form-label">JSON 내용</label>
-                                <textarea class="json-editor" id="json-content" rows="20" placeholder='{"key": "value"}' style="width: 100%; resize: vertical;"></textarea>
+                                <label class="form-label">파일 내용</label>
+                                <textarea class="json-editor" id="data-content" rows="18" 
+                                    placeholder='JSON 파일: {"key": "value"}&#10;TXT 파일: 텍스트 내용을 입력하세요' 
+                                    style="width: 100%; resize: vertical; font-size: 0.9rem;"></textarea>
                             </div>
                             <div class="btn-group">
-                                <button class="btn btn-success" onclick="saveJsonFile()">
+                                <button class="btn btn-sm btn-success" onclick="saveDataFile()">
                                     <i class="fas fa-save"></i> 저장
                                 </button>
-                                <button class="btn btn-danger" onclick="deleteJsonFile()">
+                                <button class="btn btn-sm btn-danger" onclick="deleteDataFile()">
                                     <i class="fas fa-trash"></i> 삭제
                                 </button>
-                                <button class="btn btn-secondary" onclick="clearJsonEditor()">
-                                    <i class="fas fa-eraser"></i> 지우기
+                                <button class="btn btn-sm btn-secondary" onclick="clearDataEditor()">
+                                    <i class="fas fa-eraser"></i> 초기화
+                                </button>
+                                <button class="btn btn-sm btn-info" onclick="copyFileUrl()">
+                                    <i class="fas fa-link"></i> URL 복사
                                 </button>
                             </div>
                         </div>
@@ -613,130 +628,31 @@
             <div class="mt-4">
                 <div class="card">
                     <div class="card-header">
-                        <h5>관리 대상 파일들</h5>
+                        <h6 style="margin: 0; font-weight: 400;">파일 정보</h6>
                     </div>
-                    <div class="card-body" style="padding: 1rem;">
+                    <div class="card-body" style="padding: 0.75rem;">
                         <div class="row">
-                            <div class="col-md-3">
-                                <h6><i class="fas fa-globe"></i> sites.json</h6>
-                                <p class="small text-muted">백링크 대상 사이트 URL 목록</p>
-                            </div>
-                            <div class="col-md-3">
-                                <h6><i class="fas fa-sign-in-alt"></i> login_sites.json</h6>
-                                <p class="small text-muted">로그인이 필요한 사이트 정보</p>
-                            </div>
-                            <div class="col-md-3">
-                                <h6><i class="fas fa-check-circle"></i> site_success_methods.json</h6>
-                                <p class="small text-muted">사이트별 성공 설정 정보</p>
-                            </div>
-                            <div class="col-md-3">
-                                <h6><i class="fas fa-cog"></i> site_configs.json</h6>
-                                <p class="small text-muted">사이트별 상세 설정 파일</p>
+                            <div class="col-md-12">
+                                <p class="small text-muted mb-2">
+                                    <i class="fas fa-info-circle"></i> 
+                                    JSON 및 TXT 파일을 생성, 편집, 업로드할 수 있습니다.
+                                </p>
+                                <p class="small text-muted mb-2">
+                                    <i class="fas fa-link"></i> 
+                                    저장된 파일은 <code>https://도메인/uploads/backlink_data/파일명</code> 으로 접근 가능합니다.
+                                </p>
+                                <p class="small text-muted mb-0">
+                                    <i class="fas fa-upload"></i> 
+                                    지원 형식: .json, .txt 파일
+                                </p>
                             </div>
                         </div>
                     </div>
                 </div>
-            </div>
-        </div>
-
-        <!-- Backlink Keywords Section -->
-        <div id="backlink-keywords" class="content-section">
-            <div class="page-header">
-                <h2><i class="fas fa-key"></i> 백링크키워드관리</h2>
-                <button class="btn btn-primary" onclick="addKeyword()">
-                    <i class="fas fa-plus"></i> 키워드 추가
-                </button>
             </div>
 
-            <div class="row">
-                <div class="col-md-6">
-                    <div class="card">
-                        <div class="card-header">
-                            <h5>키워드 목록</h5>
-                        </div>
-                        <div class="card-body" style="padding: 1rem;">
-                            <div class="file-list" id="keywords-list">
-                                <!-- Dynamic content will be loaded here -->
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-6">
-                    <div class="card">
-                        <div class="card-header">
-                            <h5>키워드 편집</h5>
-                        </div>
-                        <div class="card-body" style="padding: 1rem;">
-                            <div class="mb-3">
-                                <label class="form-label">키워드셋명</label>
-                                <input type="text" class="form-control" id="keyword-name" placeholder="키워드셋명 입력">
-                            </div>
-                            <div class="mb-3">
-                                <label class="form-label">키워드 데이터 (JSON)</label>
-                                <textarea class="json-editor" id="keyword-data" placeholder='{"keywords": ["SEO", "백링크", "마케팅"], "difficulty": "medium"}'></textarea>
-                            </div>
-                            <div class="btn-group">
-                                <button class="btn btn-success" onclick="saveKeyword()">
-                                    <i class="fas fa-save"></i> 저장
-                                </button>
-                                <button class="btn btn-danger" onclick="deleteKeyword()">
-                                    <i class="fas fa-trash"></i> 삭제
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Backlink Content Section -->
-        <div id="backlink-content" class="content-section">
-            <div class="page-header">
-                <h2><i class="fas fa-file-alt"></i> 백링크원고관리</h2>
-                <button class="btn btn-primary" onclick="addContent()">
-                    <i class="fas fa-plus"></i> 원고 추가
-                </button>
-            </div>
-
-            <div class="row">
-                <div class="col-md-6">
-                    <div class="card">
-                        <div class="card-header">
-                            <h5>원고 목록</h5>
-                        </div>
-                        <div class="card-body" style="padding: 1rem;">
-                            <div class="file-list" id="content-list">
-                                <!-- Dynamic content will be loaded here -->
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-6">
-                    <div class="card">
-                        <div class="card-header">
-                            <h5>원고 편집</h5>
-                        </div>
-                        <div class="card-body" style="padding: 1rem;">
-                            <div class="mb-3">
-                                <label class="form-label">원고명</label>
-                                <input type="text" class="form-control" id="content-name" placeholder="원고명 입력">
-                            </div>
-                            <div class="mb-3">
-                                <label class="form-label">원고 데이터 (JSON)</label>
-                                <textarea class="json-editor" id="content-data" placeholder='{"title": "제목", "content": "본문 내용", "tags": ["tag1", "tag2"]}'></textarea>
-                            </div>
-                            <div class="btn-group">
-                                <button class="btn btn-success" onclick="saveContent()">
-                                    <i class="fas fa-save"></i> 저장
-                                </button>
-                                <button class="btn btn-danger" onclick="deleteContent()">
-                                    <i class="fas fa-trash"></i> 삭제
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <!-- Hidden file input for upload -->
+            <input type="file" id="file-upload-input" accept=".json,.txt" style="display: none;" multiple>
         </div>
 
         <!-- VPN Section -->
@@ -1010,12 +926,8 @@
             document.getElementById(sectionId).classList.add('active');
 
             // Load data for specific sections
-            if (sectionId === 'backlink-targets') {
-                loadJsonFiles();
-            } else if (sectionId === 'backlink-keywords') {
-                loadKeywords();
-            } else if (sectionId === 'backlink-content') {
-                loadContent();
+            if (sectionId === 'data-management') {
+                loadDataFiles();
             } else if (sectionId === 'vpn') {
                 loadVpnConfigs();
                 loadVpnFiles();
@@ -1023,40 +935,217 @@
         });
     });
 
-    // JSON File Management for Backlink Targets
-    let currentJsonFile = null;
+    // Data File Management
+    let currentDataFile = null;
+    let currentFileFilter = 'all';
 
-    function loadJsonFiles() {
-        fetch('/api/admin/json_files')
+    function loadDataFiles() {
+        fetch('/api/admin/data_files')
             .then(response => response.json())
             .then(data => {
-                const list = document.getElementById('json-files-list');
+                const list = document.getElementById('data-files-list');
                 list.innerHTML = '';
-                data.forEach(file => {
+                
+                // Filter files based on current filter
+                const filteredFiles = data.filter(file => {
+                    if (currentFileFilter === 'all') return true;
+                    if (currentFileFilter === 'json') return file.name.endsWith('.json');
+                    if (currentFileFilter === 'txt') return file.name.endsWith('.txt');
+                    return true;
+                });
+                
+                filteredFiles.forEach(file => {
                     const item = document.createElement('div');
                     item.className = 'file-item';
                     const sizeInKB = (file.size / 1024).toFixed(1);
+                    const fileType = file.name.split('.').pop().toUpperCase();
+                    const typeColor = file.name.endsWith('.json') ? 'text-info' : 'text-warning';
+                    
                     item.innerHTML = `
                         <div style="flex: 1;">
                             <strong>${file.name}</strong>
                             <br><small class="text-muted">${sizeInKB} KB</small>
+                            <span class="badge badge-sm bg-secondary ${typeColor}">${fileType}</span>
                         </div>
                         <div>
-                            <button class="btn btn-sm btn-success me-1" onclick="copyFileUrl('${file.name}')" title="URL 복사">
-                                <i class="fas fa-copy"></i>
+                            <button class="btn btn-sm btn-success me-1" onclick="copyDataFileUrl('${file.name}')" title="URL 복사">
+                                <i class="fas fa-link"></i>
                             </button>
-                            <button class="btn btn-sm btn-primary" onclick="editJsonFile('${file.name}')">
+                            <button class="btn btn-sm btn-primary" onclick="editDataFile('${file.name}')">
                                 <i class="fas fa-edit"></i>
                             </button>
                         </div>
                     `;
                     list.appendChild(item);
                 });
+                
+                // Update filter button states
+                document.querySelectorAll('[id^="filter-"]').forEach(btn => {
+                    btn.classList.remove('btn-primary');
+                    btn.classList.add('btn-outline-primary');
+                });
+                document.getElementById(`filter-${currentFileFilter}`).classList.remove('btn-outline-primary');
+                document.getElementById(`filter-${currentFileFilter}`).classList.add('btn-primary');
             });
     }
 
+    function filterFiles(type) {
+        currentFileFilter = type;
+        loadDataFiles();
+    }
+
+    function addDataFile() {
+        currentDataFile = null;
+        document.getElementById('data-filename').value = '';
+        document.getElementById('data-filetype').value = '.json';
+        document.getElementById('data-content').value = '{\n  "example": "value"\n}';
+        document.getElementById('data-editor-title').textContent = '새 파일 생성';
+    }
+
+    function uploadDataFile() {
+        document.getElementById('file-upload-input').click();
+    }
+
+    function editDataFile(filename) {
+        fetch('/api/admin/data_files')
+            .then(response => response.json())
+            .then(data => {
+                const file = data.find(f => f.name === filename);
+                if (file) {
+                    currentDataFile = filename;
+                    const nameWithoutExt = filename.substring(0, filename.lastIndexOf('.'));
+                    const extension = '.' + filename.split('.').pop();
+                    
+                    document.getElementById('data-filename').value = nameWithoutExt;
+                    document.getElementById('data-filetype').value = extension;
+                    
+                    if (filename.endsWith('.json')) {
+                        document.getElementById('data-content').value = JSON.stringify(file.data, null, 2);
+                    } else {
+                        document.getElementById('data-content').value = file.content || '';
+                    }
+                    document.getElementById('data-editor-title').textContent = `편집: ${filename}`;
+                }
+            });
+    }
+
+    function saveDataFile() {
+        const filenameBase = document.getElementById('data-filename').value.trim();
+        const extension = document.getElementById('data-filetype').value;
+        const filename = filenameBase + extension;
+        const contentText = document.getElementById('data-content').value;
+
+        if (!filenameBase) {
+            alert('파일명을 입력해주세요.');
+            return;
+        }
+
+        if (!contentText.trim()) {
+            alert('파일 내용을 입력해주세요.');
+            return;
+        }
+
+        let content = contentText;
+        if (extension === '.json') {
+            try {
+                JSON.parse(contentText);
+            } catch (e) {
+                alert('유효하지 않은 JSON 형식입니다: ' + e.message);
+                return;
+            }
+        }
+
+        const method = currentDataFile ? 'PUT' : 'POST';
+
+        fetch('/api/admin/data_files', {
+            method: method,
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ filename, content, file_type: extension })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.message) {
+                alert(data.message);
+                loadDataFiles();
+                currentDataFile = filename;
+                document.getElementById('data-editor-title').textContent = `편집: ${filename}`;
+            } else {
+                alert(data.error || '저장 중 오류가 발생했습니다.');
+            }
+        });
+    }
+
+    function deleteDataFile() {
+        if (!currentDataFile) {
+            alert('삭제할 파일을 선택해주세요.');
+            return;
+        }
+
+        if (confirm(`정말로 ${currentDataFile}을 삭제하시겠습니까?`)) {
+            fetch('/api/admin/data_files', {
+                method: 'DELETE',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ filename: currentDataFile })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.message) {
+                    alert(data.message);
+                    loadDataFiles();
+                    clearDataEditor();
+                } else {
+                    alert(data.error || '삭제 중 오류가 발생했습니다.');
+                }
+            });
+        }
+    }
+
+    function clearDataEditor() {
+        currentDataFile = null;
+        document.getElementById('data-filename').value = '';
+        document.getElementById('data-filetype').value = '.json';
+        document.getElementById('data-content').value = '';
+        document.getElementById('data-editor-title').textContent = '파일 편집';
+    }
+
+    function copyDataFileUrl(filename) {
+        if (!currentDataFile && !filename) {
+            const filenameBase = document.getElementById('data-filename').value.trim();
+            const extension = document.getElementById('data-filetype').value;
+            filename = filenameBase + extension;
+            
+            if (!filenameBase) {
+                alert('파일명을 입력하거나 파일을 선택해주세요.');
+                return;
+            }
+        }
+        
+        const baseUrl = window.location.origin;
+        const fileUrl = `${baseUrl}/uploads/backlink_data/${filename || currentDataFile}`;
+
+        navigator.clipboard.writeText(fileUrl).then(function() {
+            const btn = event.target.closest('button');
+            const originalIcon = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-check"></i>';
+            btn.classList.remove('btn-info');
+            btn.classList.add('btn-success');
+
+            setTimeout(() => {
+                btn.innerHTML = originalIcon;
+                btn.classList.remove('btn-success');
+                btn.classList.add('btn-info');
+            }, 1000);
+        }).catch(function(err) {
+            alert('URL 복사 실패: ' + fileUrl);
+        });
+    }
+
+    function copyFileUrl() {
+        copyDataFileUrl();
+    }
+
     function copyAttachedFiles() {
-        if (confirm('첨부된 파일들을 백링크 데이터 폴더로 복사하시겠습니까?')) {
+        if (confirm('첨부된 파일들을 데이터 폴더로 복사하시겠습니까?')) {
             fetch('/api/admin/copy_attached_files', {
                 method: 'POST'
             })
@@ -1066,7 +1155,7 @@
                 if (data.errors && data.errors.length > 0) {
                     console.log('Errors:', data.errors);
                 }
-                loadJsonFiles();
+                loadDataFiles();
             })
             .catch(error => {
                 alert('파일 복사 중 오류가 발생했습니다.');
@@ -1075,406 +1164,35 @@
         }
     }
 
-    function addJsonFile() {
-        currentJsonFile = null;
-        document.getElementById('json-filename').value = '';
-        document.getElementById('json-content').value = '{\n  "example": "value"\n}';
-        document.getElementById('json-editor-title').textContent = '새 JSON 파일 생성';
-    }
+    // File upload handler
+    document.getElementById('file-upload-input').addEventListener('change', function(e) {
+        const files = e.target.files;
+        if (files.length === 0) return;
 
-    function editJsonFile(filename) {
-        fetch('/api/admin/json_files')
-            .then(response => response.json())
-            .then(data => {
-                const file = data.find(f => f.name === filename);
-                if (file) {
-                    currentJsonFile = filename;
-                    document.getElementById('json-filename').value = filename;
-                    document.getElementById('json-content').value = JSON.stringify(file.data, null, 2);
-                    document.getElementById('json-editor-title').textContent = `편집: ${filename}`;
-                }
-            });
-    }
-
-    function saveJsonFile() {
-        const filename = document.getElementById('json-filename').value;
-        const contentText = document.getElementById('json-content').value;
-
-        if (!filename || !filename.endsWith('.json')) {
-            alert('파일명을 입력하고 .json 확장자를 포함해주세요.');
-            return;
+        const formData = new FormData();
+        for (let i = 0; i < files.length; i++) {
+            formData.append('files', files[i]);
         }
 
-        if (!contentText.trim()) {
-            alert('JSON 내용을 입력해주세요.');
-            return;
-        }
+        fetch('/api/admin/upload_data_files', {
+            method: 'POST',
+            body: formData
+        })
+        .then(response => response.json())
+        .then(data => {
+            alert(data.message);
+            loadDataFiles();
+        })
+        .catch(error => {
+            alert('파일 업로드 중 오류가 발생했습니다.');
+            console.error(error);
+        });
 
-        try {
-            const content = JSON.parse(contentText);
-            const method = currentJsonFile ? 'PUT' : 'POST';
+        // Reset input
+        e.target.value = '';
+    });
 
-            fetch('/api/admin/json_files', {
-                method: method,
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ filename, content })
-            })
-            .then(response => response.json())
-            .then(data => {
-                if (data.message) {
-                    alert(data.message);
-                    loadJsonFiles();
-                    currentJsonFile = filename;
-                } else {
-                    alert(data.error || '저장 중 오류가 발생했습니다.');
-                }
-            });
-        } catch (e) {
-            alert('유효하지 않은 JSON 형식입니다: ' + e.message);
-        }
-    }
-
-    function deleteJsonFile() {
-        if (!currentJsonFile) {
-            alert('삭제할 파일을 선택해주세요.');
-            return;
-        }
-
-        if (confirm(`정말로 ${currentJsonFile}을 삭제하시겠습니까?`)) {
-            fetch('/api/admin/json_files', {
-                method: 'DELETE',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ filename: currentJsonFile })
-            })
-            .then(response => response.json())
-            .then(data => {
-                if (data.message) {
-                    alert(data.message);
-                    loadJsonFiles();
-                    clearJsonEditor();
-                } else {
-                    alert(data.error || '삭제 중 오류가 발생했습니다.');
-                }
-            });
-        }
-    }
-
-    function clearJsonEditor() {
-        currentJsonFile = null;
-        document.getElementById('json-filename').value = '';
-        document.getElementById('json-content').value = '';
-        document.getElementById('json-editor-title').textContent = 'JSON 파일 편집';
-    }
-
-    function copyFileUrl(filename) {
-        const baseUrl = 'https://b.blackkeypro.com';
-        const fileUrl = `${baseUrl}/uploads/backlink_data/${filename}`;
-
-        // Fallback 방식 사용
-        function fallbackCopyTextToClipboard(text) {
-            const textArea = document.createElement("textarea");
-            textArea.value = text;
-
-            // 화면 밖으로 이동
-            textArea.style.top = "0";
-            textArea.style.left = "0";
-            textArea.style.position = "fixed";
-
-            document.body.appendChild(textArea);
-            textArea.focus();
-            textArea.select();
-
-            try {
-                const successful = document.execCommand('copy');
-                if (successful) {
-                    showCopySuccess();
-                } else {
-                    throw new Error('execCommand failed');
-                }
-            } catch (err) {
-                console.error('Fallback: Could not copy text', err);
-                alert('URL 복사 실패. URL을 수동으로 복사해주세요: ' + fileUrl);
-            }
-
-            document.body.removeChild(textArea);
-        }
-
-        function showCopySuccess() {
-            const btn = event.target.closest('button');
-            const originalIcon = btn.innerHTML;
-            btn.innerHTML = '<i class="fas fa-check"></i>';
-            btn.classList.remove('btn-success');
-            btn.classList.add('btn-info');
-
-            setTimeout(() => {
-                btn.innerHTML = originalIcon;
-                btn.classList.remove('btn-info');
-                btn.classList.add('btn-success');
-            }, 1000);
-
-            console.log('URL 복사됨:', fileUrl);
-        }
-
-        // 최신 브라우저에서 navigator.clipboard 시도
-        if (navigator.clipboard && window.isSecureContext) {
-            navigator.clipboard.writeText(fileUrl).then(function() {
-                showCopySuccess();
-            }).catch(function(err) {
-                console.log('Clipboard API failed, trying fallback...', err);
-                fallbackCopyTextToClipboard(fileUrl);
-            });
-        } else {
-            // Fallback 방식 사용
-            fallbackCopyTextToClipboard(fileUrl);
-        }
-    }
-
-    function addTarget() {
-        currentTargetId = null;
-        document.getElementById('target-name').value = '';
-        document.getElementById('target-data').value = '{"url": "example.com", "authority": 85, "category": "tech"}';
-    }
-
-    function editTarget(id) {
-        fetch('/api/admin/backlink_targets')
-            .then(response => response.json())
-            .then(data => {
-                const target = data.find(t => t.id === id);
-                if (target) {
-                    currentTargetId = id;
-                    document.getElementById('target-name').value = target.name;
-                    document.getElementById('target-data').value = JSON.stringify(target.data, null, 2);
-                }
-            });
-    }
-
-    function saveTarget() {
-        const name = document.getElementById('target-name').value;
-        const dataText = document.getElementById('target-data').value;
-
-        if (!name || !dataText) {
-            alert('이름과 데이터를 모두 입력해주세요.');
-            return;
-        }
-
-        try {
-            const data = JSON.parse(dataText);
-            const method = currentTargetId ? 'PUT' : 'POST';
-            const payload = currentTargetId ? { id: currentTargetId, name, data } : { name, data };
-
-            fetch('/api/admin/backlink_targets', {
-                method: method,
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(payload)
-            })
-            .then(response => response.json())
-            .then(result => {
-                alert(result.message);
-                loadTargets();
-                addTarget();
-            });
-        } catch (e) {
-            alert('잘못된 JSON 형식입니다.');
-        }
-    }
-
-    function deleteTargetItem(id) {
-        if (confirm('정말 삭제하시겠습니까?')) {
-            fetch('/api/admin/backlink_targets', {
-                method: 'DELETE',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ id: id })
-            })
-            .then(response => response.json())
-            .then(result => {
-                alert(result.message);
-                loadTargets();
-                addTarget();
-            });
-        }
-    }
-
-    // Backlink Keywords Management
-    function loadKeywords() {
-        fetch('/api/admin/backlink_keywords')
-            .then(response => response.json())
-            .then(data => {
-                const list = document.getElementById('keywords-list');
-                list.innerHTML = '';
-                data.forEach(keyword => {
-                    const item = document.createElement('div');
-                    item.className = 'file-item';
-                    item.innerHTML = `
-                        <span>${keyword.name}</span>
-                        <div>
-                            <button class="btn btn-sm btn-primary" onclick="editKeyword(${keyword.id})">
-                                <i class="fas fa-edit"></i>
-                            </button>
-                            <button class="btn btn-sm btn-danger" onclick="deleteKeywordItem(${keyword.id})">
-                                <i class="fas fa-trash"></i>
-                            </button>
-                        </div>
-                    `;
-                    list.appendChild(item);
-                });
-            });
-    }
-
-    function addKeyword() {
-        currentKeywordId = null;
-        document.getElementById('keyword-name').value = '';
-        document.getElementById('keyword-data').value = '{"keywords": ["SEO", "백링크", "마케팅"], "difficulty": "medium"}';
-    }
-
-    function editKeyword(id) {
-        fetch('/api/admin/backlink_keywords')
-            .then(response => response.json())
-            .then(data => {
-                const keyword = data.find(k => k.id === id);
-                if (keyword) {
-                    currentKeywordId = id;
-                    document.getElementById('keyword-name').value = keyword.name;
-                    document.getElementById('keyword-data').value = JSON.stringify(keyword.data, null, 2);
-                }
-            });
-    }
-
-    function saveKeyword() {
-        const name = document.getElementById('keyword-name').value;
-        const dataText = document.getElementById('keyword-data').value;
-
-        if (!name || !dataText) {
-            alert('이름과 데이터를 모두 입력해주세요.');
-            return;
-        }
-
-        try {
-            const data = JSON.parse(dataText);
-            const method = currentKeywordId ? 'PUT' : 'POST';
-            const payload = currentKeywordId ? { id: currentKeywordId, name, data } : { name, data };
-
-            fetch('/api/admin/backlink_keywords', {
-                method: method,
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(payload)
-            })
-            .then(response => response.json())
-            .then(result => {
-                alert(result.message);
-                loadKeywords();
-                addKeyword();
-            });
-        } catch (e) {
-            alert('잘못된 JSON 형식입니다.');
-        }
-    }
-
-    function deleteKeywordItem(id) {
-        if (confirm('정말 삭제하시겠습니까?')) {
-            fetch('/api/admin/backlink_keywords', {
-                method: 'DELETE',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ id: id })
-            })
-            .then(response => response.json())
-            .then(result => {
-                alert(result.message);
-                loadKeywords();
-                addKeyword();
-            });
-        }
-    }
-
-    // Backlink Content Management
-    function loadContent() {
-        fetch('/api/admin/backlink_content')
-            .then(response => response.json())
-            .then(data => {
-                const list = document.getElementById('content-list');
-                list.innerHTML = '';
-                data.forEach(content => {
-                    const item = document.createElement('div');
-                    item.className = 'file-item';
-                    item.innerHTML = `
-                        <span>${content.name}</span>
-                        <div>
-                            <button class="btn btn-sm btn-primary" onclick="editContent(${content.id})">
-                                <i class="fas fa-edit"></i>
-                            </button>
-                            <button class="btn btn-sm btn-danger" onclick="deleteContentItem(${content.id})">
-                                <i class="fas fa-trash"></i>
-                            </button>
-                        </div>
-                    `;
-                    list.appendChild(item);
-                });
-            });
-    }
-
-    function addContent() {
-        currentContentId = null;
-        document.getElementById('content-name').value = '';
-        document.getElementById('content-data').value = '{"title": "제목", "content": "본문 내용", "tags": ["tag1", "tag2"]}';
-    }
-
-    function editContent(id) {
-        fetch('/api/admin/backlink_content')
-            .then(response => response.json())
-            .then(data => {
-                const content = data.find(c => c.id === id);
-                if (content) {
-                    currentContentId = id;
-                    document.getElementById('content-name').value = content.name;
-                    document.getElementById('content-data').value = JSON.stringify(content.data, null, 2);
-                }
-            });
-    }
-
-    function saveContent() {
-        const name = document.getElementById('content-name').value;
-        const dataText = document.getElementById('content-data').value;
-
-        if (!name || !dataText) {
-            alert('이름과 데이터를 모두 입력해주세요.');
-            return;
-        }
-
-        try {
-            const data = JSON.parse(dataText);
-            const method = currentContentId ? 'PUT' : 'POST';
-            const payload = currentContentId ? { id: currentContentId, name, data } : { name, data };
-
-            fetch('/api/admin/backlink_content', {
-                method: method,
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(payload)
-            })
-            .then(response => response.json())
-            .then(result => {
-                alert(result.message);
-                loadContent();
-                addContent();
-            });
-        } catch (e) {
-            alert('잘못된 JSON 형식입니다.');
-        }
-    }
-
-    function deleteContentItem(id) {
-        if (confirm('정말 삭제하시겠습니까?')) {
-            fetch('/api/admin/backlink_content', {
-                method: 'DELETE',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ id: id })
-            })
-            .then(response => response.json())
-            .then(result => {
-                alert(result.message);
-                loadContent();
-                addContent();
-            });
-        }
-    }
+    
 
     // VPN Management
     function loadVpnConfigs() {
@@ -1636,30 +1354,7 @@
         }
     }
 
-    // Alias functions for compatibility with existing HTML
-    function deleteTarget() {
-        if (currentTargetId) {
-            deleteTargetItem(currentTargetId);
-        } else {
-            alert('편집할 타겟을 먼저 선택해주세요.');
-        }
-    }
-
-    function deleteKeyword() {
-        if (currentKeywordId) {
-            deleteKeywordItem(currentKeywordId);
-        } else {
-            alert('편집할 키워드를 먼저 선택해주세요.');
-        }
-    }
-
-    function deleteContent() {
-        if (currentContentId) {
-            deleteContentItem(currentContentId);
-        } else {
-            alert('편집할 원고를 먼저 선택해주세요.');
-        }
-    }
+    
 
     function deleteVpnConfig() {
         if (currentVpnConfigId) {

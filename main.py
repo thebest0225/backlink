@@ -266,7 +266,7 @@ def dashboard():
 def support():
     if 'user_id' not in session:
         return redirect(url_for('login'))
-    
+
     return render_template('support_chat.html')
 
 @app.route('/admin_dashboard')
@@ -748,16 +748,16 @@ def support_chat():
     """AI-powered automatic support response system"""
     if 'user_id' not in session:
         return jsonify({'error': 'Unauthorized'}), 401
-    
+
     data = request.get_json()
     user_question = data.get('question', '').strip()
-    
+
     if not user_question:
         return jsonify({'error': '질문을 입력해주세요.'}), 400
-    
+
     # AI 자동응답 로직
     ai_response = generate_ai_support_response(user_question)
-    
+
     # 응답 로그 저장 (옵션)
     user = User.query.get(session['user_id'])
     support_log = SupportLog(
@@ -767,7 +767,7 @@ def support_chat():
     )
     db.session.add(support_log)
     db.session.commit()
-    
+
     return jsonify({
         'response': ai_response,
         'timestamp': datetime.utcnow().isoformat()
@@ -776,7 +776,7 @@ def support_chat():
 def generate_ai_support_response(question):
     """Generate AI response for support questions"""
     question_lower = question.lower()
-    
+
     # 자주 묻는 질문들에 대한 응답
     faq_responses = {
         '포인트': '포인트는 소프트웨어 다운로드에 사용됩니다. 관리자에게 포인트 추가를 요청하시거나, 이벤트를 통해 얻으실 수 있습니다.',
@@ -789,25 +789,25 @@ def generate_ai_support_response(question):
         '관리자': '관리자 계정: admin / admin123 으로 로그인하여 관리 기능을 사용할 수 있습니다.',
         '지원': '기술지원이 필요하시면 이 채팅창을 통해 질문해주세요. AI가 자동으로 응답해드립니다.'
     }
-    
+
     # 키워드 매칭으로 응답 생성
     for keyword, response in faq_responses.items():
         if keyword in question_lower:
             return response
-    
+
     # 기본 응답
     if '어떻게' in question_lower or 'how' in question_lower:
         return '자세한 사용법은 다음과 같습니다:\n1. 회원가입 후 로그인\n2. 포인트 충전 (관리자 문의)\n3. 소프트웨어 스토어에서 다운로드\n4. 설정 파일 업로드/관리\n\n더 구체적인 질문이 있으시면 말씀해주세요.'
-    
+
     elif '문제' in question_lower or '오류' in question_lower or 'error' in question_lower:
         return '문제가 발생하셨다면:\n1. 브라우저 새로고침 시도\n2. 로그아웃 후 재로그인\n3. 포인트 잔액 확인\n4. 파일 형식 확인 (.exe, .ovpn, .json 등)\n\n문제가 지속되면 구체적인 오류 메시지를 알려주세요.'
-    
+
     else:
         return '안녕하세요! 자동 지원 시스템입니다.\n\n주요 기능:\n• 소프트웨어 다운로드\n• 포인트 관리\n• 파일 업로드/관리\n• VPN 파일 다운로드\n• 백링크 관리 (관리자)\n\n구체적인 질문을 해주시면 더 정확한 답변을 드릴 수 있습니다.'
 
 # JSON File Management Routes for Backlink Target Management
-@app.route('/api/admin/json_files', methods=['GET', 'POST', 'PUT', 'DELETE'])
-def manage_json_files():
+@app.route('/api/admin/data_files', methods=['GET', 'POST', 'PUT', 'DELETE'])
+def manage_data_files():
     if 'user_id' not in session:
         return jsonify({'error': 'Unauthorized'}), 401
 
@@ -818,21 +818,27 @@ def manage_json_files():
     backlink_data_folder = os.path.join(app.config['UPLOAD_FOLDER'], 'backlink_data')
 
     if request.method == 'GET':
-        # List all JSON files in backlink_data folder
+        # List all JSON and TXT files in backlink_data folder
         files = []
         if os.path.exists(backlink_data_folder):
             for filename in os.listdir(backlink_data_folder):
-                if filename.endswith('.json'):
+                if filename.endswith(('.json', '.txt')):
                     file_path = os.path.join(backlink_data_folder, filename)
                     try:
-                        with open(file_path, 'r', encoding='utf-8') as f:
-                            data = json.load(f)
-                        files.append({
+                        file_data = {
                             'name': filename,
                             'size': os.path.getsize(file_path),
                             'modified': datetime.fromtimestamp(os.path.getmtime(file_path)).isoformat(),
-                            'data': data
-                        })
+                        }
+
+                        if filename.endswith('.json'):
+                            with open(file_path, 'r', encoding='utf-8') as f:
+                                file_data['data'] = json.load(f)
+                        else:  # .txt file
+                            with open(file_path, 'r', encoding='utf-8') as f:
+                                file_data['content'] = f.read()
+
+                        files.append(file_data)
                     except Exception as e:
                         files.append({
                             'name': filename,
@@ -843,24 +849,37 @@ def manage_json_files():
         return jsonify(files)
 
     elif request.method == 'POST':
-        # Create or update JSON file
+        # Create new file
         data = request.get_json()
         filename = data.get('filename')
         content = data.get('content')
+        file_type = data.get('file_type', '.json')
 
-        if not filename or not filename.endswith('.json'):
-            return jsonify({'error': 'Invalid filename. Must end with .json'}), 400
+        if not filename:
+            return jsonify({'error': 'Filename is required'}), 400
+
+        if not filename.endswith(('.json', '.txt')):
+            return jsonify({'error': 'Only .json and .txt files are supported'}), 400
 
         file_path = os.path.join(backlink_data_folder, filename)
         try:
-            with open(file_path, 'w', encoding='utf-8') as f:
-                json.dump(content, f, ensure_ascii=False, indent=2)
+            if filename.endswith('.json'):
+                # Validate JSON content
+                json_content = json.loads(content)
+                with open(file_path, 'w', encoding='utf-8') as f:
+                    json.dump(json_content, f, ensure_ascii=False, indent=2)
+            else:  # .txt file
+                with open(file_path, 'w', encoding='utf-8') as f:
+                    f.write(content)
+
             return jsonify({'message': f'{filename} saved successfully'})
+        except json.JSONDecodeError as e:
+            return jsonify({'error': f'Invalid JSON format: {str(e)}'}), 400
         except Exception as e:
             return jsonify({'error': f'Failed to save file: {str(e)}'}), 500
 
     elif request.method == 'PUT':
-        # Update existing JSON file
+        # Update existing file
         data = request.get_json()
         filename = data.get('filename')
         content = data.get('content')
@@ -870,9 +889,18 @@ def manage_json_files():
             return jsonify({'error': 'File not found'}), 404
 
         try:
-            with open(file_path, 'w', encoding='utf-8') as f:
-                json.dump(content, f, ensure_ascii=False, indent=2)
+            if filename.endswith('.json'):
+                # Validate JSON content
+                json_content = json.loads(content)
+                with open(file_path, 'w', encoding='utf-8') as f:
+                    json.dump(json_content, f, ensure_ascii=False, indent=2)
+            else:  # .txt file
+                with open(file_path, 'w', encoding='utf-8') as f:
+                    f.write(content)
+
             return jsonify({'message': f'{filename} updated successfully'})
+        except json.JSONDecodeError as e:
+            return jsonify({'error': f'Invalid JSON format: {str(e)}'}), 400
         except Exception as e:
             return jsonify({'error': f'Failed to update file: {str(e)}'}), 500
 
@@ -888,6 +916,7 @@ def manage_json_files():
             return jsonify({'message': f'{filename} deleted successfully'})
         except Exception as e:
             return jsonify({'error': f'Failed to delete file: {str(e)}'}), 500
+
 
 @app.route('/api/admin/copy_attached_files', methods=['POST'])
 def copy_attached_files():
