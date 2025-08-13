@@ -805,7 +805,7 @@ def generate_ai_support_response(question):
     else:
         return '안녕하세요! 자동 지원 시스템입니다.\n\n주요 기능:\n• 소프트웨어 다운로드\n• 포인트 관리\n• 파일 업로드/관리\n• VPN 파일 다운로드\n• 백링크 관리 (관리자)\n\n구체적인 질문을 해주시면 더 정확한 답변을 드릴 수 있습니다.'
 
-# JSON File Management Routes for Backlink Target Management
+# Data File Management Routes (JSON and TXT files)
 @app.route('/api/admin/data_files', methods=['GET', 'POST', 'PUT', 'DELETE'])
 def manage_data_files():
     if 'user_id' not in session:
@@ -825,25 +825,29 @@ def manage_data_files():
                 if filename.endswith(('.json', '.txt')):
                     file_path = os.path.join(backlink_data_folder, filename)
                     try:
-                        file_data = {
+                        with open(file_path, 'r', encoding='utf-8') as f:
+                            content = f.read()
+
+                        file_info = {
                             'name': filename,
                             'size': os.path.getsize(file_path),
                             'modified': datetime.fromtimestamp(os.path.getmtime(file_path)).isoformat(),
                         }
 
                         if filename.endswith('.json'):
-                            with open(file_path, 'r', encoding='utf-8') as f:
-                                file_data['data'] = json.load(f)
-                        else:  # .txt file
-                            with open(file_path, 'r', encoding='utf-8') as f:
-                                file_data['content'] = f.read()
+                            try:
+                                file_info['data'] = json.loads(content)
+                            except json.JSONDecodeError:
+                                file_info['content'] = content
+                                file_info['error'] = 'Invalid JSON format'
+                        else:
+                            file_info['content'] = content
 
-                        files.append(file_data)
+                        files.append(file_info)
                     except Exception as e:
                         files.append({
                             'name': filename,
-                            'size': os.path.getsize(file_path),
-                            'modified': datetime.fromtimestamp(os.path.getmtime(file_path)).isoformat(),
+                            'size': os.path.getsize(file_path) if os.path.exists(file_path) else 0,
                             'error': str(e)
                         })
         return jsonify(files)
@@ -853,28 +857,26 @@ def manage_data_files():
         data = request.get_json()
         filename = data.get('filename')
         content = data.get('content')
-        file_type = data.get('file_type', '.json')
+        file_type = data.get('fileType', 'json')
 
         if not filename:
             return jsonify({'error': 'Filename is required'}), 400
 
-        if not filename.endswith(('.json', '.txt')):
-            return jsonify({'error': 'Only .json and .txt files are supported'}), 400
+        # Validate file extension
+        if file_type == 'json' and not filename.endswith('.json'):
+            return jsonify({'error': 'JSON files must have .json extension'}), 400
+        elif file_type == 'txt' and not filename.endswith('.txt'):
+            return jsonify({'error': 'Text files must have .txt extension'}), 400
 
         file_path = os.path.join(backlink_data_folder, filename)
-        try:
-            if filename.endswith('.json'):
-                # Validate JSON content
-                json_content = json.loads(content)
-                with open(file_path, 'w', encoding='utf-8') as f:
-                    json.dump(json_content, f, ensure_ascii=False, indent=2)
-            else:  # .txt file
-                with open(file_path, 'w', encoding='utf-8') as f:
-                    f.write(content)
 
+        try:
+            with open(file_path, 'w', encoding='utf-8') as f:
+                if file_type == 'json' and isinstance(content, (dict, list)):
+                    json.dump(content, f, ensure_ascii=False, indent=2)
+                else:
+                    f.write(str(content))
             return jsonify({'message': f'{filename} saved successfully'})
-        except json.JSONDecodeError as e:
-            return jsonify({'error': f'Invalid JSON format: {str(e)}'}), 400
         except Exception as e:
             return jsonify({'error': f'Failed to save file: {str(e)}'}), 500
 
@@ -883,24 +885,19 @@ def manage_data_files():
         data = request.get_json()
         filename = data.get('filename')
         content = data.get('content')
+        file_type = data.get('fileType', 'json')
 
         file_path = os.path.join(backlink_data_folder, filename)
         if not os.path.exists(file_path):
             return jsonify({'error': 'File not found'}), 404
 
         try:
-            if filename.endswith('.json'):
-                # Validate JSON content
-                json_content = json.loads(content)
-                with open(file_path, 'w', encoding='utf-8') as f:
-                    json.dump(json_content, f, ensure_ascii=False, indent=2)
-            else:  # .txt file
-                with open(file_path, 'w', encoding='utf-8') as f:
-                    f.write(content)
-
+            with open(file_path, 'w', encoding='utf-8') as f:
+                if file_type == 'json' and isinstance(content, (dict, list)):
+                    json.dump(content, f, ensure_ascii=False, indent=2)
+                else:
+                    f.write(str(content))
             return jsonify({'message': f'{filename} updated successfully'})
-        except json.JSONDecodeError as e:
-            return jsonify({'error': f'Invalid JSON format: {str(e)}'}), 400
         except Exception as e:
             return jsonify({'error': f'Failed to update file: {str(e)}'}), 500
 
@@ -916,6 +913,13 @@ def manage_data_files():
             return jsonify({'message': f'{filename} deleted successfully'})
         except Exception as e:
             return jsonify({'error': f'Failed to delete file: {str(e)}'}), 500
+
+# JSON File Management Routes for Backlink Target Management (kept for compatibility)
+@app.route('/api/admin/json_files', methods=['GET', 'POST', 'PUT', 'DELETE'])
+def manage_backlink_json_files():
+    # This route is kept for backward compatibility but points to the same logic as manage_data_files for JSON files
+    # You might want to refactor this if you have distinct logic for backlink targets vs general data files
+    return manage_data_files()
 
 
 @app.route('/api/admin/copy_attached_files', methods=['POST'])
