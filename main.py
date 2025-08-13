@@ -805,6 +805,48 @@ def generate_ai_support_response(question):
     else:
         return '안녕하세요! 자동 지원 시스템입니다.\n\n주요 기능:\n• 소프트웨어 다운로드\n• 포인트 관리\n• 파일 업로드/관리\n• VPN 파일 다운로드\n• 백링크 관리 (관리자)\n\n구체적인 질문을 해주시면 더 정확한 답변을 드릴 수 있습니다.'
 
+# File rename route
+@app.route('/api/admin/data_files/rename', methods=['POST'])
+def rename_data_file():
+    if 'user_id' not in session:
+        return jsonify({'error': 'Unauthorized'}), 401
+
+    admin = User.query.get(session['user_id'])
+    if not admin or not admin.is_admin:
+        return jsonify({'error': 'Admin access required'}), 403
+
+    data = request.get_json()
+    old_filename = data.get('old_filename')
+    new_filename = data.get('new_filename')
+
+    if not old_filename or not new_filename:
+        return jsonify({'error': 'Both old and new filenames are required'}), 400
+
+    backlink_data_folder = os.path.join(app.config['UPLOAD_FOLDER'], 'backlink_data')
+    old_file_path = os.path.join(backlink_data_folder, old_filename)
+    new_file_path = os.path.join(backlink_data_folder, new_filename)
+
+    # Check if old file exists
+    if not os.path.exists(old_file_path):
+        return jsonify({'error': 'Original file not found'}), 404
+
+    # Check if new filename already exists
+    if os.path.exists(new_file_path):
+        return jsonify({'error': 'A file with that name already exists'}), 400
+
+    # Validate file extensions are the same
+    old_ext = old_filename.split('.')[-1].lower() if '.' in old_filename else ''
+    new_ext = new_filename.split('.')[-1].lower() if '.' in new_filename else ''
+    
+    if old_ext != new_ext:
+        return jsonify({'error': 'File extension cannot be changed'}), 400
+
+    try:
+        os.rename(old_file_path, new_file_path)
+        return jsonify({'message': f'File renamed from {old_filename} to {new_filename}'})
+    except Exception as e:
+        return jsonify({'error': f'Failed to rename file: {str(e)}'}), 500
+
 # Data File Management Routes (JSON and TXT files)
 @app.route('/api/admin/data_files', methods=['GET', 'POST', 'PUT', 'DELETE'])
 def manage_data_files():

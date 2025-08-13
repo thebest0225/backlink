@@ -912,6 +912,9 @@
                             <button class="btn btn-sm btn-primary me-1" onclick="editDataFile('${file.name}')">
                                 <i class="fas fa-edit"></i>
                             </button>
+                            <button class="btn btn-sm btn-warning me-1" onclick="renameDataFile('${file.name}')">
+                                <i class="fas fa-pen"></i>
+                            </button>
                             <button class="btn btn-sm btn-danger" onclick="deleteDataFileItem('${file.name}')">
                                 <i class="fas fa-trash"></i>
                             </button>
@@ -1173,6 +1176,49 @@
             .catch(error => {
                 console.error('Error deleting file:', error);
                 alert('삭제 중 오류가 발생했습니다.');
+            });
+        }
+    }
+
+    // Function to rename data file
+    function renameDataFile(oldFilename) {
+        const newFilename = prompt('새 파일명을 입력하세요:', oldFilename);
+        if (newFilename && newFilename !== oldFilename) {
+            // Validate file extension
+            const oldExt = oldFilename.split('.').pop().toLowerCase();
+            const newExt = newFilename.split('.').pop().toLowerCase();
+            
+            if (oldExt !== newExt) {
+                alert('파일 확장자는 변경할 수 없습니다.');
+                return;
+            }
+
+            fetch('/api/admin/data_files/rename', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ 
+                    old_filename: oldFilename, 
+                    new_filename: newFilename 
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.message) {
+                    alert(data.message);
+                    loadDataFiles();
+                    // Update current file if it was being edited
+                    if (currentDataFile === oldFilename) {
+                        currentDataFile = newFilename;
+                        document.getElementById('data-filename').value = newFilename;
+                        document.getElementById('data-editor-title').textContent = `편집: ${newFilename}`;
+                    }
+                } else {
+                    alert(data.error || '파일명 변경 중 오류가 발생했습니다.');
+                }
+            })
+            .catch(error => {
+                console.error('Error renaming file:', error);
+                alert('파일명 변경 중 오류가 발생했습니다.');
             });
         }
     }
