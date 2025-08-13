@@ -10,32 +10,16 @@
     },
     {
       "domain": "kyoyookbook.co.kr",
-      "login_url": "http://kyoyookbook.co.kr/bbs/login.php",
+      "login_url": "http://kyoyookbook.co.kr/bbs/login.php?&url=%2Fbbs%2Fwrite.php%3Fbo_table%3Dfree",
       "write_url": "http://kyoyookbook.co.kr/bbs/write.php?bo_table=qa",
       "username": "blackkeypro",
       "password": "aa131313!!",
       "created_at": "2025-08-01 19:32:15"
     },
     {
-      "domain": "www.cnblind.or.kr",
-      "login_url": "http://www.cnblind.or.kr/bbs/login.php",
-      "write_url": "http://www.cnblind.or.kr/bbs/board.php?bo_table=sub04_2",
-      "username": "blackkeypro",
-      "password": "aa131313!!",
-      "created_at": "2025-08-04 20:31:01"
-    },
-    {
-      "domain": "www.gongjuilbo.kr",
-      "login_url": "http://www.gongjuilbo.kr/bbs/login.php",
-      "write_url": "http://www.gongjuilbo.kr/bbs/board.php?bo_table=free",
-      "username": "blackkeypro",
-      "password": "aa131313!!",
-      "created_at": "2025-08-04 20:31:16"
-    },
-    {
       "domain": "cstkorea.com",
       "login_url": "http://cstkorea.com/bbs/login.php",
-      "write_url": "http://cstkorea.com/bbs/board.php?bo_table=FREE_BOARD",
+      "write_url": "http://cstkorea.com/bbs/write.php?bo_table=FREE_BOARD",
       "username": "blackkeypro",
       "password": "aa131313!!",
       "created_at": "2025-08-04 20:31:35"
@@ -43,7 +27,7 @@
     {
       "domain": "ddac.co.kr",
       "login_url": "http://ddac.co.kr/bbs/login.php",
-      "write_url": "http://ddac.co.kr/bbs/board.php?bo_table=table65",
+      "write_url": "http://ddac.co.kr/bbs/write.php?bo_table=table65",
       "username": "blackkeypro",
       "password": "aa131313!!",
       "created_at": "2025-08-04 20:31:52"
@@ -51,7 +35,7 @@
     {
       "domain": "dy-ciel.com",
       "login_url": "http://dy-ciel.com/bbs/login.php",
-      "write_url": "http://dy-ciel.com/bbs/board.php?bo_table=faq",
+      "write_url": "http://dy-ciel.com/bbs/write.php?bo_table=faq",
       "username": "blackkeypro",
       "password": "aa131313!!",
       "created_at": "2025-08-04 20:32:14"
@@ -59,7 +43,7 @@
     {
       "domain": "ilun.kr",
       "login_url": "http://ilun.kr/yds/bbs/login.php",
-      "write_url": "http://ilun.kr/yds/bbs/board.php?bo_table=04_08",
+      "write_url": "http://ilun.kr/yds/bbs/write.php?bo_table=04_08",
       "username": "blackkeypro",
       "password": "aa131313!!",
       "created_at": "2025-08-04 20:32:28"
@@ -67,7 +51,7 @@
     {
       "domain": "joyfulworldtogether.org",
       "login_url": "http://joyfulworldtogether.org/weel_bbs/login.php",
-      "write_url": "http://joyfulworldtogether.org/weel_bbs/board.php?bo_table=bbs_free",
+      "write_url": "http://joyfulworldtogether.org/weel_bbs/write.php?bo_table=bbs_free",
       "username": "blackkeypro",
       "password": "aa131313!!",
       "created_at": "2025-08-04 20:32:42"
@@ -75,7 +59,7 @@
     {
       "domain": "minsunhome.com",
       "login_url": "http://minsunhome.com/bbs/login.php",
-      "write_url": "http://minsunhome.com/bbs/board.php?bo_table=min_guest",
+      "write_url": "http://minsunhome.com/bbs/write.php?bo_table=min_guest",
       "username": "blackkeypro",
       "password": "aa131313!!",
       "created_at": "2025-08-04 20:32:57"
@@ -83,7 +67,7 @@
     {
       "domain": "monomobility.co.kr",
       "login_url": "http://monomobility.co.kr/g5/bbs/login.php",
-      "write_url": "http://monomobility.co.kr/g5/bbs/board.php?bo_table=notice",
+      "write_url": "http://monomobility.co.kr/g5/bbs/write.php?bo_table=qa",
       "username": "blackkeypro",
       "password": "aa131313!!",
       "created_at": "2025-08-04 20:33:17"
@@ -91,7 +75,7 @@
     {
       "domain": "papatoon.co.kr",
       "login_url": "http://papatoon.co.kr/bbs/login.php",
-      "write_url": "http://papatoon.co.kr/bbs/board.php?bo_table=notice",
+      "write_url": "http://papatoon.co.kr/bbs/write.php?w=r&bo_table=notice&wr_id=1&page=1",
       "username": "blackkeypro",
       "password": "aa131313!!",
       "created_at": "2025-08-04 20:33:58"
@@ -99,7 +83,7 @@
     {
       "domain": "pspskorea.com",
       "login_url": "http://pspskorea.com/bbs/login.php",
-      "write_url": "http://pspskorea.com/bbs/board.php?bo_table=free",
+      "write_url": "http://pspskorea.com/bbs/write.php?bo_table=free",
       "username": "blackkeypro",
       "password": "aa131313!!",
       "created_at": "2025-08-04 20:34:12"
@@ -107,7 +91,7 @@
     {
       "domain": "purumi.net",
       "login_url": "http://purumi.net/board/bbs/login.php",
-      "write_url": "http://purumi.net/board/bbs/board.php?bo_table=sub03_05",
+      "write_url": "http://purumi.net/board/bbs/write.php?bo_table=sub03_05",
       "username": "blackkeypro",
       "password": "aa131313!!",
       "created_at": "2025-08-04 20:34:25"
@@ -115,7 +99,7 @@
     {
       "domain": "razorkorea.kr",
       "login_url": "http://razorkorea.kr/bbs/login.php",
-      "write_url": "http://razorkorea.kr/bbs/board.php?bo_table=free",
+      "write_url": "http://razorkorea.kr/bbs/write.php?bo_table=free",
       "username": "blackkeypro",
       "password": "aa131313!!",
       "created_at": "2025-08-04 20:34:41"
@@ -123,23 +107,15 @@
     {
       "domain": "rentalchunha.co.kr",
       "login_url": "http://rentalchunha.co.kr/bbs/login.php",
-      "write_url": "http://rentalchunha.co.kr/bbs/board.php?bo_table=free",
+      "write_url": "http://rentalchunha.co.kr/bbs/write.php?bo_table=free",
       "username": "blackkeypro",
       "password": "aa131313!!",
       "created_at": "2025-08-04 20:34:52"
     },
     {
-      "domain": "s83.cubecl.com",
-      "login_url": "http://s83.cubecl.com/bbs/login.php",
-      "write_url": "http://s83.cubecl.com/bbs/board.php?bo_table=customer_sound",
-      "username": "blackkeypro",
-      "password": "aa131313!!",
-      "created_at": "2025-08-04 20:35:06"
-    },
-    {
       "domain": "sea79.co.kr",
       "login_url": "http://sea79.co.kr/board/bbs/login.php",
-      "write_url": "http://sea79.co.kr/board/bbs/board.php?bo_table=bbs",
+      "write_url": "http://sea79.co.kr/board/bbs/write.php?bo_table=bbs",
       "username": "blackkeypro",
       "password": "aa131313!!",
       "created_at": "2025-08-04 20:35:19"
@@ -147,7 +123,7 @@
     {
       "domain": "signcast.co.kr",
       "login_url": "http://signcast.co.kr/bbs/login.php",
-      "write_url": "http://signcast.co.kr/bbs/board.php?bo_table=free",
+      "write_url": "http://signcast.co.kr/bbs/write.php?bo_table=free",
       "username": "blackkeypro",
       "password": "aa131313!!",
       "created_at": "2025-08-04 20:35:31"
@@ -155,23 +131,15 @@
     {
       "domain": "snmi.co.kr",
       "login_url": "http://snmi.co.kr/bbs/login.php",
-      "write_url": "http://snmi.co.kr/bbs/board.php?bo_table=ad",
+      "write_url": "http://snmi.co.kr/bbs/write.php?w=r&bo_table=ad&wr_id=1&page=81",
       "username": "blackkeypro",
       "password": "aa131313!!",
       "created_at": "2025-08-04 20:35:42"
     },
     {
-      "domain": "vod.04crane.co.kr",
-      "login_url": "http://vod.04crane.co.kr/bbs/login.php",
-      "write_url": "http://vod.04crane.co.kr/bbs/board.php?bo_table=3_1",
-      "username": "blackkeypro",
-      "password": "aa131313!!",
-      "created_at": "2025-08-04 20:36:05"
-    },
-    {
       "domain": "woodrecycling.or.kr",
       "login_url": "http://woodrecycling.or.kr/bbs/login.php",
-      "write_url": "http://woodrecycling.or.kr/bbs/board.php?bo_table=board_statistics",
+      "write_url": "http://woodrecycling.or.kr/bbs/write.php?w=r&bo_table=board_statistics&wr_id=17",
       "username": "blackkeypro",
       "password": "aa131313!!",
       "created_at": "2025-08-04 21:24:43"
@@ -179,58 +147,18 @@
     {
       "domain": "woorihosp.co.kr",
       "login_url": "http://woorihosp.co.kr/ik_ct/bbs/login.php",
-      "write_url": "http://woorihosp.co.kr/ik_ct/bbs/board.php?bo_table=db",
+      "write_url": "http://woorihosp.co.kr/ik_ct/bbs/write.php?bo_table=db2",
       "username": "blackkeypro",
       "password": "aa131313!!",
       "created_at": "2025-08-04 21:25:04"
     },
     {
-      "domain": "www.cnblind.or.kr",
-      "login_url": "http://www.cnblind.or.kr/bbs/login.php",
-      "write_url": "http://www.cnblind.or.kr/bbs/board.php?bo_table=sub04_2",
-      "username": "blackkeypro",
-      "password": "aa131313!!",
-      "created_at": "2025-08-04 21:25:18"
-    },
-    {
       "domain": "www.gongjuilbo.kr",
       "login_url": "http://www.gongjuilbo.kr/bbs/login.php",
-      "write_url": "http://www.gongjuilbo.kr/bbs/board.php?bo_table=free",
+      "write_url": "http://www.gongjuilbo.kr/bbs/write.php?bo_table=free",
       "username": "blackkeypro",
       "password": "aa131313!!",
       "created_at": "2025-08-04 21:25:39"
-    },
-    {
-      "domain": "jckwak.com",
-      "login_url": "http://jckwak.com/bbs/login.php",
-      "write_url": "http://jckwak.com/bbs/write.php?bo_table=Q_A",
-      "username": "blackkeypro",
-      "password": "aa131313!!",
-      "created_at": "2025-08-04 21:25:53"
-    },
-    {
-      "domain": "joo06291.rubi.co.kr",
-      "login_url": "http://joo06291.rubi.co.kr/bbs/login.php",
-      "write_url": "http://joo06291.rubi.co.kr/bbs/write.php?bo_table=06_09_new",
-      "username": "blackkeypro",
-      "password": "aa131313!!",
-      "created_at": "2025-08-04 21:26:08"
-    },
-    {
-      "domain": "khsolution.co.kr",
-      "login_url": "http://khsolution.co.kr/bbs/login.php?bo_table=e2",
-      "write_url": "http://khsolution.co.kr/bbs/write.php?bo_table=e2",
-      "username": "blackkeypro",
-      "password": "aa131313!!",
-      "created_at": "2025-08-04 21:26:34"
-    },
-    {
-      "domain": "korea-culture.com",
-      "login_url": "http://korea-culture.com/bbs/login.php",
-      "write_url": "http://korea-culture.com/bbs/write.php?bo_table=sub8_4",
-      "username": "blackkeypro",
-      "password": "aa131313!!",
-      "created_at": "2025-08-04 21:26:47"
     },
     {
       "domain": "koreaamputee.knlsys.com",
@@ -241,28 +169,12 @@
       "created_at": "2025-08-04 21:27:01"
     },
     {
-      "domain": "koreaamputee.org",
-      "login_url": "http://koreaamputee.org/bbs/login.php",
-      "write_url": "http://koreaamputee.org/bbs/write.php?bo_table=qa",
+      "domain": "koreaamputee.knlsys.com",
+      "login_url": "http://koreaamputee.knlsys.com/bbs/login.php",
+      "write_url": "http://koreaamputee.knlsys.com/bbs/write.php?bo_table=free_board",
       "username": "blackkeypro",
       "password": "aa131313!!",
       "created_at": "2025-08-04 21:27:15"
-    },
-    {
-      "domain": "kscatholic.or.kr",
-      "login_url": "http://kscatholic.or.kr/bbs/login.php",
-      "write_url": "http://kscatholic.or.kr/bbs/write.php?bo_table=pray",
-      "username": "blackkeypro",
-      "password": "aa131313!!",
-      "created_at": "2025-08-04 21:27:29"
-    },
-    {
-      "domain": "ksoms.or.kr",
-      "login_url": "http://ksoms.or.kr/bbs/login.php",
-      "write_url": "http://ksoms.or.kr/bbs/write.php?bo_table=qa",
-      "username": "blackkeypro",
-      "password": "aa131313!!",
-      "created_at": "2025-08-04 21:27:42"
     },
     {
       "domain": "mijinkiup.com",
@@ -283,42 +195,42 @@
     {
       "domain": "mymathteacher.co.kr",
       "login_url": "http://mymathteacher.co.kr/bbs/login.php",
-      "write_url": "http://mymathteacher.co.kr/bbs/write.php?bo_table=m0105",
+      "write_url": "http://mymathteacher.co.kr/bbs/write.php?w=r&bo_table=m0105&wr_id=80",
       "username": "blackkeypro",
       "password": "aa131313!!",
       "created_at": "2025-08-04 21:28:24"
     },
     {
-      "domain": "r794.realserver2.com",
-      "login_url": "http://r794.realserver2.com/bbs/login.php",
-      "write_url": "http://r794.realserver2.com/bbs/write.php?bo_table=recruitment",
-      "username": "blackkeypro",
-      "password": "aa131313!!",
-      "created_at": "2025-08-04 21:28:36"
-    },
-    {
       "domain": "samchanght.co.kr",
       "login_url": "http://samchanght.co.kr/gnu4/bbs/login.php",
-      "write_url": "http://samchanght.co.kr/gnu4/bbs/write.php?bo_table=ad",
+      "write_url": "http://samchanght.co.kr/gnu4/bbs/write.php?bo_table=qna",
       "username": "blackkeypro",
       "password": "aa131313!!",
       "created_at": "2025-08-04 21:28:49"
     },
     {
-      "domain": "sammach.co.kr",
-      "login_url": "http://sammach.co.kr/bbs/login.php",
-      "write_url": "http://sammach.co.kr/bbs/write.php?bo_table=notice",
+      "domain": "oneclickb.com",
+      "login_url": "http://oneclickb.com/bbs/login.php",
+      "write_url": "http://oneclickb.com/bbs/write.php?bo_table=review",
       "username": "blackkeypro",
       "password": "aa131313!!",
-      "created_at": "2025-08-04 21:29:10"
+      "created_at": "2025-08-05 16:03:43"
     },
     {
-      "domain": "samyoungunitech.com",
-      "login_url": "http://samyoungunitech.com/bbs/login.php",
-      "write_url": "http://samyoungunitech.com/bbs/write.php?bo_table=notice",
+      "domain": "cec.sejong.ac.kr",
+      "login_url": "https://cec.sejong.ac.kr/bbs/login.php",
+      "write_url": "https://cec.sejong.ac.kr/bbs/write.php?bo_table=free",
       "username": "blackkeypro",
       "password": "aa131313!!",
-      "created_at": "2025-08-04 21:29:24"
+      "created_at": "2025-08-05 16:06:03"
+    },
+    {
+      "domain": "oboki.kr",
+      "login_url": "https://oboki.kr/bbs/login.php",
+      "write_url": "https://oboki.kr/bbs/write.php?bo_table=qa",
+      "username": "blackkeypro",
+      "password": "aa131313!!",
+      "created_at": "2025-08-05 16:23:17"
     }
   ]
 }
