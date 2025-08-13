@@ -290,6 +290,8 @@
         text-align: right;
         user-select: none;
         white-space: pre;
+        overflow-y: hidden;
+        height: 300px;
     }
 
     .json-editor {
@@ -1224,16 +1226,24 @@
         const textarea = document.getElementById('data-content');
         const lineNumbers = document.getElementById('line-numbers');
         
+        if (!textarea || !lineNumbers) return;
+        
         // 스크롤 위치 동기화
         lineNumbers.scrollTop = textarea.scrollTop;
         
-        // 스크롤바 높이도 맞춤
-        const textareaHeight = textarea.scrollHeight;
-        const lineHeight = parseFloat(window.getComputedStyle(textarea).lineHeight) || 16.8;
-        const totalLines = Math.max(1, textarea.value === '' ? 1 : textarea.value.split('\n').length);
+        // 높이 동기화 - 텍스트 영역의 클라이언트 높이에 맞춤
+        const textareaRect = textarea.getBoundingClientRect();
+        lineNumbers.style.height = textareaRect.height + 'px';
         
-        // 줄 번호 컨테이너 높이를 텍스트 영역과 동일하게 맞춤
-        lineNumbers.style.height = textarea.style.height || '250px';
+        // 줄 번호가 텍스트 영역과 같은 스크롤 범위를 갖도록 설정
+        const textareaScrollHeight = textarea.scrollHeight;
+        const lineHeight = parseFloat(window.getComputedStyle(textarea).lineHeight) || 16.8;
+        const paddingTop = parseFloat(window.getComputedStyle(textarea).paddingTop) || 16;
+        const paddingBottom = parseFloat(window.getComputedStyle(textarea).paddingBottom) || 16;
+        
+        // 줄 번호 컨테이너의 내부 높이를 텍스트 영역의 스크롤 높이와 맞춤
+        const lineNumbersInnerHeight = textareaScrollHeight - paddingTop - paddingBottom;
+        lineNumbers.style.overflow = 'hidden';
     }
 
     // Initialize line numbers on page load
