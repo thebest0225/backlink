@@ -587,23 +587,21 @@
             <div class="row" style="gap: 0.75rem; margin: 0;">
                 <div class="col-md-4" style="padding: 0;">
                     <div class="card" style="border-radius: 8px;">
-                        <div class="card-header" style="padding: 0.75rem;">
+                        <div class="card-header" style="padding: 0.75rem; display: flex; justify-content: space-between; align-items: center;">
                             <h6 style="margin: 0; font-size: 0.9rem; font-weight: 500;">파일 목록</h6>
-                        </div>
-                        <div class="card-body" style="padding: 0.5rem;">
-                            <div class="file-list" id="data-files-list" style="max-height: 300px;">
-                                <!-- Dynamic content will be loaded here -->
+                            <div style="display: flex; gap: 0.25rem;">
+                                <button class="btn btn-primary" onclick="uploadDataFile()" style="padding: 0.3rem 0.5rem; font-size: 0.7rem;">
+                                    <i class="fas fa-upload" style="font-size: 0.6rem;"></i>
+                                </button>
+                                <button class="btn btn-success" onclick="addDataFile()" style="padding: 0.3rem 0.5rem; font-size: 0.7rem;">
+                                    <i class="fas fa-plus" style="font-size: 0.6rem;"></i>
+                                </button>
                             </div>
                         </div>
-                    </div>
-                    <div style="margin-top: 0.75rem;">
-                        <div class="btn-group w-100" style="gap: 0.25rem;">
-                            <button class="btn btn-primary" onclick="uploadDataFile()" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">
-                                <i class="fas fa-upload" style="font-size: 0.7rem;"></i> 업로드
-                            </button>
-                            <button class="btn btn-success" onclick="addDataFile()" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">
-                                <i class="fas fa-plus" style="font-size: 0.7rem;"></i> 생성
-                            </button>
+                        <div class="card-body" style="padding: 0.5rem;">
+                            <div class="file-list" id="data-files-list" style="max-height: 400px;">
+                                <!-- Dynamic content will be loaded here -->
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -950,15 +948,15 @@
                             <strong>${file.name}</strong>
                             <br><small class="text-muted">${sizeInKB} KB</small>
                         </div>
-                        <div>
-                            <button class="btn btn-xs btn-primary me-1" onclick="editDataFile('${file.name}')" style="padding: 0.2rem 0.4rem; font-size: 0.7rem;">
-                                <i class="fas fa-edit" style="font-size: 0.7rem;"></i>
+                        <div style="display: flex; flex-direction: column; gap: 0.15rem;">
+                            <button class="btn btn-xs btn-primary" onclick="editDataFile('${file.name}')" style="padding: 0.15rem 0.3rem; font-size: 0.6rem; width: 2rem; height: 1.5rem;">
+                                <i class="fas fa-edit" style="font-size: 0.6rem;"></i>
                             </button>
-                            <button class="btn btn-xs btn-warning me-1" onclick="renameDataFile('${file.name}')" style="padding: 0.2rem 0.4rem; font-size: 0.7rem;">
-                                <i class="fas fa-pen" style="font-size: 0.7rem;"></i>
+                            <button class="btn btn-xs btn-warning" onclick="renameDataFile('${file.name}')" style="padding: 0.15rem 0.3rem; font-size: 0.6rem; width: 2rem; height: 1.5rem;">
+                                <i class="fas fa-pen" style="font-size: 0.6rem;"></i>
                             </button>
-                            <button class="btn btn-xs btn-danger" onclick="deleteDataFileItem('${file.name}')" style="padding: 0.2rem 0.4rem; font-size: 0.7rem;">
-                                <i class="fas fa-trash" style="font-size: 0.7rem;"></i>
+                            <button class="btn btn-xs btn-danger" onclick="deleteDataFileItem('${file.name}')" style="padding: 0.15rem 0.3rem; font-size: 0.6rem; width: 2rem; height: 1.5rem;">
+                                <i class="fas fa-trash" style="font-size: 0.6rem;"></i>
                             </button>
                         </div>
                     `;
