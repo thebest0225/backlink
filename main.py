@@ -1088,8 +1088,8 @@ def reset_database():
 
 if __name__ == '__main__':
     with app.app_context():
-        # Uncomment the line below to reset database
-        reset_database()
-        # init_database()
+        # Use init_database() instead of reset_database() to preserve files
+        # reset_database()  # Only use this when you want to completely reset
+        init_database()
 
     app.run(host='0.0.0.0', port=5000, debug=True)
