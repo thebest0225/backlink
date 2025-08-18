@@ -586,70 +586,33 @@
                 <h2 style="font-size: 1.25rem; font-weight: 500;"><i class="fas fa-database"></i> 데이터 관리</h2>
             </div>
 
-            <div class="row" style="gap: 0.75rem; margin: 0;">
-                <div class="col-md-4" style="padding: 0;">
-                    <div class="card" style="border-radius: 8px;">
-                        <div class="card-header" style="padding: 0.75rem; display: flex; justify-content: space-between; align-items: center;">
-                            <h6 style="margin: 0; font-size: 0.9rem; font-weight: 500;">파일 목록</h6>
-                            <div style="display: flex; gap: 0.25rem;">
-                                <button class="btn btn-primary" onclick="uploadDataFile()" style="padding: 0.3rem 0.5rem; font-size: 0.7rem;">
-                                    <i class="fas fa-upload" style="font-size: 0.6rem;"></i>
-                                </button>
-                                <button class="btn btn-success" onclick="addDataFile()" style="padding: 0.3rem 0.5rem; font-size: 0.7rem;">
-                                    <i class="fas fa-plus" style="font-size: 0.6rem;"></i>
-                                </button>
-                            </div>
-                        </div>
-                        <div class="card-body" style="padding: 0.5rem;">
-                            <div class="file-list" id="data-files-list" style="max-height: 400px;">
-                                <!-- Dynamic content will be loaded here -->
-                            </div>
-                        </div>
-                    </div>
+            <!-- File Selection Tabs -->
+            <div class="mb-3">
+                <ul class="nav nav-tabs" id="file-tabs" role="tablist">
+                    <!-- Dynamic tabs will be loaded here -->
+                </ul>
+            </div>
+
+            <!-- File Content Display -->
+            <div class="tab-content" id="file-tab-content">
+                <!-- Default message when no file is selected -->
+                <div id="no-file-selected" class="text-center p-4">
+                    <i class="fas fa-folder-open fa-3x text-muted mb-3"></i>
+                    <h5 class="text-muted">파일을 선택하여 내용을 확인하세요</h5>
                 </div>
-                <div class="col-md-8" style="padding: 0;">
-                    <div class="card" style="border-radius: 8px;">
-                        <div class="card-header" style="padding: 0.75rem;">
-                            <h6 id="data-editor-title" style="margin: 0; font-size: 0.9rem; font-weight: 500;">파일 편집</h6>
-                        </div>
-                        <div class="card-body" style="padding: 0.75rem;">
-                            <div class="row" style="margin-bottom: 0.75rem; gap: 0.5rem;">
-                                <div class="col-md-6" style="padding: 0;">
-                                    <label class="form-label" style="font-size: 0.8rem; margin-bottom: 0.25rem;">파일 종류</label>
-                                    <select class="form-select" id="data-file-type" onchange="updateEditorMode()" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">
-                                        <option value="json">JSON</option>
-                                        <option value="txt">TXT</option>
-                                    </select>
-                                </div>
-                                <div class="col-md-6" style="padding: 0;">
-                                    <label class="form-label" style="font-size: 0.8rem; margin-bottom: 0.25rem;">파일명</label>
-                                    <input type="text" class="form-control" id="data-filename" placeholder="filename.json" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">
-                                </div>
-                            </div>
-                            <div style="margin-bottom: 0.75rem;">
-                                <label class="form-label" style="font-size: 0.8rem; margin-bottom: 0.25rem;">파일 내용</label>
-                                <div class="editor-container" style="min-height: 250px; border-radius: 6px;">
-                                    <div class="line-numbers" id="line-numbers" style="font-size: 0.75rem; padding: 0.5rem 0.25rem;">1</div>
-                                    <textarea class="json-editor" id="data-content" rows="15" oninput="updateLineNumbers()" onscroll="syncScroll()" style="font-size: 0.75rem; line-height: 1.2; padding: 0.5rem; min-height: 250px;"></textarea>
-                                </div>
-                            </div>
-                            <div class="btn-group" style="gap: 0.25rem; flex-wrap: wrap;">
-                                <button class="btn btn-success" onclick="saveDataFile()" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">
-                                    <i class="fas fa-save" style="font-size: 0.7rem;"></i> 저장
-                                </button>
-                                <button class="btn btn-danger" onclick="deleteDataFile()" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">
-                                    <i class="fas fa-trash" style="font-size: 0.7rem;"></i> 삭제
-                                </button>
-                                <button class="btn btn-secondary" onclick="clearDataEditor()" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">
-                                    <i class="fas fa-eraser" style="font-size: 0.7rem;"></i> 지우기
-                                </button>
-                                <button class="btn btn-info" onclick="copyFileUrl()" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">
-                                    <i class="fas fa-copy" style="font-size: 0.7rem;"></i> URL 복사
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="mt-3">
+                <button class="btn btn-primary" onclick="uploadDataFile()">
+                    <i class="fas fa-upload"></i> 파일 업로드
+                </button>
+                <button class="btn btn-success" onclick="addNewFile()">
+                    <i class="fas fa-plus"></i> 새 파일 생성
+                </button>
+                <button class="btn btn-info" onclick="refreshFiles()">
+                    <i class="fas fa-sync"></i> 새로고침
+                </button>
             </div>
         </div>
 
@@ -934,35 +897,35 @@
         });
     });
 
-    // Data File Management for Data Management Section
+    // Enhanced Data File Management for Data Management Section
+    let currentFileData = null;
+    let currentFileName = null;
+    let editableRows = new Set();
+
     function loadDataFiles() {
         fetch('/api/admin/data_files')
             .then(response => response.json())
             .then(data => {
-                const list = document.getElementById('data-files-list');
-                list.innerHTML = '';
-                data.forEach(file => {
-                    const item = document.createElement('div');
-                    item.className = 'file-item';
-                    const sizeInKB = (file.size / 1024).toFixed(1);
-                    item.innerHTML = `
-                        <div style="flex: 1;">
-                            <strong>${file.name}</strong>
-                            <br><small class="text-muted">${sizeInKB} KB</small>
-                        </div>
-                        <div style="display: flex; gap: 0.25rem;">
-                            <button class="btn btn-xs btn-primary" onclick="editDataFile('${file.name}')" style="padding: 0.2rem 0.4rem; font-size: 0.7rem;">
-                                <i class="fas fa-edit" style="font-size: 0.7rem;"></i>
-                            </button>
-                            <button class="btn btn-xs btn-warning" onclick="renameDataFile('${file.name}')" style="padding: 0.2rem 0.4rem; font-size: 0.7rem;">
-                                <i class="fas fa-pen" style="font-size: 0.7rem;"></i>
-                            </button>
-                            <button class="btn btn-xs btn-danger" onclick="deleteDataFileItem('${file.name}')" style="padding: 0.2rem 0.4rem; font-size: 0.7rem;">
-                                <i class="fas fa-trash" style="font-size: 0.7rem;"></i>
-                            </button>
+                const tabsContainer = document.getElementById('file-tabs');
+                const contentContainer = document.getElementById('file-tab-content');
+                
+                tabsContainer.innerHTML = '';
+                contentContainer.innerHTML = '';
+
+                if (data.length === 0) {
+                    contentContainer.innerHTML = `
+                        <div id="no-file-selected" class="text-center p-4">
+                            <i class="fas fa-folder-open fa-3x text-muted mb-3"></i>
+                            <h5 class="text-muted">JSON 파일이 없습니다. 새 파일을 생성하거나 업로드하세요.</h5>
                         </div>
                     `;
-                    list.appendChild(item);
+                    return;
+                }
+
+                data.forEach((file, index) => {
+                    if (file.name.endsWith('.json')) {
+                        createFileTab(file, index === 0);
+                    }
                 });
             })
             .catch(error => {
@@ -971,122 +934,430 @@
             });
     }
 
-    function addDataFile() {
-        currentDataFile = null;
-        document.getElementById('data-filename').value = '';
-        document.getElementById('data-content').value = '';
-        document.getElementById('data-file-type').value = 'json';
-        document.getElementById('data-editor-title').textContent = '새 파일 생성';
-        updateEditorMode();
-        updateLineNumbers();
+    function createFileTab(file, isActive = false) {
+        const tabsContainer = document.getElementById('file-tabs');
+        const contentContainer = document.getElementById('file-tab-content');
+        
+        // Create tab
+        const tabId = `tab-${file.name.replace(/[^a-zA-Z0-9]/g, '-')}`;
+        const tab = document.createElement('li');
+        tab.className = 'nav-item';
+        tab.innerHTML = `
+            <button class="nav-link ${isActive ? 'active' : ''}" 
+                    id="${tabId}-tab" 
+                    data-bs-toggle="tab" 
+                    data-bs-target="#${tabId}" 
+                    type="button" 
+                    onclick="loadFileContent('${file.name}')">
+                ${file.name}
+                <button class="btn btn-sm btn-outline-danger ms-2 p-0" 
+                        onclick="event.stopPropagation(); deleteFileTab('${file.name}')" 
+                        style="width: 18px; height: 18px; font-size: 10px;">
+                    ×
+                </button>
+            </button>
+        `;
+        tabsContainer.appendChild(tab);
+
+        // Create content pane
+        const contentPane = document.createElement('div');
+        contentPane.className = `tab-pane fade ${isActive ? 'show active' : ''}`;
+        contentPane.id = tabId;
+        contentPane.innerHTML = `
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5>${file.name}</h5>
+                <div>
+                    <button class="btn btn-sm btn-primary" onclick="saveFileContent('${file.name}')">
+                        <i class="fas fa-save"></i> 저장
+                    </button>
+                    <button class="btn btn-sm btn-info" onclick="copyFileUrl('${file.name}')">
+                        <i class="fas fa-copy"></i> URL 복사
+                    </button>
+                </div>
+            </div>
+            <div id="content-${tabId}" class="table-responsive">
+                <div class="text-center p-4">
+                    <div class="spinner-border" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                </div>
+            </div>
+        `;
+        contentContainer.appendChild(contentPane);
+
+        if (isActive) {
+            loadFileContent(file.name);
+        }
     }
 
-    function editDataFile(filename) {
+    function loadFileContent(filename) {
+        currentFileName = filename;
+        const tabId = `tab-${filename.replace(/[^a-zA-Z0-9]/g, '-')}`;
+        const contentDiv = document.getElementById(`content-${tabId}`);
+        
+        if (!contentDiv) return;
+
         fetch('/api/admin/data_files')
             .then(response => response.json())
             .then(data => {
                 const file = data.find(f => f.name === filename);
-                if (file) {
-                    currentDataFile = filename;
-                    document.getElementById('data-filename').value = filename;
-
-                    if (filename.endsWith('.json')) {
-                        document.getElementById('data-file-type').value = 'json';
-                        if (file.data && typeof file.data === 'object') {
-                            document.getElementById('data-content').value = JSON.stringify(file.data, null, 2);
-                        } else {
-                            document.getElementById('data-content').value = file.content || '';
-                        }
-                    } else {
-                        document.getElementById('data-file-type').value = 'txt';
-                        document.getElementById('data-content').value = file.content || '';
-                    }
-
-                    document.getElementById('data-editor-title').textContent = `편집: ${filename}`;
-                    updateEditorMode();
-                    
-                    // 파일 로드 후 줄 번호 업데이트 (약간의 지연을 두어 DOM이 완전히 업데이트되도록)
-                    setTimeout(function() {
-                        updateLineNumbers();
-                    }, 50);
+                if (file && file.data) {
+                    currentFileData = file.data;
+                    displayFileData(file.data, contentDiv, filename);
+                } else {
+                    contentDiv.innerHTML = '<div class="alert alert-warning">파일을 불러올 수 없습니다.</div>';
                 }
             })
             .catch(error => {
-                console.error('Error editing file:', error);
-                alert('파일을 불러오는 중 오류가 발생했습니다.');
+                console.error('Error loading file content:', error);
+                contentDiv.innerHTML = '<div class="alert alert-danger">파일 로딩 중 오류가 발생했습니다.</div>';
             });
     }
 
-    function updateEditorMode() {
-        const fileType = document.getElementById('data-file-type').value;
-        const content = document.getElementById('data-content');
-        const filename = document.getElementById('data-filename');
-
-        if (fileType === 'json') {
-            content.placeholder = '{\n  "key": "value"\n}';
-            if (!filename.value || !filename.value.endsWith('.json')) {
-                const baseName = filename.value.replace(/\.[^/.]+$/, '') || 'new_file';
-                filename.value = baseName + '.json';
-            }
+    function displayFileData(data, container, filename) {
+        if (filename === 'sites.json' && Array.isArray(data)) {
+            displaySitesData(data, container);
+        } else if (filename === 'login_sites.json' && data.login_sites) {
+            displayLoginSitesData(data.login_sites, container);
+        } else if (typeof data === 'object') {
+            displayGenericData(data, container);
         } else {
-            content.placeholder = '텍스트 파일 내용을 입력하세요...';
-            if (!filename.value || !filename.value.endsWith('.txt')) {
-                const baseName = filename.value.replace(/\.[^/.]+$/, '') || 'new_file';
-                filename.value = baseName + '.txt';
-            }
+            container.innerHTML = '<div class="alert alert-info">지원되지 않는 파일 형식입니다.</div>';
         }
     }
 
-    function saveDataFile() {
-        const filename = document.getElementById('data-filename').value;
-        const contentText = document.getElementById('data-content').value;
-        const fileType = document.getElementById('data-file-type').value;
+    function displaySitesData(sites, container) {
+        let html = `
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="text-muted">총 ${sites.length}개 사이트</span>
+                <button class="btn btn-sm btn-success" onclick="addNewSite()">
+                    <i class="fas fa-plus"></i> 사이트 추가
+                </button>
+            </div>
+            <table class="table table-dark table-striped table-hover">
+                <thead>
+                    <tr>
+                        <th style="width: 50px;">순번</th>
+                        <th>사이트 URL</th>
+                        <th style="width: 100px;">작업</th>
+                    </tr>
+                </thead>
+                <tbody>
+        `;
 
-        if (!filename) {
-            alert('파일명을 입력해주세요.');
+        sites.forEach((site, index) => {
+            html += `
+                <tr data-index="${index}">
+                    <td>${index + 1}</td>
+                    <td>
+                        <span class="site-url-display">${site}</span>
+                        <input type="text" class="form-control form-control-sm site-url-edit d-none" value="${site}">
+                    </td>
+                    <td>
+                        <button class="btn btn-xs btn-warning edit-btn" onclick="editSiteUrl(${index})" title="편집">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="btn btn-xs btn-success save-btn d-none" onclick="saveSiteUrl(${index})" title="저장">
+                            <i class="fas fa-save"></i>
+                        </button>
+                        <button class="btn btn-xs btn-secondary cancel-btn d-none" onclick="cancelSiteEdit(${index})" title="취소">
+                            <i class="fas fa-times"></i>
+                        </button>
+                        <button class="btn btn-xs btn-danger" onclick="deleteSite(${index})" title="삭제">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+            `;
+        });
+
+        html += '</tbody></table>';
+        container.innerHTML = html;
+    }
+
+    function displayLoginSitesData(sites, container) {
+        let html = `
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="text-muted">총 ${sites.length}개 로그인 사이트</span>
+                <button class="btn btn-sm btn-success" onclick="addNewLoginSite()">
+                    <i class="fas fa-plus"></i> 로그인 사이트 추가
+                </button>
+            </div>
+            <table class="table table-dark table-striped table-hover">
+                <thead>
+                    <tr>
+                        <th style="width: 50px;">순번</th>
+                        <th>도메인</th>
+                        <th>로그인 URL</th>
+                        <th>글쓰기 URL</th>
+                        <th>사용자명</th>
+                        <th>비밀번호</th>
+                        <th style="width: 100px;">작업</th>
+                    </tr>
+                </thead>
+                <tbody>
+        `;
+
+        sites.forEach((site, index) => {
+            html += `
+                <tr data-index="${index}">
+                    <td>${index + 1}</td>
+                    <td>
+                        <span class="field-display">${site.domain}</span>
+                        <input type="text" class="form-control form-control-sm field-edit d-none" data-field="domain" value="${site.domain}">
+                    </td>
+                    <td>
+                        <span class="field-display">${site.login_url}</span>
+                        <input type="text" class="form-control form-control-sm field-edit d-none" data-field="login_url" value="${site.login_url}">
+                    </td>
+                    <td>
+                        <span class="field-display">${site.write_url}</span>
+                        <input type="text" class="form-control form-control-sm field-edit d-none" data-field="write_url" value="${site.write_url}">
+                    </td>
+                    <td>
+                        <span class="field-display">${site.username}</span>
+                        <input type="text" class="form-control form-control-sm field-edit d-none" data-field="username" value="${site.username}">
+                    </td>
+                    <td>
+                        <span class="field-display">••••••••</span>
+                        <input type="password" class="form-control form-control-sm field-edit d-none" data-field="password" value="${site.password}">
+                    </td>
+                    <td>
+                        <button class="btn btn-xs btn-warning edit-btn" onclick="editLoginSite(${index})" title="편집">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="btn btn-xs btn-success save-btn d-none" onclick="saveLoginSite(${index})" title="저장">
+                            <i class="fas fa-save"></i>
+                        </button>
+                        <button class="btn btn-xs btn-secondary cancel-btn d-none" onclick="cancelLoginSiteEdit(${index})" title="취소">
+                            <i class="fas fa-times"></i>
+                        </button>
+                        <button class="btn btn-xs btn-danger" onclick="deleteLoginSite(${index})" title="삭제">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+            `;
+        });
+
+        html += '</tbody></table>';
+        container.innerHTML = html;
+    }
+
+    function displayGenericData(data, container) {
+        container.innerHTML = `
+            <div class="alert alert-info">
+                <h6>JSON 데이터 구조:</h6>
+                <pre style="background: #2d3748; color: #e2e8f0; padding: 1rem; border-radius: 4px; max-height: 400px; overflow-y: auto;">${JSON.stringify(data, null, 2)}</pre>
+            </div>
+        `;
+    }
+
+    // Sites.json 편집 함수들
+    function editSiteUrl(index) {
+        const row = document.querySelector(`tr[data-index="${index}"]`);
+        const display = row.querySelector('.site-url-display');
+        const input = row.querySelector('.site-url-edit');
+        const editBtn = row.querySelector('.edit-btn');
+        const saveBtn = row.querySelector('.save-btn');
+        const cancelBtn = row.querySelector('.cancel-btn');
+
+        display.classList.add('d-none');
+        input.classList.remove('d-none');
+        editBtn.classList.add('d-none');
+        saveBtn.classList.remove('d-none');
+        cancelBtn.classList.remove('d-none');
+        
+        input.focus();
+    }
+
+    function saveSiteUrl(index) {
+        const row = document.querySelector(`tr[data-index="${index}"]`);
+        const input = row.querySelector('.site-url-edit');
+        const newUrl = input.value.trim();
+
+        if (!newUrl) {
+            alert('URL을 입력해주세요.');
             return;
         }
 
-        if (!contentText.trim()) {
-            alert('파일 내용을 입력해주세요.');
+        if (!currentFileData || !Array.isArray(currentFileData)) {
+            alert('데이터를 불러올 수 없습니다.');
             return;
         }
 
-        if (fileType === 'json' && !filename.endsWith('.json')) {
-            alert('JSON 파일은 .json 확장자를 사용해야 합니다.');
+        currentFileData[index] = newUrl;
+        saveCurrentFile();
+    }
+
+    function cancelSiteEdit(index) {
+        const row = document.querySelector(`tr[data-index="${index}"]`);
+        const display = row.querySelector('.site-url-display');
+        const input = row.querySelector('.site-url-edit');
+        const editBtn = row.querySelector('.edit-btn');
+        const saveBtn = row.querySelector('.save-btn');
+        const cancelBtn = row.querySelector('.cancel-btn');
+
+        // 원래 값으로 되돌리기
+        input.value = display.textContent;
+
+        display.classList.remove('d-none');
+        input.classList.add('d-none');
+        editBtn.classList.remove('d-none');
+        saveBtn.classList.add('d-none');
+        cancelBtn.classList.add('d-none');
+    }
+
+    function deleteSite(index) {
+        if (!confirm('정말로 이 사이트를 삭제하시겠습니까?')) return;
+
+        if (!currentFileData || !Array.isArray(currentFileData)) {
+            alert('데이터를 불러올 수 없습니다.');
             return;
         }
 
-        if (fileType === 'txt' && !filename.endsWith('.txt')) {
-            alert('텍스트 파일은 .txt 확장자를 사용해야 합니다.');
+        currentFileData.splice(index, 1);
+        saveCurrentFile();
+    }
+
+    function addNewSite() {
+        const newUrl = prompt('새 사이트 URL을 입력하세요:');
+        if (!newUrl || !newUrl.trim()) return;
+
+        if (!currentFileData || !Array.isArray(currentFileData)) {
+            currentFileData = [];
+        }
+
+        currentFileData.push(newUrl.trim());
+        saveCurrentFile();
+    }
+
+    // Login sites.json 편집 함수들
+    function editLoginSite(index) {
+        const row = document.querySelector(`tr[data-index="${index}"]`);
+        const displays = row.querySelectorAll('.field-display');
+        const inputs = row.querySelectorAll('.field-edit');
+        const editBtn = row.querySelector('.edit-btn');
+        const saveBtn = row.querySelector('.save-btn');
+        const cancelBtn = row.querySelector('.cancel-btn');
+
+        displays.forEach(display => display.classList.add('d-none'));
+        inputs.forEach(input => input.classList.remove('d-none'));
+        editBtn.classList.add('d-none');
+        saveBtn.classList.remove('d-none');
+        cancelBtn.classList.remove('d-none');
+    }
+
+    function saveLoginSite(index) {
+        const row = document.querySelector(`tr[data-index="${index}"]`);
+        const inputs = row.querySelectorAll('.field-edit');
+        
+        const updatedSite = {};
+        inputs.forEach(input => {
+            const field = input.getAttribute('data-field');
+            updatedSite[field] = input.value.trim();
+        });
+
+        // 필수 필드 검증
+        if (!updatedSite.domain || !updatedSite.login_url || !updatedSite.write_url) {
+            alert('도메인, 로그인 URL, 글쓰기 URL은 필수입니다.');
             return;
         }
 
-        let content = contentText;
-
-        // JSON 파일인 경우 유효성 검사
-        if (fileType === 'json') {
-            try {
-                content = JSON.parse(contentText);
-            } catch (e) {
-                alert('유효하지 않은 JSON 형식입니다: ' + e.message);
-                return;
-            }
+        if (!currentFileData || !currentFileData.login_sites) {
+            alert('데이터를 불러올 수 없습니다.');
+            return;
         }
 
-        const method = currentDataFile ? 'PUT' : 'POST';
+        // 기존 데이터 유지하면서 업데이트
+        const existingSite = currentFileData.login_sites[index];
+        currentFileData.login_sites[index] = {
+            ...existingSite,
+            ...updatedSite
+        };
+
+        saveCurrentFile();
+    }
+
+    function cancelLoginSiteEdit(index) {
+        const row = document.querySelector(`tr[data-index="${index}"]`);
+        const displays = row.querySelectorAll('.field-display');
+        const inputs = row.querySelectorAll('.field-edit');
+        const editBtn = row.querySelector('.edit-btn');
+        const saveBtn = row.querySelector('.save-btn');
+        const cancelBtn = row.querySelector('.cancel-btn');
+
+        displays.forEach(display => display.classList.remove('d-none'));
+        inputs.forEach(input => input.classList.add('d-none'));
+        editBtn.classList.remove('d-none');
+        saveBtn.classList.add('d-none');
+        cancelBtn.classList.add('d-none');
+    }
+
+    function deleteLoginSite(index) {
+        if (!confirm('정말로 이 로그인 사이트를 삭제하시겠습니까?')) return;
+
+        if (!currentFileData || !currentFileData.login_sites) {
+            alert('데이터를 불러올 수 없습니다.');
+            return;
+        }
+
+        currentFileData.login_sites.splice(index, 1);
+        saveCurrentFile();
+    }
+
+    function addNewLoginSite() {
+        const domain = prompt('도메인을 입력하세요:');
+        if (!domain) return;
+
+        const loginUrl = prompt('로그인 URL을 입력하세요:');
+        if (!loginUrl) return;
+
+        const writeUrl = prompt('글쓰기 URL을 입력하세요:');
+        if (!writeUrl) return;
+
+        const username = prompt('사용자명을 입력하세요:') || '';
+        const password = prompt('비밀번호를 입력하세요:') || '';
+
+        if (!currentFileData) {
+            currentFileData = { login_sites: [] };
+        } else if (!currentFileData.login_sites) {
+            currentFileData.login_sites = [];
+        }
+
+        const newSite = {
+            domain: domain.trim(),
+            login_url: loginUrl.trim(),
+            write_url: writeUrl.trim(),
+            username: username.trim(),
+            password: password.trim(),
+            created_at: new Date().toISOString().slice(0, 19).replace('T', ' ')
+        };
+
+        currentFileData.login_sites.push(newSite);
+        saveCurrentFile();
+    }
+
+    function saveCurrentFile() {
+        if (!currentFileName || !currentFileData) {
+            alert('저장할 파일이 없습니다.');
+            return;
+        }
 
         fetch('/api/admin/data_files', {
-            method: method,
+            method: 'PUT',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ filename, content, fileType })
+            body: JSON.stringify({ 
+                filename: currentFileName, 
+                content: currentFileData,
+                fileType: 'json'
+            })
         })
         .then(response => response.json())
         .then(data => {
             if (data.message) {
-                alert(data.message);
-                loadDataFiles();
-                currentDataFile = filename;
+                alert('저장되었습니다.');
+                loadFileContent(currentFileName); // 화면 새로고침
             } else {
                 alert(data.error || '저장 중 오류가 발생했습니다.');
             }
@@ -1097,93 +1368,69 @@
         });
     }
 
-    function deleteDataFile() {
-        if (!currentDataFile) {
-            alert('삭제할 파일을 선택해주세요.');
-            return;
-        }
+    function deleteFileTab(filename) {
+        if (!confirm(`정말로 ${filename}을(를) 삭제하시겠습니까?`)) return;
 
-        if (confirm(`정말로 ${currentDataFile}을(를) 삭제하시겠습니까?`)) {
-            fetch('/api/admin/data_files', {
-                method: 'DELETE',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ filename: currentDataFile })
-            })
-            .then(response => response.json())
-            .then(data => {
-                if (data.message) {
-                    alert(data.message);
-                    loadDataFiles();
-                    clearDataEditor();
-                } else {
-                    alert(data.error || '삭제 중 오류가 발생했습니다.');
-                }
-            })
-            .catch(error => {
-                console.error('Error deleting file:', error);
-                alert('삭제 중 오류가 발생했습니다.');
-            });
-        }
-    }
-
-    function clearDataEditor() {
-        currentDataFile = null;
-        document.getElementById('data-filename').value = '';
-        document.getElementById('data-content').value = '';
-        document.getElementById('data-file-type').value = 'json';
-        document.getElementById('data-editor-title').textContent = '파일 편집';
-        updateEditorMode();
-        updateLineNumbers();
-    }
-
-    function uploadDataFile() {
-        const input = document.createElement('input');
-        input.type = 'file';
-        input.accept = '.json,.txt';
-        input.onchange = function(e) {
-            const file = e.target.files[0];
-            if (file) {
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    const content = e.target.result;
-                    const filename = file.name;
-                    const fileType = filename.endsWith('.json') ? 'json' : 'txt';
-
-                    // 파일 내용을 에디터에 로드
-                    document.getElementById('data-filename').value = filename;
-                    document.getElementById('data-file-type').value = fileType;
-
-                    if (fileType === 'json') {
-                        try {
-                            const jsonData = JSON.parse(content);
-                            document.getElementById('data-content').value = JSON.stringify(jsonData, null, 2);
-                        } catch (e) {
-                            document.getElementById('data-content').value = content;
-                        }
-                    } else {
-                        document.getElementById('data-content').value = content;
-                    }
-
-                    document.getElementById('data-editor-title').textContent = `업로드: ${filename}`;
-                    updateEditorMode();
-                    updateLineNumbers();
-                    currentDataFile = null; // 새 파일로 설정
-                };
-                reader.readAsText(file);
+        fetch('/api/admin/data_files', {
+            method: 'DELETE',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ filename: filename })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.message) {
+                alert('삭제되었습니다.');
+                loadDataFiles(); // 파일 목록 새로고침
+            } else {
+                alert(data.error || '삭제 중 오류가 발생했습니다.');
             }
-        };
-        input.click();
+        })
+        .catch(error => {
+            console.error('Error deleting file:', error);
+            alert('삭제 중 오류가 발생했습니다.');
+        });
     }
 
-    function copyFileUrl() {
-        const filename = document.getElementById('data-filename').value;
-        if (!filename) {
-            alert('파일을 먼저 선택해주세요.');
+    function refreshFiles() {
+        loadDataFiles();
+    }
+
+    function addNewFile() {
+        const filename = prompt('새 JSON 파일명을 입력하세요 (확장자 포함):');
+        if (!filename || !filename.endsWith('.json')) {
+            alert('올바른 JSON 파일명을 입력해주세요.');
             return;
         }
 
+        const content = { data: [] };
+
+        fetch('/api/admin/data_files', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ 
+                filename: filename, 
+                content: content,
+                fileType: 'json'
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.message) {
+                alert('파일이 생성되었습니다.');
+                loadDataFiles();
+            } else {
+                alert(data.error || '파일 생성 중 오류가 발생했습니다.');
+            }
+        })
+        .catch(error => {
+            console.error('Error creating file:', error);
+            alert('파일 생성 중 오류가 발생했습니다.');
+        });
+    }
+
+    function copyFileUrl(filename) {
         const baseUrl = 'https://b.blackkeypro.com';
-        const fileUrl = `${baseUrl}/uploads/backlink_data/${filename}`;
+        const fileUrl = `${baseUrl}/uploads/backlink_data/${filename || currentFileName}`;
 
         navigator.clipboard.writeText(fileUrl).then(function() {
             alert('URL이 클립보드에 복사되었습니다!');
@@ -1203,139 +1450,59 @@
         });
     }
 
-    // Line numbers functionality
-    function updateLineNumbers() {
-        const textarea = document.getElementById('data-content');
-        const lineNumbers = document.getElementById('line-numbers');
-        
-        // 정확한 줄 수 계산: 빈 텍스트인 경우 1줄, 그렇지 않으면 \n 개수 + 1
-        const content = textarea.value;
-        const lines = content === '' ? 1 : content.split('\n').length;
-        
-        // 줄 번호 생성
-        const lineNumbersArray = [];
-        for (let i = 1; i <= lines; i++) {
-            lineNumbersArray.push(i);
-        }
-        
-        lineNumbers.textContent = lineNumbersArray.join('\n');
-        syncScroll();
-    }
+    // 기존 편집기 관련 함수들은 새로운 테이블 기반 시스템으로 교체됨
 
-    function syncScroll() {
-        const textarea = document.getElementById('data-content');
-        const lineNumbers = document.getElementById('line-numbers');
-        
-        if (!textarea || !lineNumbers) return;
-        
-        // 스크롤 위치 동기화
-        lineNumbers.scrollTop = textarea.scrollTop;
-        
-        // 높이 동기화 - 텍스트 영역의 클라이언트 높이에 맞춤
-        const textareaRect = textarea.getBoundingClientRect();
-        lineNumbers.style.height = textareaRect.height + 'px';
-        
-        // 줄 번호가 텍스트 영역과 같은 스크롤 범위를 갖도록 설정
-        const textareaScrollHeight = textarea.scrollHeight;
-        const lineHeight = parseFloat(window.getComputedStyle(textarea).lineHeight) || 16.8;
-        const paddingTop = parseFloat(window.getComputedStyle(textarea).paddingTop) || 16;
-        const paddingBottom = parseFloat(window.getComputedStyle(textarea).paddingBottom) || 16;
-        
-        // 줄 번호 컨테이너의 내부 높이를 텍스트 영역의 스크롤 높이와 맞춤
-        const lineNumbersInnerHeight = textareaScrollHeight - paddingTop - paddingBottom;
-        lineNumbers.style.overflow = 'hidden';
-    }
-
-    // Initialize line numbers on page load
-    document.addEventListener('DOMContentLoaded', function() {
-        updateLineNumbers();
-        
-        // 텍스트 영역에 더 많은 이벤트 리스너 추가
-        const textarea = document.getElementById('data-content');
-        if (textarea) {
-            textarea.addEventListener('input', updateLineNumbers);
-            textarea.addEventListener('paste', function() {
-                setTimeout(updateLineNumbers, 10); // 붙여넣기 후 약간의 지연
-            });
-            textarea.addEventListener('keyup', updateLineNumbers);
-            textarea.addEventListener('scroll', syncScroll);
-            
-            // 창 크기 변경 시에도 업데이트
-            window.addEventListener('resize', function() {
-                setTimeout(updateLineNumbers, 100);
-            });
-        }
-    });
-
-    // Helper function to delete file item from the list
-    function deleteDataFileItem(filename) {
-        if (confirm(`정말로 ${filename}을(를) 삭제하시겠습니까?`)) {
-            fetch('/api/admin/data_files', {
-                method: 'DELETE',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ filename: filename })
-            })
-            .then(response => response.json())
-            .then(data => {
-                if (data.message) {
-                    alert(data.message);
-                    loadDataFiles();
-                    if (currentDataFile === filename) {
-                        clearDataEditor();
-                    }
-                } else {
-                    alert(data.error || '삭제 중 오류가 발생했습니다.');
+    function uploadDataFile() {
+        const input = document.createElement('input');
+        input.type = 'file';
+        input.accept = '.json';
+        input.onchange = function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                if (!file.name.endsWith('.json')) {
+                    alert('JSON 파일만 업로드 가능합니다.');
+                    return;
                 }
-            })
-            .catch(error => {
-                console.error('Error deleting file:', error);
-                alert('삭제 중 오류가 발생했습니다.');
-            });
-        }
-    }
 
-    // Function to rename data file
-    function renameDataFile(oldFilename) {
-        const newFilename = prompt('새 파일명을 입력하세요:', oldFilename);
-        if (newFilename && newFilename !== oldFilename) {
-            // Validate file extension
-            const oldExt = oldFilename.split('.').pop().toLowerCase();
-            const newExt = newFilename.split('.').pop().toLowerCase();
-            
-            if (oldExt !== newExt) {
-                alert('파일 확장자는 변경할 수 없습니다.');
-                return;
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    try {
+                        const content = JSON.parse(e.target.result);
+                        const filename = file.name;
+
+                        fetch('/api/admin/data_files', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ 
+                                filename: filename, 
+                                content: content,
+                                fileType: 'json'
+                            })
+                        })
+                        .then(response => response.json())
+                        .then(data => {
+                            if (data.message) {
+                                alert('파일이 업로드되었습니다.');
+                                loadDataFiles();
+                            } else {
+                                alert(data.error || '업로드 중 오류가 발생했습니다.');
+                            }
+                        })
+                        .catch(error => {
+                            console.error('Error uploading file:', error);
+                            alert('업로드 중 오류가 발생했습니다.');
+                        });
+                    } catch (error) {
+                        alert('유효하지 않은 JSON 파일입니다.');
+                    }
+                };
+                reader.readAsText(file);
             }
-
-            fetch('/api/admin/data_files/rename', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ 
-                    old_filename: oldFilename, 
-                    new_filename: newFilename 
-                })
-            })
-            .then(response => response.json())
-            .then(data => {
-                if (data.message) {
-                    alert(data.message);
-                    loadDataFiles();
-                    // Update current file if it was being edited
-                    if (currentDataFile === oldFilename) {
-                        currentDataFile = newFilename;
-                        document.getElementById('data-filename').value = newFilename;
-                        document.getElementById('data-editor-title').textContent = `편집: ${newFilename}`;
-                    }
-                } else {
-                    alert(data.error || '파일명 변경 중 오류가 발생했습니다.');
-                }
-            })
-            .catch(error => {
-                console.error('Error renaming file:', error);
-                alert('파일명 변경 중 오류가 발생했습니다.');
-            });
-        }
+        };
+        input.click();
     }
+
+    // 기존 편집기와 줄 번호 관련 함수들은 제거됨 (새로운 테이블 기반 시스템 사용)
 
     // VPN Management
     function loadVpnConfigs() {
